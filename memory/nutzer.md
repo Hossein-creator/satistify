@@ -79,3 +79,4 @@
 - 2026-11-28 Abendlauf: Blocker unverändert, keine Antwort, 29.11. leer. Pausiert.
 - 2026-11-29 Abendlauf: Blocker unverändert, keine Antwort, 30.11. leer. Pausiert.
 - 2026-11-30 Abendlauf: Blocker unverändert, keine Antwort, 01.12. leer. Pausiert.
+- 2026-12-01 Abendlauf: Blocker unverändert, keine Antwort, 02.12. leer. Pausiert.
