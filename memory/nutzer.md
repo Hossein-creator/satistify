@@ -80,3 +80,9 @@
 - 2026-11-29 Abendlauf: Blocker unverändert, keine Antwort, 30.11. leer. Pausiert.
 - 2026-11-30 Abendlauf: Blocker unverändert, keine Antwort, 01.12. leer. Pausiert.
 - 2026-12-01 Abendlauf: Blocker unverändert, keine Antwort, 02.12. leer. Pausiert.
+- **2026-12-02 NEUE CONTENT-RICHTUNG:** Der Nutzer will seinen Content ändern und hat 5 Referenzvideos geschickt (Pixel-Art, Heilung von Alltagsverletzungen im Querschnitt). Sein Auftrag: Stil, Grafik und Nische kopieren, aber realistischer, spannender und anschaulicher machen.
+  - Nische: „Körper von innen“ (Heilungs-Zeitraffer).
+  - Analyse: `dokumente/2026-12-02-analyse-neue-nische-koerper.md`.
+  - Neuer Renderer: `video-studio/koerper.py`.
+  - Testvideo Papierschnitt: `videos/2026-12-02-test-papierschnitt/`, 41 s, an den Nutzer geschickt, Feedback offen.
+  - Bis zur Rückmeldung nichts posten. Die Abend-Aufgabe (History) ist durch den Metricool-Blocker ohnehin pausiert.

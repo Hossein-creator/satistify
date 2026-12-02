@@ -1,0 +1,341 @@
+#!/usr/bin/env python3
+"""Koerper-Renderer: Format „Was in deinem Koerper passiert“ (Verletzung -> Querschnitt -> Heilung im Zeitraffer).
+
+Stil nach Nutzer-Referenzen (02.12.2026), aber realistischer: weich schattierte Gewebe-Querschnitte
+statt Pixel-Art, Zeitraffer-Zaehler oben links, Beschriftungen mit Linie + Schreibmaschinen-Effekt,
+Makro-Aufnahme am Anfang und Ende, Zoom ueber Zielrahmen, Sprecher (Piper „thorsten-tief“) + Soundeffekte,
+KEINE Hintergrundmusik. Alle Grafiken werden per Code gezeichnet (keine KI-Bilder).
+
+Aufruf:  python3 video-studio/koerper.py papierschnitt [--preview]
+"""
+import argparse
+import math
+import os
+import subprocess
+import sys
+from multiprocessing import Pool
+
+import numpy as np
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import render as R  # noqa: E402  (Stimme, Soundeffekte, Lautheit)
+
+W, H, FPS = 1080, 1920, 30
+SR = R.SR
+MONO = "/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-ExtraBold.ttf"
+ANTON = os.path.join(HERE, "fonts", "Anton-Regular.ttf")
+_fonts = {}
+
+
+def font(path, size):
+    k = (path, size)
+    if k not in _fonts:
+        _fonts[k] = ImageFont.truetype(path, size)
+    return _fonts[k]
+
+
+# ---------------------------------------------------------------- Mathe-Helfer
+def clamp(x, a=0.0, b=1.0):
+    return max(a, min(b, x))
+
+
+def ease(p):
+    p = clamp(p)
+    return p * p * (3 - 2 * p)
+
+
+def ease_out(p):
+    p = clamp(p)
+    return 1 - (1 - p) ** 3
+
+
+def ease_in(p):
+    p = clamp(p)
+    return p ** 3
+
+
+def lerp(a, b, p):
+    return a + (b - a) * p
+
+
+def lerpc(c1, c2, p):
+    return tuple(int(round(lerp(a, b, p))) for a, b in zip(c1, c2))
+
+
+def vnoise(w, h, scale, seed, octaves=4):
+    rng = np.random.default_rng(seed)
+    acc = np.zeros((h, w), np.float32)
+    amp, tot = 1.0, 0.0
+    for _ in range(octaves):
+        gw, gh = max(2, int(w / scale) + 2), max(2, int(h / scale) + 2)
+        a = (rng.random((gh, gw)) * 255).astype(np.uint8)
+        acc += amp * np.asarray(Image.fromarray(a).resize((w, h), Image.BICUBIC), np.float32) / 255
+        tot += amp
+        amp *= 0.5
+        scale = max(2, scale / 2)
+    return acc / tot
+
+
+def voronoi(w, h, pts):
+    pts = np.asarray(pts, np.float32)
+    ys, xs = np.mgrid[0:h, 0:w].astype(np.float32)
+    d1 = np.full((h, w), 1e9, np.float32)
+    d2 = np.full((h, w), 1e9, np.float32)
+    idx = np.zeros((h, w), np.int32)
+    for i, (px, py) in enumerate(pts):
+        x0, x1 = int(max(0, px - 90)), int(min(w, px + 90))
+        y0, y1 = int(max(0, py - 90)), int(min(h, py + 90))
+        if x0 >= x1 or y0 >= y1:
+            continue
+        d = (xs[y0:y1, x0:x1] - px) ** 2 + (ys[y0:y1, x0:x1] - py) ** 2
+        a1, a2 = d1[y0:y1, x0:x1], d2[y0:y1, x0:x1]
+        m = d < a1
+        d2[y0:y1, x0:x1] = np.where(m, a1, np.minimum(a2, d))
+        idx[y0:y1, x0:x1] = np.where(m, i, idx[y0:y1, x0:x1])
+        d1[y0:y1, x0:x1] = np.where(m, d, a1)
+    return np.sqrt(d1), np.sqrt(d2), idx
+
+
+def smoothstep(a, b, x):
+    t = np.clip((x - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+# ---------------------------------------------------------------- Sprites (supersampled = weiche Kanten)
+def sprite_rbc(r=13, squash=1.0, angle=0.0, ss=4):
+    S = int(r * 2 * ss + 8 * ss)
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    c = S / 2
+    R_ = r * ss
+    d.ellipse([c - R_, c - R_ * squash, c + R_, c + R_ * squash], fill=(196, 28, 44, 255))
+    d.ellipse([c - R_ * 0.92, c - R_ * squash * 0.92, c + R_ * 0.86, c + R_ * squash * 0.86], fill=(214, 42, 58, 255))
+    d.ellipse([c - R_ * 0.5, c - R_ * squash * 0.45, c + R_ * 0.5, c + R_ * squash * 0.5], fill=(150, 14, 30, 255))
+    d.arc([c - R_ * 0.85, c - R_ * squash * 0.85, c + R_ * 0.8, c + R_ * squash * 0.8], 200, 290,
+          fill=(255, 140, 140, 255), width=int(2.2 * ss))
+    im = im.rotate(angle, resample=Image.BICUBIC)
+    return im.resize((S // ss, S // ss), Image.LANCZOS)
+
+
+RBC_SPRITES = {}
+
+
+def rbc(r, k):
+    key = (r, k % 16)
+    if key not in RBC_SPRITES:
+        sq = [1.0, 0.85, 0.65, 0.45][key[1] % 4]
+        RBC_SPRITES[key] = sprite_rbc(r, sq, (key[1] // 4) * 45 + 10)
+    return RBC_SPRITES[key]
+
+
+def paste_c(img, spr, x, y, alpha=1.0):
+    if alpha <= 0.01:
+        return
+    if alpha < 0.99:
+        spr = spr.copy()
+        a = spr.getchannel("A").point(lambda v: int(v * alpha))
+        spr.putalpha(a)
+    img.alpha_composite(spr, (int(x - spr.width / 2), int(y - spr.height / 2))) if (
+        0 <= int(x - spr.width / 2) and 0 <= int(y - spr.height / 2)
+        and int(x + spr.width / 2) < img.width and int(y + spr.height / 2) < img.height) else \
+        img.paste(spr, (int(x - spr.width / 2), int(y - spr.height / 2)), spr)
+
+
+def aa_poly(layer, pts, fill, ss=3):
+    """Polygon mit Kantenglaettung auf RGBA-Ebene."""
+    xs = [p[0] for p in pts]
+    ys = [p[1] for p in pts]
+    x0, y0 = int(min(xs)) - 2, int(min(ys)) - 2
+    x1, y1 = int(max(xs)) + 3, int(max(ys)) + 3
+    w, h = max(1, x1 - x0), max(1, y1 - y0)
+    m = Image.new("L", (w * ss, h * ss), 0)
+    ImageDraw.Draw(m).polygon([((x - x0) * ss, (y - y0) * ss) for x, y in pts], fill=255)
+    m = m.resize((w, h), Image.LANCZOS)
+    if len(fill) == 4:
+        m = m.point(lambda v: v * fill[3] // 255)
+    col = Image.new("RGBA", (w, h), fill[:3] + (255,))
+    col.putalpha(m)
+    layer.alpha_composite(col, (x0, y0)) if x0 >= 0 and y0 >= 0 else layer.paste(col, (x0, y0), col)
+
+
+# ---------------------------------------------------------------- Texte / Overlays
+def text_stroke(d, xy, txt, f, fill, stroke=4, anchor="la", sc=(0, 0, 0)):
+    d.text(xy, txt, font=f, fill=fill, stroke_width=stroke, stroke_fill=sc, anchor=anchor)
+
+
+def draw_counter(d, mode, value_txt, alpha=255):
+    x, y = 46, 120
+    col = (245, 245, 245, alpha)
+    if mode == "slow":
+        d.polygon([(x, y - 16), (x + 26, y), (x, y + 16)], fill=col)
+        text_stroke(d, (x + 44, y), "ZEITLUPE", font(MONO, 40), col, 3, "lm")
+    else:
+        for k in (0, 24):
+            d.polygon([(x + k, y - 16), (x + k + 24, y), (x + k, y + 16)], fill=col)
+        num, unit = value_txt
+        f = font(MONO, 44)
+        if unit == "TAG":
+            text_stroke(d, (x + 66, y), "TAG ", f, col, 3, "lm")
+            text_stroke(d, (x + 66 + f.getlength("TAG "), y), num, f, (255, 206, 70, alpha), 3, "lm")
+        else:
+            text_stroke(d, (x + 66, y), num, f, (255, 206, 70, alpha), 3, "lm")
+            text_stroke(d, (x + 66 + f.getlength(num + " "), y), unit, f, col, 3, "lm")
+
+
+def fmt_time(sec):
+    if sec < 60:
+        return (str(int(sec)), "SEK")
+    if sec < 3600:
+        return (str(int(sec // 60)), "MIN")
+    if sec < 86400:
+        return (str(int(sec // 3600)), "STD")
+    return (str(int(sec // 86400)), "TAG")
+
+
+def draw_label(d, ax, ay, tx, ty, l1, l2, p, alpha=255):
+    """Beschriftung: Punkt am Ziel, Linie, Text (weiss + gelb) mit Schreibmaschinen-Effekt."""
+    if p <= 0:
+        return
+    lp = ease_out(p * 3)
+    ex, ey = lerp(ax, tx, lp), lerp(ay, ty, lp)
+    d.line([(ax, ay), (ex, ey)], fill=(0, 0, 0, int(alpha * 0.8)), width=7)
+    d.line([(ax, ay), (ex, ey)], fill=(255, 255, 255, alpha), width=3)
+    r = 7
+    d.ellipse([ax - r, ay - r, ax + r, ay + r], fill=(255, 255, 255, alpha), outline=(0, 0, 0, alpha), width=2)
+    n = int(clamp((p - 0.25) / 0.75) * (len(l1) + len(l2)) * 1.0 + 0.999) if p > 0.25 else 0
+    s1, s2 = l1[:n], l2[:max(0, n - len(l1))]
+    f1, f2 = font(MONO, 40), font(MONO, 34)
+    up = ty < ay
+    y1 = ty - (78 if up else -4)
+    tw = max(f1.getlength(l1), f2.getlength(l2))
+    x0 = tx if tx >= ax - 5 else tx - tw          # Text immer komplett im Bild
+    x0 = max(28, min(W - 28 - tw, x0))
+    text_stroke(d, (x0, y1), s1, f1, (255, 255, 255, alpha), 5, "la")
+    text_stroke(d, (x0, y1 + 44), s2, f2, (255, 206, 70, alpha), 5, "la")
+
+
+def draw_brackets(d, cx, cy, w, h, col, L=34, wd=6):
+    x0, y0, x1, y1 = cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2
+    for (x, y, sx, sy) in [(x0, y0, 1, 1), (x1, y0, -1, 1), (x0, y1, 1, -1), (x1, y1, -1, -1)]:
+        d.line([(x, y), (x + sx * L, y)], fill=col, width=wd)
+        d.line([(x, y), (x, y + sy * L)], fill=col, width=wd)
+
+
+def camera(img, cx, cy, z):
+    if abs(z - 1) < 1e-3 and abs(cx - W / 2) < 0.5 and abs(cy - H / 2) < 0.5:
+        return img
+    w, h = W / z, H / z
+    box = (cx - w / 2, cy - h / 2, cx + w / 2, cy + h / 2)
+    return img.transform((W, H), Image.EXTENT, box, resample=Image.BICUBIC)
+
+
+def to_screen(x, y, cam):
+    cx, cy, z = cam
+    return ((x - cx) * z + W / 2, (y - cy) * z + H / 2)
+
+
+def grid_bg():
+    a = np.zeros((H, W, 3), np.float32)
+    ys, xs = np.mgrid[0:H, 0:W]
+    a[:] = (11, 13, 17)
+    g = ((xs % 64) < 2) | ((ys % 64) < 2)
+    a[g] = (24, 28, 34)
+    vig = 1 - 0.45 * (((xs - W / 2) / W) ** 2 + ((ys - H / 2) / H) ** 2) * 2
+    return a * vig[..., None]
+
+
+def vignette_mask():
+    ys, xs = np.mgrid[0:H, 0:W].astype(np.float32)
+    v = 1 - 0.38 * np.clip((((xs - W / 2) / (W * 0.62)) ** 2 + ((ys - H / 2) / (H * 0.62)) ** 2) - 0.25, 0, 1)
+    return v[..., None]
+
+
+# ---------------------------------------------------------------- Audio
+def build_audio(total, voices, events, out_wav):
+    track = np.zeros(int((total + 1) * SR), np.float32)
+    vtrack = np.zeros_like(track)
+    for at, sig in voices:
+        R.add(vtrack, sig, at, 1.0)
+    lv = R.lufs(vtrack)
+    vtrack *= 10 ** ((-15.5 - lv) / 20)
+    sfx = np.zeros_like(track)
+    cache = {}
+    for at, kind, gain in events:
+        if kind not in cache:
+            cache[kind] = extra_sfx(kind)
+        R.add(sfx, cache[kind], at, gain)
+    peak = np.max(np.abs(sfx)) or 1
+    sfx = sfx / peak * 0.35
+    track = vtrack + sfx
+    track = np.tanh(track * 1.1) / 1.1
+    track = track[: int(total * SR)]
+    import wave
+    with wave.open(out_wav, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(SR)
+        wf.writeframes((np.clip(track, -1, 1) * 32767).astype(np.int16).tobytes())
+
+
+def extra_sfx(kind):
+    rng = np.random.default_rng(hash(kind) % 1000)
+    if kind == "slice":
+        n = int(0.28 * SR)
+        t = np.arange(n) / SR
+        x = rng.standard_normal(n)
+        x = x - np.convolve(x, np.ones(6) / 6, mode="same")  # hell, papierig
+        env = np.sin(np.linspace(0, np.pi, n)) ** 0.6 * np.exp(-t * 4)
+        return 0.9 * x * env
+    if kind == "squish":
+        n = int(0.25 * SR)
+        t = np.arange(n) / SR
+        f = 180 + 260 * np.exp(-t * 18)
+        return 0.6 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 14)
+    if kind == "bubble":
+        out = np.zeros(int(1.2 * SR))
+        for k in range(7):
+            n = int(0.06 * SR)
+            t = np.arange(n) / SR
+            f = 300 + 500 * rng.random() + 900 * t / t[-1]
+            s = 0.4 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 50)
+            i = int(rng.random() * (len(out) - n))
+            out[i:i + n] += s
+        return out
+    if kind == "zap":
+        n = int(0.35 * SR)
+        t = np.arange(n) / SR
+        x = np.sign(np.sin(2 * np.pi * (90 + 40 * np.sin(t * 60)) * t)) * 0.3 + rng.standard_normal(n) * 0.25
+        return x * np.exp(-t * 9) * (rng.random(n) > 0.3)
+    if kind == "glitch":
+        n = int(0.3 * SR)
+        x = np.repeat(rng.standard_normal(n // 200 + 1), 200)[:n] * 0.5
+        return x * np.exp(-np.arange(n) / SR * 8)
+    if kind == "type":
+        return R.type_ticks()
+    return R.sfx(kind)
+
+
+# ---------------------------------------------------------------- Rendering-Pipeline
+def encode(frame_fn, n_frames, out_mp4, wav, procs=4):
+    cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
+           "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
+           "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out_mp4]
+    p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    with Pool(procs) as pool:
+        for i, fr in enumerate(pool.imap(frame_fn, range(n_frames), chunksize=4)):
+            p.stdin.write(fr)
+            if i % 150 == 0:
+                print(f"  Frame {i}/{n_frames}", flush=True)
+    p.stdin.close()
+    p.wait()
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("thema")
+    ap.add_argument("--preview", action="store_true", help="nur Standbilder")
+    a = ap.parse_args()
+    mod = __import__(f"koerper_{a.thema}")
+    mod.main(preview=a.preview)
