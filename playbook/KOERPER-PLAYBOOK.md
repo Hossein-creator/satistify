@@ -1,0 +1,36 @@
+# Playbook „Body From the Inside“ (englisch, ohne Sprecher)
+
+Rendern: `python3 video-studio/koerper.py <thema>` (Thema-Datei `video-studio/koerper_<thema>.py`, Vorlage: `koerper_papierschnitt.py`).
+`--preview` erzeugt Standbilder, Cover und Glance-Test.
+
+## Reihenfolge pro Video (Verpackung zuerst)
+1. Thema wählen: eine Alltagsverletzung oder Körperreaktion.
+2. **Zuerst 3 Titel + Cover-Idee**:
+   - 2. Person („your“)
+   - Cover-Text max. 4 Wörter
+   - Neugier „was passiert als Nächstes?“
+3. Fakten prüfen: Ablauf und Zeiten anhand von Fachquellen.
+4. 8–9 Schritte, **jeder Schritt-Text max. ca. 30 Zeichen**, einfache Wörter (Niveau 12 Jahre).
+5. Zu jedem sichtbaren Ereignis ein Soundeffekt. Musik: `music_loop`, kein Sprecher.
+6. Aufbau:
+   - Hook mitten in der Handlung (erstes Bild!)
+   - Zoom in den Querschnitt
+   - SLOW MO, dann Zeitraffer-Zähler
+   - Schritte
+   - HEALED
+   - Frage an die Zuschauer
+   - Loop zurück zum ersten Bild
+7. Text nur in den sicheren Bereichen:
+   - y 290–1520
+   - x 60–880
+   - Schritt-Text oben, Beschriftungen mittig
+8. Länge 25–35 s, bei komplexen Themen bis 40 s.
+9. Ausgabe:
+   - `video.mp4`
+   - `cover_9x16.jpg` (Shorts/Reels/TikTok)
+   - `thumbnail_16x9.jpg`
+   - `caption.txt`, mit `tools/caption_check.py` und `tools/human_check.py` prüfen
+   - `upload.md`
+10. Nach dem Posten: Klickrate, Wiedergabedauer und Prozentsatz in Metricool prüfen. Bei langen Videos 3 Thumbnails per Test & Compare testen.
+
+Recherche dazu: `dokumente/2026-12-02-recherche-thumbnails-und-videos.md`.

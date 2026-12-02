@@ -23,6 +23,8 @@ sys.path.insert(0, HERE)
 import render as R  # noqa: E402  (Stimme, Soundeffekte, Lautheit)
 
 W, H, FPS = 1080, 1920, 30
+# Sichere Bereiche (Shorts/Reels/TikTok-Oberflaeche verdeckt oben ~290 px, unten ~400-670 px, rechts ~190 px)
+SAFE_TOP, SAFE_BOTTOM, SAFE_LEFT, SAFE_RIGHT = 290, 1520, 60, W - 200
 SR = R.SR
 MONO = "/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-ExtraBold.ttf"
 ANTON = os.path.join(HERE, "fonts", "Anton-Regular.ttf")
@@ -162,11 +164,15 @@ def aa_poly(layer, pts, fill, ss=3):
 
 # ---------------------------------------------------------------- Texte / Overlays
 def text_stroke(d, xy, txt, f, fill, stroke=4, anchor="la", sc=(0, 0, 0)):
+    if len(fill) == 4:                       # Kontur blendet mit dem Text aus
+        if fill[3] <= 0:
+            return
+        sc = tuple(sc[:3]) + (fill[3],)
     d.text(xy, txt, font=f, fill=fill, stroke_width=stroke, stroke_fill=sc, anchor=anchor)
 
 
 def draw_counter(d, mode, value_txt, alpha=255):
-    x, y = 46, 120
+    x, y = SAFE_LEFT, SAFE_TOP + 20
     col = (245, 245, 245, alpha)
     if mode == "slow":
         d.polygon([(x, y - 16), (x + 26, y), (x, y + 16)], fill=col)
@@ -211,7 +217,7 @@ def draw_label(d, ax, ay, tx, ty, l1, l2, p, alpha=255):
     y1 = ty - (92 if up else -4)
     tw = max(f1.getlength(l1), f2.getlength(l2))
     x0 = tx if tx >= ax - 5 else tx - tw          # Text immer komplett im Bild
-    x0 = max(28, min(W - 28 - tw, x0))
+    x0 = max(SAFE_LEFT, min(SAFE_RIGHT - tw, x0))
     text_stroke(d, (x0, y1), s1, f1, (255, 255, 255, alpha), 5, "la")
     text_stroke(d, (x0, y1 + 50), s2, f2, (255, 206, 70, alpha), 5, "la")
 

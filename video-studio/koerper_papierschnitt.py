@@ -17,7 +17,7 @@ SEGS = [  # (Name, Schritt-Text unten – ganz einfach, ohne Sprecher verstaendl
     ("hook", "", 2.8),
     ("tief", "THE CUT IS ONLY 1 MM DEEP", 2.3),
     ("nerv", "NERVES SCREAM: OUCH!", 2.5),
-    ("blut", "A TINY VESSEL TEARS. BLOOD FLOWS IN", 2.8),
+    ("blut", "A VESSEL TEARS. BLOOD FLOWS IN", 2.8),
     ("plaett", "PLATELETS PLUG THE HOLE", 2.8),
     ("fibrin", "A NET TRAPS THE BLOOD", 2.6),
     ("schorf", "THE TOP DRIES INTO A SCAB", 2.5),
@@ -350,16 +350,16 @@ def counter_value(t):
 
 # Beschriftungen: (Segment, Start-Anteil, Ende-Segment, Ziel (Welt), Textposition (Welt), Zeile1, Zeile2)
 LABELS = [
-    ("tief", 0.15, "tief", (CX + 52, 645), (CX + 150, 520), "CUT", "1 MM"),
-    ("nerv", 0.1, "nerv", (494, 740), (300, 560), "NERVE", "PAIN!"),
+    ("tief", 0.15, "tief", (CX + 52, 645), (CX + 170, 790), "CUT", "1 MM"),
+    ("nerv", 0.1, "nerv", (494, 740), (250, 860), "NERVE", "PAIN!"),
     ("blut", 0.12, "blut", (CX + 6, 1040), (CX + 140, 1180), "VESSEL", "TORN"),
     ("plaett", 0.15, "plaett", None, (CX + 170, 820), "PLATELETS", "STICK"),
     ("fibrin", 0.2, "fibrin", None, (CX + 170, 840), "FIBRIN NET", "TRAPS CELLS"),
-    ("schorf", 0.25, "schorf", (CX, 618), (CX + 120, 500), "SCAB", "= BANDAGE"),
-    ("fress", 0.12, "fress", None, (CX - 110, 520), "BACTERIA", ""),
+    ("schorf", 0.25, "schorf", (CX + 40, 625), (CX + 170, 770), "SCAB", "= BANDAGE"),
+    ("fress", 0.12, "fress", None, (CX - 180, 800), "BACTERIA", ""),
     ("fress", 0.5, "fress", None, (CX + 170, 980), "MACROPHAGE", "NOM NOM"),
     ("neu", 0.15, "neu", None, (CX + 170, 980), "NEW SKIN", ""),
-    ("heil", 0.55, "heil", (CX, 640), (CX + 120, 520), "HEALED", ""),
+    ("heil", 0.55, "heil", (CX, 640), (CX + 170, 780), "HEALED", ""),
 ]
 
 
@@ -607,7 +607,7 @@ def frame_macro(t, outro=False):
         ph = P("hook", t)
         tl = t - G["starts"]["hook"]
         # Papier gleitet ueber die Fingerkuppe
-        pp = clamp((tl - 0.1) / 0.55)
+        pp = clamp((tl + 0.2) / 0.55)
         if pp < 1:
             ang = math.radians(22)
             ox = lerp(1250, 120, ease_in(pp) * 0.4 + pp * 0.6)
@@ -664,19 +664,20 @@ def headline(d, t):
             q = ease_out((t - s0) / 0.25)
             out = clamp((s0 + dur - t) / 0.15)
             a = int(255 * min(q, out))
-            f = font(MONO, 54)
+            f = font(MONO, 50)
             words = txt.split()
             lines, cur = [], ""
             for w_ in words:
-                if f.getlength((cur + " " + w_).strip()) > W - 140:
+                if f.getlength((cur + " " + w_).strip()) > K.SAFE_RIGHT - K.SAFE_LEFT - 60:
                     lines.append(cur)
                     cur = w_
                 else:
                     cur = (cur + " " + w_).strip()
             lines.append(cur)
-            y = 1600 - 34 * (len(lines) - 1) + (1 - q) * 40
+            y = 440 + (1 - q) * -30
             tw = max(f.getlength(l_) for l_ in lines)
-            bx0, bx1 = W / 2 - tw / 2 - 34, W / 2 + tw / 2 + 34
+            cxh = (K.SAFE_LEFT + K.SAFE_RIGHT) / 2 + 40
+            bx0, bx1 = cxh - tw / 2 - 34, cxh + tw / 2 + 34
             by0, by1 = y - 54, y + 68 * (len(lines) - 1) + 46
             d.rounded_rectangle([bx0, by0, bx1, by1], radius=22, fill=(10, 12, 16, int(a * 0.78)),
                                 outline=(255, 206, 70, a), width=4)
@@ -684,14 +685,22 @@ def headline(d, t):
             d.ellipse([bx0 - 30, by0 - 30, bx0 + 30, by0 + 30], fill=(255, 206, 70, a))
             K.text_stroke(d, (bx0, by0), badge, font(MONO, 40), (10, 12, 16, a), 0, "mm")
             for li, l_ in enumerate(lines):
-                K.text_stroke(d, (W / 2, y + li * 68), l_, f, (255, 255, 255, a), 0, "mm")
+                K.text_stroke(d, (cxh, y + li * 68), l_, f, (255, 255, 255, a), 0, "mm")
             # Fortschrittspunkte
             for k_ in range(len(steps)):
-                cx_ = W / 2 + (k_ - (len(steps) - 1) / 2) * 34
+                cx_ = cxh + (k_ - (len(steps) - 1) / 2) * 34
                 r_ = 8 if k_ + 1 == n_ else 6
                 col = (255, 206, 70, a) if k_ + 1 <= n_ else (120, 120, 120, a)
                 d.ellipse([cx_ - r_, by1 + 34 - r_, cx_ + r_, by1 + 34 + r_], fill=col)
             return
+
+
+def hook_title(d, a):
+    """Hook in 2. Person (Recherche: 'you/your' haelt besser als 'I'), max. 4 Woerter."""
+    if a <= 0:
+        return
+    K.text_stroke(d, (W / 2, 390), "INSIDE YOUR", font(ANTON, 96), (255, 255, 255, a), 7, "mm")
+    K.text_stroke(d, (W / 2, 520), "PAPER CUT", font(ANTON, 150), (255, 206, 70, a), 9, "mm")
 
 
 def render_frame(i):
@@ -714,10 +723,9 @@ def render_frame(i):
         tl = t - G["starts"]["hook"]
         if z < 1.4:
             # Hook-Titel
-            a = int(255 * clamp(tl / 0.25) * clamp((1.4 - z) / 0.3))
+            a = int(255 * clamp((1.4 - z) / 0.3))
             f = font(ANTON, 120)
-            K.text_stroke(d, (W / 2, 250), "PAPER CUT", f, (255, 255, 255, a), 8, "mm")
-            K.text_stroke(d, (W / 2, 372), "FROM THE INSIDE", font(ANTON, 84), (255, 206, 70, a), 7, "mm")
+            hook_title(d, a)
             bq = clamp((tl - 1.3) / 0.5)
             if bq > 0 and z < 1.2:
                 bw, bh = lerp(520, 260, ease_out(bq)), lerp(340, 150, ease_out(bq))
@@ -726,10 +734,13 @@ def render_frame(i):
     elif seg == "outro":
         po = P("outro", t)
         a = int(255 * ease_out(clamp((po - 0.2) / 0.1)))
-        K.text_stroke(d, (W / 2, 230), "WHICH INJURY", font(ANTON, 96), (255, 255, 255, a), 7, "mm")
-        K.text_stroke(d, (W / 2, 340), "SHOULD BE NEXT?", font(ANTON, 96), (255, 206, 70, a), 7, "mm")
-        K.draw_label(d, (CUT_A[0] + CUT_B[0]) / 2, (CUT_A[1] + CUT_B[1]) / 2 + 4, 700, 1080, "HEALED", "AFTER 7 DAYS",
-                     clamp((po - 0.15) / 0.35))
+        back = ease(P("outro", t, 0.68, 0.9))       # letzte Sekunden: zurueck zum Anfangsbild -> nahtlose Schleife
+        a2 = int(a * (1 - back))
+        K.text_stroke(d, (W / 2, 400), "WHICH INJURY", font(ANTON, 96), (255, 255, 255, a2), 7, "mm")
+        K.text_stroke(d, (W / 2, 510), "SHOULD BE NEXT?", font(ANTON, 96), (255, 206, 70, a2), 7, "mm")
+        hook_title(d, int(255 * back))
+        K.draw_label(d, (CUT_A[0] + CUT_B[0]) / 2, (CUT_A[1] + CUT_B[1]) / 2 + 4, 640, 1080, "HEALED", "AFTER 7 DAYS",
+                     clamp((po - 0.15) / 0.35), int(255 * (1 - ease(P("outro", t, 0.6, 0.8)))))
     else:
         # Zaehler
         if seg in ("tief", "nerv"):
@@ -747,7 +758,7 @@ def render_frame(i):
             anc = anchor or dyn_anchor(l1, t)
             ax, ay = K.to_screen(*anc, cam)
             tx, ty = K.to_screen(*txt, cam)
-            tx = clamp(tx, 30, W - 30)
+            tx = clamp(tx, K.SAFE_LEFT, K.SAFE_RIGHT)
             K.draw_label(d, ax, ay, tx, ty, l1, l2, clamp(p), int(255 * end_fade))
             rq = (t * 1.6) % 1
             rr = 14 + 40 * rq
@@ -840,6 +851,7 @@ def main(preview=False):
     os.makedirs(os.path.join(OUT_DIR, "output"), exist_ok=True)
     n = int(total * FPS)
     if preview:
+        make_covers()
         ts = [G["starts"][s] + G["durs"][s] * 0.6 for s, _, _ in SEGS]
         ims = [Image.frombytes("RGB", (W, H), render_frame(int(x * FPS))).resize((270, 480)) for x in ts]
         sheet = Image.new("RGB", (270 * 6, 480 * 2))
@@ -853,6 +865,68 @@ def main(preview=False):
     K.build_audio(total, [], sfx_events(), wav, music=True)
     out = os.path.join(OUT_DIR, "output", "video.mp4")
     K.encode(render_frame, n, out, wav, procs=os.cpu_count() or 4)
-    Image.frombytes("RGB", (W, H), render_frame(int((G["starts"]["fibrin"] + 1.5) * FPS))).save(
-        os.path.join(OUT_DIR, "output", "thumbnail.jpg"), quality=90)
+    make_covers()
     print(out)
+
+
+# ================================================================ Thumbnail / Cover (nach Recherche 02.12.2026)
+def make_covers():
+    """Cover 9:16 (Shorts/Reels/TikTok) + Thumbnail 16:9 (lange Videos).
+    Regeln: 1 Motiv, max. 4 Woerter, starker Kontrast, Neugier ('was passiert als Naechstes?'),
+    Text in der 4:5-Mitte (Instagram-Raster schneidet oben/unten ab), Glance-Test in klein."""
+    t = G["starts"]["fibrin"] + G["durs"]["fibrin"] * 0.5
+    world = frame_section(t).convert("RGB")
+    sec = K.camera(world, CX, 900, 2.1)                  # Wunde gross: Blut, Plaettchen, Netz
+    arr = np.asarray(sec, np.float32)
+    ys = np.arange(H, dtype=np.float32)[:, None, None]
+    arr *= np.clip(0.35 + (ys - 300) / 700, 0.35, 1.0)    # oben dunkler fuer Text
+    arr = np.clip((arr - 128) * 1.12 + 128 + 6, 0, 255)  # mehr Kontrast/Saettigung
+    cov = Image.fromarray(arr.astype(np.uint8)).convert("RGBA")
+    d = ImageDraw.Draw(cov)
+    # Lupe: Finger mit Schnitt (Aussenansicht) -> Pfeil in den Querschnitt
+    fin = G["finger"].copy()
+    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    draw_cut(lay, 1.0, beads=1.0)
+    fin.alpha_composite(lay)
+    mx, my = (CUT_A[0] + CUT_B[0]) / 2, (CUT_A[1] + CUT_B[1]) / 2
+    crop = fin.crop((int(mx - 210), int(my - 210), int(mx + 210), int(my + 210))).resize((330, 330), Image.LANCZOS)
+    m = Image.new("L", (330, 330), 0)
+    ImageDraw.Draw(m).ellipse([0, 0, 329, 329], fill=255)
+    ox, oy = 90, 1130
+    d.ellipse([ox - 12, oy - 12, ox + 342, oy + 342], fill=(255, 206, 70, 255))
+    cov.paste(crop, (ox, oy), m)
+    d.line([(ox + 300, oy + 60), (520, 980)], fill=(255, 206, 70, 255), width=12)
+    d.polygon([(500, 960), (548, 952), (530, 1000)], fill=(255, 206, 70, 255))
+    # Text (max. 4 Woerter): kurz, gross, hoher Kontrast
+    K.text_stroke(d, (W / 2, 420), "INSIDE YOUR", font(ANTON, 110), (255, 255, 255, 255), 9, "mm")
+    K.text_stroke(d, (W / 2, 590), "PAPER CUT", font(ANTON, 190), (255, 206, 70, 255), 12, "mm")
+    # Zeit-Versprechen als Badge
+    bt = "0 SEC  >  7 DAYS"
+    f = font(MONO, 50)
+    tw = f.getlength(bt)
+    d.rounded_rectangle([W / 2 - tw / 2 - 30, 720, W / 2 + tw / 2 + 30, 800], radius=40, fill=(10, 12, 16, 230),
+                        outline=(255, 255, 255, 255), width=4)
+    K.text_stroke(d, (W / 2, 760), bt, f, (255, 255, 255, 255), 0, "mm")
+    cov = cov.convert("RGB")
+    out = os.path.join(OUT_DIR, "output")
+    os.makedirs(out, exist_ok=True)
+    cov.save(os.path.join(out, "cover_9x16.jpg"), quality=92)
+    # 16:9: Text links, Motiv rechts
+    th = Image.new("RGB", (1280, 720), (11, 13, 17))
+    right = K.camera(world, CX, 880, 2.4).convert("RGB").crop((0, 560, 1080, 1360)).resize((810, 600))
+    th.paste(right, (470, 60))
+    g = Image.new("L", (300, 720), 0)
+    for x in range(300):
+        ImageDraw.Draw(g).line([(x, 0), (x, 720)], fill=int(255 * (1 - x / 300)))
+    th.paste(Image.new("RGB", (300, 720), (11, 13, 17)), (470, 0), g)
+    dt = ImageDraw.Draw(th)
+    K.text_stroke(dt, (60, 200), "INSIDE", font(ANTON, 120), (255, 255, 255), 8, "lm")
+    K.text_stroke(dt, (60, 330), "YOUR", font(ANTON, 120), (255, 255, 255), 8, "lm")
+    K.text_stroke(dt, (60, 480), "PAPER CUT", font(ANTON, 140), (255, 206, 70), 10, "lm")
+    th.save(os.path.join(out, "thumbnail_16x9.jpg"), quality=92)
+    # Glance-Test: wie es klein im Feed aussieht
+    small = Image.new("RGB", (2 * 180 + 30 + 320, 320), (30, 30, 30))
+    small.paste(cov.resize((180, 320)), (0, 0))
+    small.paste(cov.crop((0, 285, 1080, 1635)).resize((180, 225)), (195, 0))
+    small.paste(th.resize((320, 180)), (390, 0))
+    small.save(os.path.join(BUILD, "glance_test.jpg"), quality=90)

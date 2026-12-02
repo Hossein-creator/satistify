@@ -93,3 +93,9 @@
   Der Nutzer wollte außerdem einen Prompt, um seine Social-Media-Accounts einzurichten: `dokumente/2026-12-02-prompt-social-media-einrichten.md`.
   Offen: Accountname, ob neue Accounts angelegt werden, Feedback zu v2.
 - 2026-12-02: **ALLES AUF ENGLISCH** (Nutzer-Wunsch) für das Format „Körper von innen“: Texte im Video, Beschriftungen, Zähler (SLOW MO, SEC, MIN, HR, DAY), Captions, Accounts. Englische Testfassung: `videos/2026-12-02-test-papercut-en/` (an den Nutzer geschickt). Englischer Setup-Prompt: `dokumente/2026-12-02-prompt-social-media-setup-english.md`.
+- 2026-12-02: Recherche „Wie große YouTuber und Agenturen Thumbnails und Videos bauen“ → `dokumente/2026-12-02-recherche-thumbnails-und-videos.md`. Umgesetzt im Renderer und festgehalten im neuen Playbook `playbook/KOERPER-PLAYBOOK.md`:
+  - sichere Bildbereiche
+  - Hook in 2. Person ab dem ersten Bild
+  - Loop-Ende
+  - automatisches Cover 9:16, Thumbnail 16:9 und Glance-Test
+  - Caption und Upload-Paket
