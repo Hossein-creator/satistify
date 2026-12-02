@@ -418,6 +418,135 @@ def extra_sfx(kind):
     return R.sfx(kind)
 
 
+# ---------------------------------------------------------------- Thumbnails (eigene pro Video, rotes Design)
+RED = (226, 24, 36)
+RED_DARK = (92, 0, 10)
+WHITE = (255, 255, 255)
+
+
+def red_grade(img, strength=0.55):
+    """Farblook Richtung Rot + rote Vignette (Thumbnail-Stil des Kanals)."""
+    a = np.asarray(img.convert("RGB"), np.float32)
+    lum = a.mean(axis=2, keepdims=True)
+    red = np.concatenate([lum * 1.25 + 30, lum * 0.42, lum * 0.42], axis=2)
+    a = a * (1 - strength) + red * strength
+    a = np.clip((a - 128) * 1.15 + 128, 0, 255)
+    h, w = a.shape[:2]
+    ys, xs = np.mgrid[0:h, 0:w].astype(np.float32)
+    v = np.clip(((xs - w / 2) / (w * 0.6)) ** 2 + ((ys - h / 2) / (h * 0.6)) ** 2, 0, 1)[..., None]
+    a = a * (1 - 0.7 * v) + np.array(RED_DARK, np.float32) * 0.7 * v
+    return Image.fromarray(a.astype(np.uint8)).convert("RGBA")
+
+
+def red_banner(d, cx, cy, txt, f, pad=26, tilt=0):
+    tw = f.getlength(txt)
+    bb = f.getbbox(txt)
+    th = bb[3] - bb[1]
+    x0, x1, y0, y1 = cx - tw / 2 - pad, cx + tw / 2 + pad, cy - th / 2 - pad * 0.7, cy + th / 2 + pad * 0.7
+    d.polygon([(x0 + 10, y0 + 12), (x1 + 10, y0 + 12 - tilt), (x1 + 10, y1 + 12 - tilt), (x0 + 10, y1 + 12)], fill=(0, 0, 0, 200))
+    d.polygon([(x0, y0), (x1, y0 - tilt), (x1, y1 - tilt), (x0, y1)], fill=RED + (255,), outline=WHITE + (255,))
+    text_stroke(d, (cx, cy - tilt / 2), txt, f, WHITE + (255,), 0, "mm")
+
+
+def make_thumbnails(meta, section, inset, out_dir, build_dir, focus=(540, 900, 2.1)):
+    """Eigenes Cover 9:16 + Thumbnail 16:9 pro Video.
+    meta: {cover_top, cover_main, badge, titles[3]} ; section: Welt-Bild (Querschnitt) ; inset: Aussenansicht (quadratisch)."""
+    os.makedirs(out_dir, exist_ok=True)
+    cx, cy, z = focus
+    cov = red_grade(camera(section.convert("RGB"), cx, cy, z))
+    ov = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    g = ImageDraw.Draw(ov)
+    for y in range(0, 900):  # oben dunkelrot -> transparent (Platz fuer Text)
+        g.line([(0, y), (W, y)], fill=RED_DARK + (int(235 * (1 - y / 900) ** 1.2),))
+    cov.alpha_composite(ov)
+    d = ImageDraw.Draw(cov)
+    # Lupe mit Aussenansicht + Pfeil
+    r = 175
+    ox, oy = 80, 1120
+    ins = inset.convert("RGB").resize((2 * r, 2 * r), Image.LANCZOS)
+    m = Image.new("L", (2 * r, 2 * r), 0)
+    ImageDraw.Draw(m).ellipse([0, 0, 2 * r - 1, 2 * r - 1], fill=255)
+    d.ellipse([ox - 16, oy - 16, ox + 2 * r + 16, oy + 2 * r + 16], fill=WHITE + (255,))
+    d.ellipse([ox - 10, oy - 10, ox + 2 * r + 10, oy + 2 * r + 10], fill=RED + (255,))
+    cov.paste(ins, (ox, oy), m)
+    ax0, ay0, ax1, ay1 = ox + 2 * r - 20, oy + 40, 500, 1000
+    d.line([(ax0, ay0), (ax1, ay1)], fill=WHITE + (255,), width=22)
+    d.line([(ax0, ay0), (ax1, ay1)], fill=RED + (255,), width=12)
+    ang = math.atan2(ay1 - ay0, ax1 - ax0)
+    tip = (ax1 + math.cos(ang) * 30, ay1 + math.sin(ang) * 30)
+    left = (ax1 + math.cos(ang + 2.4) * 34, ay1 + math.sin(ang + 2.4) * 34)
+    right = (ax1 + math.cos(ang - 2.4) * 34, ay1 + math.sin(ang - 2.4) * 34)
+    d.polygon([tip, left, right], fill=RED + (255,), outline=WHITE + (255,))
+    # Text: max. 4 Woerter, weiss + rotes Band
+    text_stroke(d, (W / 2, 400), meta["cover_top"], font(ANTON, 112), WHITE + (255,), 9, "mm")
+    fm = font(ANTON, 176)
+    while fm.getlength(meta["cover_main"]) > W - 160:
+        fm = font(ANTON, fm.size - 8)
+    red_banner(d, W / 2, 580, meta["cover_main"], fm, tilt=14)
+    if meta.get("badge"):
+        f = font(MONO, 48)
+        tw = f.getlength(meta["badge"])
+        d.rounded_rectangle([W / 2 - tw / 2 - 30, 735, W / 2 + tw / 2 + 30, 813], radius=39, fill=(20, 0, 4, 235),
+                            outline=RED + (255,), width=5)
+        text_stroke(d, (W / 2, 774), meta["badge"], f, WHITE + (255,), 0, "mm")
+    cov = cov.convert("RGB")
+    cov.save(os.path.join(out_dir, "cover_9x16.jpg"), quality=92)
+    # 16:9
+    th = Image.new("RGB", (1280, 720), RED_DARK)
+    right = red_grade(camera(section.convert("RGB"), cx, cy - 20, z * 1.15)).convert("RGB")
+    right = right.crop((0, 560, 1080, 1360)).resize((810, 600))
+    th.paste(right, (470, 60))
+    gm = Image.new("L", (360, 720), 0)
+    for x in range(360):
+        ImageDraw.Draw(gm).line([(x, 0), (x, 720)], fill=int(255 * (1 - x / 360) ** 0.8))
+    th.paste(Image.new("RGB", (360, 720), RED_DARK), (470, 0), gm)
+    thr = th.convert("RGBA")
+    dt = ImageDraw.Draw(thr)
+    words = meta["cover_top"].split()
+    y = 150
+    for wd in words:
+        text_stroke(dt, (60, y), wd, font(ANTON, 118), WHITE + (255,), 8, "lm")
+        y += 128
+    f2 = font(ANTON, 128)
+    while f2.getlength(meta["cover_main"]) > 600:
+        f2 = font(ANTON, f2.size - 6)
+    tw = f2.getlength(meta["cover_main"])
+    red_banner(dt, 60 + tw / 2 + 20, y + 40, meta["cover_main"], f2, pad=20, tilt=8)
+    ins2 = inset.convert("RGB").resize((220, 220), Image.LANCZOS)
+    m2 = Image.new("L", (220, 220), 0)
+    ImageDraw.Draw(m2).ellipse([0, 0, 219, 219], fill=255)
+    dt.ellipse([1028, 448, 1252, 672], fill=WHITE + (255,))
+    dt.ellipse([1032, 452, 1248, 668], fill=RED + (255,))
+    thr.paste(ins2, (1030, 450), m2)
+    th = thr.convert("RGB")
+    th.save(os.path.join(out_dir, "thumbnail_16x9.jpg"), quality=92)
+    # Glance-Test (klein wie im Feed)
+    small = Image.new("RGB", (2 * 180 + 30 + 320, 320), (30, 30, 30))
+    small.paste(cov.resize((180, 320)), (0, 0))
+    small.paste(cov.crop((0, 285, 1080, 1635)).resize((180, 225)), (195, 0))
+    small.paste(th.resize((320, 180)), (390, 0))
+    small.save(os.path.join(build_dir, "glance_test.jpg"), quality=90)
+    write_meta(meta, out_dir)
+
+
+def write_meta(meta, out_dir):
+    """meta.json + Titel-Pruefung: jeder Titel/Cover-Text darf im Kanal nur EINMAL vorkommen."""
+    import glob
+    import json
+    vid_dir = os.path.dirname(out_dir)
+    root = os.path.dirname(vid_dir)
+    mine = {t.lower() for t in meta["titles"]} | {(meta["cover_top"] + " " + meta["cover_main"]).lower()}
+    for p in glob.glob(os.path.join(root, "*", "meta.json")):
+        if os.path.dirname(p) == vid_dir:
+            continue
+        other = json.load(open(p))
+        theirs = {t.lower() for t in other.get("titles", [])} | {(other["cover_top"] + " " + other["cover_main"]).lower()}
+        dup = mine & theirs
+        if dup:
+            raise SystemExit(f"Titel/Cover schon verwendet in {p}: {dup} - bitte neuen Titel waehlen.")
+    json.dump(meta, open(os.path.join(vid_dir, "meta.json"), "w"), ensure_ascii=False, indent=2)
+
+
 # ---------------------------------------------------------------- Rendering-Pipeline
 def encode(frame_fn, n_frames, out_mp4, wav, procs=4):
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),

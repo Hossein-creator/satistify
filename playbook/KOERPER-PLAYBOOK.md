@@ -44,9 +44,24 @@ Recherche dazu: `dokumente/2026-12-02-recherche-thumbnails-und-videos.md`.
    - LABELS
    - COUNTER
    - Soundeffekte
-   - Cover-Text in `make_covers`
+   - **`META` (eigene Titel + Thumbnail-Texte für JEDES Video):**
+     - 3 neue Titel
+     - `cover_top` (1–2 Wörter, weiß)
+     - `cover_main` (1–2 Wörter, weiß auf rotem Band)
+     - `badge` (z. B. Zeitspanne)
+     - `make_covers` liefert Querschnitt und Außenansicht für die Lupe.
+     - Doppelte Titel/Cover-Texte bricht `write_meta` automatisch ab.
    - OUT_DIR `videos/JJJJ-MM-TT-<thema>-en`
 4. `python3 video-studio/koerper.py <thema> --preview` ausführen und Standbilder, Cover und Glance-Test prüfen.
 5. Video rendern und prüfen: Lautstärke um -14 dB, keine Stille, Loop (erstes Bild = letztes Bild).
 6. Komprimieren (crf 24, maxrate 3M), `caption.txt` + `upload.md` schreiben und prüfen.
 7. Committen, pushen, dem Nutzer schicken. Posten über Metricool erst, wenn die neuen Accounts verbunden sind.
+
+## Thumbnail-Design (Nutzer-Wunsch 02.12.2026: mehr ROT)
+- Jedes Video bekommt ein **eigenes** Thumbnail und **eigene** Titel. Wiederholungen sind verboten, die Prüfung läuft über `meta.json`.
+- **Rot-Look** (`K.make_thumbnails`):
+  - Bild rot eingefärbt, dunkelrote Vignette und dunkelroter Verlauf oben
+  - Haupt-Stichwort weiß auf **leuchtend rotem Band** (leicht schräg)
+  - Badge mit rotem Rand
+  - Lupe mit Außenansicht, rot-weißer Ring und Pfeil
+- 16:9-Thumbnail: dunkelroter Hintergrund, Text links, Motiv rechts, Lupe unten rechts.

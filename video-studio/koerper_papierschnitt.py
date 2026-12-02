@@ -870,63 +870,27 @@ def main(preview=False):
 
 
 # ================================================================ Thumbnail / Cover (nach Recherche 02.12.2026)
+# Eigene Titel + Thumbnail-Texte fuer DIESES Video (jedes Video bekommt neue, nie doppelt)
+META = {
+    "titles": [
+        "What Happens Inside Your Finger After a Paper Cut",
+        "Your Paper Cut, From the Inside",
+        "Why a 1 mm Paper Cut Hurts So Much",
+    ],
+    "cover_top": "INSIDE YOUR",
+    "cover_main": "PAPER CUT",
+    "badge": "0 SEC  >  7 DAYS",
+}
+
+
 def make_covers():
-    """Cover 9:16 (Shorts/Reels/TikTok) + Thumbnail 16:9 (lange Videos).
-    Regeln: 1 Motiv, max. 4 Woerter, starker Kontrast, Neugier ('was passiert als Naechstes?'),
-    Text in der 4:5-Mitte (Instagram-Raster schneidet oben/unten ab), Glance-Test in klein."""
+    """Cover 9:16 + Thumbnail 16:9 im roten Kanal-Design (Engine: K.make_thumbnails)."""
     t = G["starts"]["fibrin"] + G["durs"]["fibrin"] * 0.5
-    world = frame_section(t).convert("RGB")
-    sec = K.camera(world, CX, 900, 2.1)                  # Wunde gross: Blut, Plaettchen, Netz
-    arr = np.asarray(sec, np.float32)
-    ys = np.arange(H, dtype=np.float32)[:, None, None]
-    arr *= np.clip(0.35 + (ys - 300) / 700, 0.35, 1.0)    # oben dunkler fuer Text
-    arr = np.clip((arr - 128) * 1.12 + 128 + 6, 0, 255)  # mehr Kontrast/Saettigung
-    cov = Image.fromarray(arr.astype(np.uint8)).convert("RGBA")
-    d = ImageDraw.Draw(cov)
-    # Lupe: Finger mit Schnitt (Aussenansicht) -> Pfeil in den Querschnitt
+    world = frame_section(t)
     fin = G["finger"].copy()
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     draw_cut(lay, 1.0, beads=1.0)
     fin.alpha_composite(lay)
     mx, my = (CUT_A[0] + CUT_B[0]) / 2, (CUT_A[1] + CUT_B[1]) / 2
-    crop = fin.crop((int(mx - 210), int(my - 210), int(mx + 210), int(my + 210))).resize((330, 330), Image.LANCZOS)
-    m = Image.new("L", (330, 330), 0)
-    ImageDraw.Draw(m).ellipse([0, 0, 329, 329], fill=255)
-    ox, oy = 90, 1130
-    d.ellipse([ox - 12, oy - 12, ox + 342, oy + 342], fill=(255, 206, 70, 255))
-    cov.paste(crop, (ox, oy), m)
-    d.line([(ox + 300, oy + 60), (520, 980)], fill=(255, 206, 70, 255), width=12)
-    d.polygon([(500, 960), (548, 952), (530, 1000)], fill=(255, 206, 70, 255))
-    # Text (max. 4 Woerter): kurz, gross, hoher Kontrast
-    K.text_stroke(d, (W / 2, 420), "INSIDE YOUR", font(ANTON, 110), (255, 255, 255, 255), 9, "mm")
-    K.text_stroke(d, (W / 2, 590), "PAPER CUT", font(ANTON, 190), (255, 206, 70, 255), 12, "mm")
-    # Zeit-Versprechen als Badge
-    bt = "0 SEC  >  7 DAYS"
-    f = font(MONO, 50)
-    tw = f.getlength(bt)
-    d.rounded_rectangle([W / 2 - tw / 2 - 30, 720, W / 2 + tw / 2 + 30, 800], radius=40, fill=(10, 12, 16, 230),
-                        outline=(255, 255, 255, 255), width=4)
-    K.text_stroke(d, (W / 2, 760), bt, f, (255, 255, 255, 255), 0, "mm")
-    cov = cov.convert("RGB")
-    out = os.path.join(OUT_DIR, "output")
-    os.makedirs(out, exist_ok=True)
-    cov.save(os.path.join(out, "cover_9x16.jpg"), quality=92)
-    # 16:9: Text links, Motiv rechts
-    th = Image.new("RGB", (1280, 720), (11, 13, 17))
-    right = K.camera(world, CX, 880, 2.4).convert("RGB").crop((0, 560, 1080, 1360)).resize((810, 600))
-    th.paste(right, (470, 60))
-    g = Image.new("L", (300, 720), 0)
-    for x in range(300):
-        ImageDraw.Draw(g).line([(x, 0), (x, 720)], fill=int(255 * (1 - x / 300)))
-    th.paste(Image.new("RGB", (300, 720), (11, 13, 17)), (470, 0), g)
-    dt = ImageDraw.Draw(th)
-    K.text_stroke(dt, (60, 200), "INSIDE", font(ANTON, 120), (255, 255, 255), 8, "lm")
-    K.text_stroke(dt, (60, 330), "YOUR", font(ANTON, 120), (255, 255, 255), 8, "lm")
-    K.text_stroke(dt, (60, 480), "PAPER CUT", font(ANTON, 140), (255, 206, 70), 10, "lm")
-    th.save(os.path.join(out, "thumbnail_16x9.jpg"), quality=92)
-    # Glance-Test: wie es klein im Feed aussieht
-    small = Image.new("RGB", (2 * 180 + 30 + 320, 320), (30, 30, 30))
-    small.paste(cov.resize((180, 320)), (0, 0))
-    small.paste(cov.crop((0, 285, 1080, 1635)).resize((180, 225)), (195, 0))
-    small.paste(th.resize((320, 180)), (390, 0))
-    small.save(os.path.join(BUILD, "glance_test.jpg"), quality=90)
+    inset = fin.crop((int(mx - 210), int(my - 210), int(mx + 210), int(my + 210)))
+    K.make_thumbnails(META, world, inset, os.path.join(OUT_DIR, "output"), BUILD, focus=(CX, 900, 2.1))
