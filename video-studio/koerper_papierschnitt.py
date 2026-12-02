@@ -9,21 +9,21 @@ import koerper as K
 from koerper import W, H, FPS, clamp, ease, ease_out, ease_in, lerp, lerpc, font, MONO, ANTON
 import render as R
 
-OUT_DIR = os.path.join(os.path.dirname(K.HERE), "videos", "2026-12-02-test-papierschnitt-v2")
+OUT_DIR = os.path.join(os.path.dirname(K.HERE), "videos", "2026-12-02-test-papercut-en")
 BUILD = os.path.join(OUT_DIR, ".build")
 
 # Szenen: (Name, Sprechtext, Mindestdauer)
 SEGS = [  # (Name, Schritt-Text unten – ganz einfach, ohne Sprecher verstaendlich, Dauer s)
     ("hook", "", 2.8),
-    ("tief", "SCHNITT: NUR 1 MM TIEF", 2.3),
-    ("nerv", "NERVEN MELDEN: AUA!", 2.5),
-    ("blut", "ADER REISST. BLUT LÄUFT REIN", 2.8),
-    ("plaett", "BLUTPLÄTTCHEN STOPFEN DAS LOCH", 2.8),
-    ("fibrin", "EIN NETZ HÄLT DAS BLUT FEST", 2.6),
-    ("schorf", "OBEN WIRD ES ZU SCHORF", 2.5),
-    ("fress", "FRESSZELLEN FRESSEN BAKTERIEN", 3.2),
-    ("neu", "NEUE HAUT WÄCHST NACH", 2.8),
-    ("heil", "SCHORF FÄLLT AB. VERHEILT!", 2.8),
+    ("tief", "THE CUT IS ONLY 1 MM DEEP", 2.3),
+    ("nerv", "NERVES SCREAM: OUCH!", 2.5),
+    ("blut", "A TINY VESSEL TEARS. BLOOD FLOWS IN", 2.8),
+    ("plaett", "PLATELETS PLUG THE HOLE", 2.8),
+    ("fibrin", "A NET TRAPS THE BLOOD", 2.6),
+    ("schorf", "THE TOP DRIES INTO A SCAB", 2.5),
+    ("fress", "IMMUNE CELLS EAT BACTERIA", 3.2),
+    ("neu", "NEW SKIN GROWS BACK", 2.8),
+    ("heil", "THE SCAB FALLS OFF. HEALED!", 2.8),
     ("outro", "", 3.0),
 ]
 
@@ -350,16 +350,16 @@ def counter_value(t):
 
 # Beschriftungen: (Segment, Start-Anteil, Ende-Segment, Ziel (Welt), Textposition (Welt), Zeile1, Zeile2)
 LABELS = [
-    ("tief", 0.15, "tief", (CX + 52, 645), (CX + 150, 520), "SCHNITT", "1 MM"),
-    ("nerv", 0.1, "nerv", (494, 740), (300, 560), "NERV", "SCHMERZ!"),
-    ("blut", 0.12, "blut", (CX + 6, 1040), (CX + 140, 1180), "ADER", "KAPUTT"),
-    ("plaett", 0.15, "plaett", None, (CX + 170, 820), "BLUTPLÄTTCHEN", "KLEBEN"),
-    ("fibrin", 0.2, "fibrin", None, (CX + 170, 840), "NETZ", "FIBRIN"),
-    ("schorf", 0.25, "schorf", (CX, 618), (CX + 120, 500), "SCHORF", "= PFLASTER"),
-    ("fress", 0.12, "fress", None, (CX - 110, 520), "BAKTERIEN", ""),
-    ("fress", 0.5, "fress", None, (CX + 170, 980), "FRESSZELLE", "MAMPF"),
-    ("neu", 0.15, "neu", None, (CX + 170, 980), "NEUE HAUT", ""),
-    ("heil", 0.55, "heil", (CX, 640), (CX + 120, 520), "VERHEILT", ""),
+    ("tief", 0.15, "tief", (CX + 52, 645), (CX + 150, 520), "CUT", "1 MM"),
+    ("nerv", 0.1, "nerv", (494, 740), (300, 560), "NERVE", "PAIN!"),
+    ("blut", 0.12, "blut", (CX + 6, 1040), (CX + 140, 1180), "VESSEL", "TORN"),
+    ("plaett", 0.15, "plaett", None, (CX + 170, 820), "PLATELETS", "STICK"),
+    ("fibrin", 0.2, "fibrin", None, (CX + 170, 840), "FIBRIN NET", "TRAPS CELLS"),
+    ("schorf", 0.25, "schorf", (CX, 618), (CX + 120, 500), "SCAB", "= BANDAGE"),
+    ("fress", 0.12, "fress", None, (CX - 110, 520), "BACTERIA", ""),
+    ("fress", 0.5, "fress", None, (CX + 170, 980), "MACROPHAGE", "NOM NOM"),
+    ("neu", 0.15, "neu", None, (CX + 170, 980), "NEW SKIN", ""),
+    ("heil", 0.55, "heil", (CX, 640), (CX + 120, 520), "HEALED", ""),
 ]
 
 
@@ -716,8 +716,8 @@ def render_frame(i):
             # Hook-Titel
             a = int(255 * clamp(tl / 0.25) * clamp((1.4 - z) / 0.3))
             f = font(ANTON, 120)
-            K.text_stroke(d, (W / 2, 250), "PAPIERSCHNITT", f, (255, 255, 255, a), 8, "mm")
-            K.text_stroke(d, (W / 2, 372), "VON INNEN", font(ANTON, 84), (255, 206, 70, a), 7, "mm")
+            K.text_stroke(d, (W / 2, 250), "PAPER CUT", f, (255, 255, 255, a), 8, "mm")
+            K.text_stroke(d, (W / 2, 372), "FROM THE INSIDE", font(ANTON, 84), (255, 206, 70, a), 7, "mm")
             bq = clamp((tl - 1.3) / 0.5)
             if bq > 0 and z < 1.2:
                 bw, bh = lerp(520, 260, ease_out(bq)), lerp(340, 150, ease_out(bq))
@@ -726,9 +726,9 @@ def render_frame(i):
     elif seg == "outro":
         po = P("outro", t)
         a = int(255 * ease_out(clamp((po - 0.2) / 0.1)))
-        K.text_stroke(d, (W / 2, 230), "WELCHE VERLETZUNG", font(ANTON, 96), (255, 255, 255, a), 7, "mm")
-        K.text_stroke(d, (W / 2, 340), "ALS NÄCHSTES?", font(ANTON, 96), (255, 206, 70, a), 7, "mm")
-        K.draw_label(d, (CUT_A[0] + CUT_B[0]) / 2, (CUT_A[1] + CUT_B[1]) / 2 + 4, 700, 1080, "VERHEILT", "NACH 7 TAGEN",
+        K.text_stroke(d, (W / 2, 230), "WHICH INJURY", font(ANTON, 96), (255, 255, 255, a), 7, "mm")
+        K.text_stroke(d, (W / 2, 340), "SHOULD BE NEXT?", font(ANTON, 96), (255, 206, 70, a), 7, "mm")
+        K.draw_label(d, (CUT_A[0] + CUT_B[0]) / 2, (CUT_A[1] + CUT_B[1]) / 2 + 4, 700, 1080, "HEALED", "AFTER 7 DAYS",
                      clamp((po - 0.15) / 0.35))
     else:
         # Zaehler
@@ -779,17 +779,17 @@ def fmt_counter(v):
 def dyn_anchor(l1, t):
     st = state(t)
     k, hu = st["k"], st["heal_up"]
-    if l1 == "BLUTPLÄTTCHEN":
+    if l1 == "PLATELETS":
         return wpos(0.7, 1.0, k, hu)
-    if l1 == "NETZ":
+    if l1 == "FIBRIN NET":
         return wpos(0.6, 0.2, k, hu)
-    if l1 == "BAKTERIEN":
+    if l1 == "BACTERIA":
         b = G["bact"][0]
         return (b[0], b[1])
-    if l1 == "FRESSZELLE":
+    if l1 == "MACROPHAGE":
         b = G["bact"][3]
         return (b[0] + 0, b[1] + 34)
-    if l1 == "NEUE HAUT":
+    if l1 == "NEW SKIN":
         return wpos(0.45, 1.05, k, hu)
     return (CX, 800)
 

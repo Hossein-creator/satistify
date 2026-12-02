@@ -92,3 +92,4 @@
   - Version 2: `videos/2026-12-02-test-papierschnitt-v2/`, 30 s, 9 nummerierte Schritte, an den Nutzer geschickt.
   Der Nutzer wollte außerdem einen Prompt, um seine Social-Media-Accounts einzurichten: `dokumente/2026-12-02-prompt-social-media-einrichten.md`.
   Offen: Accountname, ob neue Accounts angelegt werden, Feedback zu v2.
+- 2026-12-02: **ALLES AUF ENGLISCH** (Nutzer-Wunsch) für das Format „Körper von innen“: Texte im Video, Beschriftungen, Zähler (SLOW MO, SEC, MIN, HR, DAY), Captions, Accounts. Englische Testfassung: `videos/2026-12-02-test-papercut-en/` (an den Nutzer geschickt). Englischer Setup-Prompt: `dokumente/2026-12-02-prompt-social-media-setup-english.md`.

@@ -170,15 +170,15 @@ def draw_counter(d, mode, value_txt, alpha=255):
     col = (245, 245, 245, alpha)
     if mode == "slow":
         d.polygon([(x, y - 16), (x + 26, y), (x, y + 16)], fill=col)
-        text_stroke(d, (x + 44, y), "ZEITLUPE", font(MONO, 40), col, 3, "lm")
+        text_stroke(d, (x + 44, y), "SLOW MO", font(MONO, 40), col, 3, "lm")
     else:
         for k in (0, 24):
             d.polygon([(x + k, y - 16), (x + k + 24, y), (x + k, y + 16)], fill=col)
         num, unit = value_txt
         f = font(MONO, 44)
-        if unit == "TAG":
-            text_stroke(d, (x + 66, y), "TAG ", f, col, 3, "lm")
-            text_stroke(d, (x + 66 + f.getlength("TAG "), y), num, f, (255, 206, 70, alpha), 3, "lm")
+        if unit == "DAY":
+            text_stroke(d, (x + 66, y), "DAY ", f, col, 3, "lm")
+            text_stroke(d, (x + 66 + f.getlength("DAY "), y), num, f, (255, 206, 70, alpha), 3, "lm")
         else:
             text_stroke(d, (x + 66, y), num, f, (255, 206, 70, alpha), 3, "lm")
             text_stroke(d, (x + 66 + f.getlength(num + " "), y), unit, f, col, 3, "lm")
@@ -186,12 +186,12 @@ def draw_counter(d, mode, value_txt, alpha=255):
 
 def fmt_time(sec):
     if sec < 60:
-        return (str(int(sec)), "SEK")
+        return (str(int(sec)), "SEC")
     if sec < 3600:
         return (str(int(sec // 60)), "MIN")
     if sec < 86400:
-        return (str(int(sec // 3600)), "STD")
-    return (str(int(sec // 86400)), "TAG")
+        return (str(int(sec // 3600)), "HR")
+    return (str(int(sec // 86400)), "DAY")
 
 
 def draw_label(d, ax, ay, tx, ty, l1, l2, p, alpha=255):
