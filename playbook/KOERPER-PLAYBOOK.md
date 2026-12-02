@@ -34,3 +34,19 @@ Rendern: `python3 video-studio/koerper.py <thema>` (Thema-Datei `video-studio/ko
 10. Nach dem Posten: Klickrate, Wiedergabedauer und Prozentsatz in Metricool prüfen. Bei langen Videos 3 Thumbnails per Test & Compare testen.
 
 Recherche dazu: `dokumente/2026-12-02-recherche-thumbnails-und-videos.md`.
+
+## „generiere“ – Schritt für Schritt
+1. `memory/nutzer.md` lesen. Bereits gemachte Themen stehen in `videos/*-en/`.
+2. Neues Thema wählen und **3 Titel + Cover-Text** schreiben.
+3. `video-studio/koerper_papierschnitt.py` nach `koerper_<thema>.py` kopieren und anpassen:
+   - Gewebe/Szene
+   - SEGS (Schritt-Texte)
+   - LABELS
+   - COUNTER
+   - Soundeffekte
+   - Cover-Text in `make_covers`
+   - OUT_DIR `videos/JJJJ-MM-TT-<thema>-en`
+4. `python3 video-studio/koerper.py <thema> --preview` ausführen und Standbilder, Cover und Glance-Test prüfen.
+5. Video rendern und prüfen: Lautstärke um -14 dB, keine Stille, Loop (erstes Bild = letztes Bild).
+6. Komprimieren (crf 24, maxrate 3M), `caption.txt` + `upload.md` schreiben und prüfen.
+7. Committen, pushen, dem Nutzer schicken. Posten über Metricool erst, wenn die neuen Accounts verbunden sind.

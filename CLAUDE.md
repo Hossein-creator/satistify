@@ -24,8 +24,21 @@ Dateinamen: `JJJJ-MM-TT-kurzer-titel.md` (z. B. `2026-11-06-projektidee.md`).
 ## Sprache
 Der Nutzer schreibt Deutsch – Antworten und Dateien standardmäßig auf Deutsch.
 
-## Videos generieren (YouTube-Kanal: History / Doku / True History / historische Fakten)
-**Sagt der Nutzer „generiere“: Schritt für Schritt nach `playbook/GENERIERE.md` vorgehen.**
+## AKTUELLES SETUP (seit 02.12.2026): „Body From the Inside“ – englisch, ohne Sprecher
+- **Nische:** Medizin/Biologie einfach erklärt, also was nach einer Alltagsverletzung im Körper passiert (Heilungs-Zeitraffer im Querschnitt).
+- **Sagt der Nutzer „generiere“: nach `playbook/KOERPER-PLAYBOOK.md` vorgehen.**
+- **Video:** `python3 video-studio/koerper.py <thema>`. Vorlage ist `video-studio/koerper_papierschnitt.py`, ein neues Thema bekommt eine neue Datei `koerper_<thema>.py`.
+- **Ton:** kein Sprecher, eigene Hintergrundmusik, für JEDES Ereignis ein Soundeffekt.
+- **Text:** sehr einfach, nummerierte Schritt-Texte, alles auf ENGLISCH.
+- **Packaging zuerst:** 3 Titel und Cover. Regeln: Hook in 2. Person ab dem ersten Bild, Loop-Ende, Text nur in den sicheren Bereichen.
+- **Ausgabe:**
+  - automatisch: `cover_9x16.jpg`, `thumbnail_16x9.jpg`
+  - selbst schreiben: `caption.txt` (prüfen mit `tools/caption_check.py` und `tools/human_check.py`), `upload.md`
+- **Grundlagen:** Recherche `dokumente/2026-12-02-recherche-thumbnails-und-videos.md`, Referenz-Analyse `dokumente/2026-12-02-analyse-neue-nische-koerper.md`.
+- **Accounts:** Setup-Prompt `dokumente/2026-12-02-prompt-social-media-setup-english.md`. Die neuen Accounts sind noch offen; erst posten, wenn sie in Metricool verbunden sind.
+
+## (ALT, pausiert) History-Kanal „Was wirklich geschah“
+Die folgenden Regeln gelten nur noch für das alte History-Format (`playbook/GENERIERE.md`).
 Wenn der Nutzer ein Video, eine Videoidee, ein Skript oder eine Caption will:
 1. **Zuerst `playbook/VIDEO-PLAYBOOK.md` lesen** – dort stehen Stil, Ablauf, Regeln und Werkzeuge.
 2. **Immer diese Skills verwenden** (Wunsch des Nutzers):

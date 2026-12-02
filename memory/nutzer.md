@@ -99,3 +99,4 @@
   - Loop-Ende
   - automatisches Cover 9:16, Thumbnail 16:9 und Glance-Test
   - Caption und Upload-Paket
+- 2026-12-02: Nutzer: „speichere das alles in meine Setup“. Das neue Format „Body From the Inside“ ist jetzt das **Haupt-Setup** in CLAUDE.md (oben). History ist als alt/pausiert markiert. Der „generiere“-Ablauf steht in `playbook/KOERPER-PLAYBOOK.md`.
