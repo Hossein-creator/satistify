@@ -65,3 +65,4 @@ Recherche dazu: `dokumente/2026-12-02-recherche-thumbnails-und-videos.md`.
   - Badge mit rotem Rand
   - Lupe mit Außenansicht, rot-weißer Ring und Pfeil
 - 16:9-Thumbnail: dunkelroter Hintergrund, Text links, Motiv rechts, Lupe unten rechts.
+- **Thumbnail im Video:** Das Cover 9:16 wird automatisch als **letzte 3 Bilder (~0,1 s)** ans Video gehängt (`K.COVER_TAIL_FRAMES`). Beim Hochladen dieses letzte Bild als Cover auswählen, wenn kein eigenes Cover hochgeladen werden kann.

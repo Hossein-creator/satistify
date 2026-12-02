@@ -104,3 +104,4 @@
   - Umgesetzt: `K.make_thumbnails` (Rot-Design) und `META` pro Video.
   - Doppelte Titel werden über `meta.json` automatisch blockiert.
   - Neues Papierschnitt-Cover an den Nutzer geschickt.
+- 2026-12-02: Nutzer will das Thumbnail IM Video, und zwar **am Ende** (letzte ~0,1 s, 3 Bilder). Umgesetzt in koerper.py (encode tail_image), gilt für alle Videos.

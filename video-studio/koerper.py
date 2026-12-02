@@ -548,7 +548,10 @@ def write_meta(meta, out_dir):
 
 
 # ---------------------------------------------------------------- Rendering-Pipeline
-def encode(frame_fn, n_frames, out_mp4, wav, procs=4):
+COVER_TAIL_FRAMES = 3   # Nutzer-Wunsch 02.12.2026: Thumbnail als letzte ~0,1 s ins Video (als Cover auswaehlbar)
+
+
+def encode(frame_fn, n_frames, out_mp4, wav, procs=4, tail_image=None):
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
            "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out_mp4]
@@ -558,6 +561,10 @@ def encode(frame_fn, n_frames, out_mp4, wav, procs=4):
             p.stdin.write(fr)
             if i % 150 == 0:
                 print(f"  Frame {i}/{n_frames}", flush=True)
+    if tail_image is not None:
+        tb = Image.open(tail_image).convert("RGB").resize((W, H)).tobytes()
+        for _ in range(COVER_TAIL_FRAMES):
+            p.stdin.write(tb)
     p.stdin.close()
     p.wait()
 

@@ -861,11 +861,12 @@ def main(preview=False):
         sheet.save(p, quality=88)
         print(p)
         return
+    make_covers()   # zuerst: das Cover kommt als letzte Bilder ins Video
     wav = os.path.join(BUILD, "mix.wav")
-    K.build_audio(total, [], sfx_events(), wav, music=True)
+    K.build_audio(total + K.COVER_TAIL_FRAMES / FPS, [], sfx_events(), wav, music=True)
     out = os.path.join(OUT_DIR, "output", "video.mp4")
-    K.encode(render_frame, n, out, wav, procs=os.cpu_count() or 4)
-    make_covers()
+    K.encode(render_frame, n, out, wav, procs=os.cpu_count() or 4,
+             tail_image=os.path.join(OUT_DIR, "output", "cover_9x16.jpg"))
     print(out)
 
 
