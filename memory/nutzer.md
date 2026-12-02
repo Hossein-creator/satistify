@@ -86,3 +86,9 @@
   - Neuer Renderer: `video-studio/koerper.py`.
   - Testvideo Papierschnitt: `videos/2026-12-02-test-papierschnitt/`, 41 s, an den Nutzer geschickt, Feedback offen.
   - Bis zur Rückmeldung nichts posten. Die Abend-Aufgabe (History) ist durch den Metricool-Blocker ohnehin pausiert.
+- 2026-12-02 Feedback zum Testvideo: „sieht gut aus“. Neue Regeln für das Format „Körper von innen“:
+  - **ohne Sprecher, mit Hintergrundmusik, für alles ein Soundeffekt**
+  - **sehr einfach**, auch ohne Sprecher verständlich
+  - Version 2: `videos/2026-12-02-test-papierschnitt-v2/`, 30 s, 9 nummerierte Schritte, an den Nutzer geschickt.
+  Der Nutzer wollte außerdem einen Prompt, um seine Social-Media-Accounts einzurichten: `dokumente/2026-12-02-prompt-social-media-einrichten.md`.
+  Offen: Accountname, ob neue Accounts angelegt werden, Feedback zu v2.

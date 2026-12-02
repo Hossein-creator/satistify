@@ -9,22 +9,22 @@ import koerper as K
 from koerper import W, H, FPS, clamp, ease, ease_out, ease_in, lerp, lerpc, font, MONO, ANTON
 import render as R
 
-OUT_DIR = os.path.join(os.path.dirname(K.HERE), "videos", "2026-12-02-test-papierschnitt")
+OUT_DIR = os.path.join(os.path.dirname(K.HERE), "videos", "2026-12-02-test-papierschnitt-v2")
 BUILD = os.path.join(OUT_DIR, ".build")
 
 # Szenen: (Name, Sprechtext, Mindestdauer)
-SEGS = [
-    ("hook", "Das passiert in deinem Finger nach einem Papierschnitt.", 3.6),
-    ("tief", "Der Schnitt ist kaum einen Millimeter tief.", 2.6),
-    ("nerv", "Aber genau hier sitzen besonders viele Nervenenden. Deshalb tut er so weh.", 3.0),
-    ("blut", "Eine winzige Kapillare reißt auf, und Blut läuft in den Spalt.", 3.0),
-    ("plaett", "Sofort kleben Blutplättchen an den Rändern und dichten das Leck ab.", 3.0),
-    ("fibrin", "Dann spannt sich ein Netz aus Fibrin und fängt rote Blutkörperchen ein.", 3.0),
-    ("schorf", "Oben trocknet alles zu Schorf, einem natürlichen Pflaster.", 3.0),
-    ("fress", "Nach einem Tag kommen Fresszellen und fressen eingedrungene Bakterien.", 3.2),
-    ("neu", "Gleichzeitig schieben sich neue Hautzellen vom Rand unter den Schorf.", 3.2),
-    ("heil", "Nach etwa einer Woche fällt der Schorf ab.", 3.0),
-    ("outro", "Welche Verletzung soll ich dir als Nächstes von innen zeigen?", 3.4),
+SEGS = [  # (Name, Schritt-Text unten – ganz einfach, ohne Sprecher verstaendlich, Dauer s)
+    ("hook", "", 2.8),
+    ("tief", "SCHNITT: NUR 1 MM TIEF", 2.3),
+    ("nerv", "NERVEN MELDEN: AUA!", 2.5),
+    ("blut", "ADER REISST. BLUT LÄUFT REIN", 2.8),
+    ("plaett", "BLUTPLÄTTCHEN STOPFEN DAS LOCH", 2.8),
+    ("fibrin", "EIN NETZ HÄLT DAS BLUT FEST", 2.6),
+    ("schorf", "OBEN WIRD ES ZU SCHORF", 2.5),
+    ("fress", "FRESSZELLEN FRESSEN BAKTERIEN", 3.2),
+    ("neu", "NEUE HAUT WÄCHST NACH", 2.8),
+    ("heil", "SCHORF FÄLLT AB. VERHEILT!", 2.8),
+    ("outro", "", 3.0),
 ]
 
 CX = 540.0
@@ -309,21 +309,11 @@ def wpos(f, s, k, heal_up):
 # ================================================================ Timeline
 def timeline():
     os.makedirs(BUILD, exist_ok=True)
-    starts, durs, voices = {}, {}, []
-    t = 0.0
-    import hashlib
-    for name, say, mind in SEGS:
-        h = hashlib.md5(f"thorsten-tief|1.0|{say}".encode()).hexdigest()[:10]
-        src = os.path.join(BUILD, f"tts_{name}_{h}.wav")
-        if not os.path.exists(src):
-            R.tts_preset(say, "thorsten-tief", 1.0, src)
-        sig = R.trim_silence(R.ffmpeg_to_mono(src))
-        lead = 0.45 if name == "hook" else 0.12
-        dur = max(mind, lead + len(sig) / R.SR + 0.3)
+    starts, durs, t = {}, {}, 0.0
+    for name, _txt, dur in SEGS:
         starts[name], durs[name] = t, dur
-        voices.append((t + lead, sig, name, say, len(sig) / R.SR))
         t += dur
-    return starts, durs, voices, t
+    return starts, durs, [], t
 
 
 def P(name, t, a=0.0, b=1.0):
@@ -360,15 +350,15 @@ def counter_value(t):
 
 # Beschriftungen: (Segment, Start-Anteil, Ende-Segment, Ziel (Welt), Textposition (Welt), Zeile1, Zeile2)
 LABELS = [
-    ("tief", 0.15, "tief", (CX + 52, 645), (CX + 150, 520), "SCHNITT", "UNTER 1 MM TIEF"),
-    ("nerv", 0.1, "nerv", (494, 740), (300, 560), "NERVENENDEN", "LIEGEN FREI"),
-    ("blut", 0.12, "blut", (CX + 6, 1040), (CX + 140, 1180), "KAPILLARE", "GERISSEN"),
-    ("plaett", 0.15, "plaett", None, (CX + 130, 1260), "BLUTPLÄTTCHEN", "DICHTEN AB"),
-    ("fibrin", 0.2, "fibrin", None, (CX + 140, 1240), "FIBRIN-NETZ", "FÄNGT BLUT EIN"),
-    ("schorf", 0.25, "schorf", (CX, 618), (CX + 120, 500), "SCHORF", "NATÜRLICHES PFLASTER"),
-    ("fress", 0.12, "fress", None, (CX - 110, 520), "BAKTERIEN", "DRINGEN EIN"),
-    ("fress", 0.5, "fress", None, (CX + 130, 1250), "FRESSZELLE", "FRISST BAKTERIEN"),
-    ("neu", 0.15, "neu", None, (CX + 150, 1150), "NEUE HAUTZELLEN", "SCHLIESSEN DIE LÜCKE"),
+    ("tief", 0.15, "tief", (CX + 52, 645), (CX + 150, 520), "SCHNITT", "1 MM"),
+    ("nerv", 0.1, "nerv", (494, 740), (300, 560), "NERV", "SCHMERZ!"),
+    ("blut", 0.12, "blut", (CX + 6, 1040), (CX + 140, 1180), "ADER", "KAPUTT"),
+    ("plaett", 0.15, "plaett", None, (CX + 170, 820), "BLUTPLÄTTCHEN", "KLEBEN"),
+    ("fibrin", 0.2, "fibrin", None, (CX + 170, 840), "NETZ", "FIBRIN"),
+    ("schorf", 0.25, "schorf", (CX, 618), (CX + 120, 500), "SCHORF", "= PFLASTER"),
+    ("fress", 0.12, "fress", None, (CX - 110, 520), "BAKTERIEN", ""),
+    ("fress", 0.5, "fress", None, (CX + 170, 980), "FRESSZELLE", "MAMPF"),
+    ("neu", 0.15, "neu", None, (CX + 170, 980), "NEUE HAUT", ""),
     ("heil", 0.55, "heil", (CX, 640), (CX + 120, 520), "VERHEILT", ""),
 ]
 
@@ -665,18 +655,43 @@ def frame_macro(t, outro=False):
     return img, (mx, my, 0, 1 + 5 * zq)
 
 
-def subtitles(d, t):
-    for (at, sig, name, say, vd) in G["voices"]:
-        if at - 0.05 <= t <= at + vd + 0.15:
-            timed = R.word_timings(say, vd)
-            for ch in R.chunk_words(timed, 3, 20):
-                s0, s1 = ch[0][1] + at, ch[-1][2] + at
-                if s0 <= t < s1 + 0.12:
-                    txt = " ".join(w[0] for w in ch).upper()
-                    q = ease_out((t - s0) / 0.12)
-                    f = font(MONO, int(lerp(50, 58, q)))
-                    K.text_stroke(d, (W / 2, 1640), txt, f, (255, 255, 255, 255), 7, "mm")
-                    return
+def headline(d, t):
+    """Grosser Schritt-Text unten (ersetzt den Sprecher): Nummer + einfacher Satz."""
+    steps = [x for x in SEGS if x[1]]
+    for n_, (name, txt, dur) in enumerate(steps, 1):
+        s0 = G["starts"][name]
+        if s0 <= t < s0 + dur:
+            q = ease_out((t - s0) / 0.25)
+            out = clamp((s0 + dur - t) / 0.15)
+            a = int(255 * min(q, out))
+            f = font(MONO, 54)
+            words = txt.split()
+            lines, cur = [], ""
+            for w_ in words:
+                if f.getlength((cur + " " + w_).strip()) > W - 140:
+                    lines.append(cur)
+                    cur = w_
+                else:
+                    cur = (cur + " " + w_).strip()
+            lines.append(cur)
+            y = 1600 - 34 * (len(lines) - 1) + (1 - q) * 40
+            tw = max(f.getlength(l_) for l_ in lines)
+            bx0, bx1 = W / 2 - tw / 2 - 34, W / 2 + tw / 2 + 34
+            by0, by1 = y - 54, y + 68 * (len(lines) - 1) + 46
+            d.rounded_rectangle([bx0, by0, bx1, by1], radius=22, fill=(10, 12, 16, int(a * 0.78)),
+                                outline=(255, 206, 70, a), width=4)
+            badge = f"{n_}"
+            d.ellipse([bx0 - 30, by0 - 30, bx0 + 30, by0 + 30], fill=(255, 206, 70, a))
+            K.text_stroke(d, (bx0, by0), badge, font(MONO, 40), (10, 12, 16, a), 0, "mm")
+            for li, l_ in enumerate(lines):
+                K.text_stroke(d, (W / 2, y + li * 68), l_, f, (255, 255, 255, a), 0, "mm")
+            # Fortschrittspunkte
+            for k_ in range(len(steps)):
+                cx_ = W / 2 + (k_ - (len(steps) - 1) / 2) * 34
+                r_ = 8 if k_ + 1 == n_ else 6
+                col = (255, 206, 70, a) if k_ + 1 <= n_ else (120, 120, 120, a)
+                d.ellipse([cx_ - r_, by1 + 34 - r_, cx_ + r_, by1 + 34 + r_], fill=col)
+            return
 
 
 def render_frame(i):
@@ -734,7 +749,10 @@ def render_frame(i):
             tx, ty = K.to_screen(*txt, cam)
             tx = clamp(tx, 30, W - 30)
             K.draw_label(d, ax, ay, tx, ty, l1, l2, clamp(p), int(255 * end_fade))
-    subtitles(d, t)
+            rq = (t * 1.6) % 1
+            rr = 14 + 40 * rq
+            d.ellipse([ax - rr, ay - rr, ax + rr, ay + rr], outline=(255, 206, 70, int(220 * (1 - rq) * end_fade)), width=4)
+    headline(d, t)
     img.alpha_composite(ov)
     arr = np.asarray(img.convert("RGB"), np.float32)
     arr *= G["vig"]
@@ -763,7 +781,7 @@ def dyn_anchor(l1, t):
     k, hu = st["k"], st["heal_up"]
     if l1 == "BLUTPLÄTTCHEN":
         return wpos(0.7, 1.0, k, hu)
-    if l1 == "FIBRIN-NETZ":
+    if l1 == "NETZ":
         return wpos(0.6, 0.2, k, hu)
     if l1 == "BAKTERIEN":
         b = G["bact"][0]
@@ -771,30 +789,46 @@ def dyn_anchor(l1, t):
     if l1 == "FRESSZELLE":
         b = G["bact"][3]
         return (b[0] + 0, b[1] + 34)
-    if l1 == "NEUE HAUTZELLEN":
+    if l1 == "NEUE HAUT":
         return wpos(0.45, 1.05, k, hu)
     return (CX, 800)
 
 
 # ================================================================ Ablauf
 def sfx_events():
+    """Fuer JEDES sichtbare Ereignis ein Soundeffekt."""
     S, D = G["starts"], G["durs"]
-    ev = [(0.45, "slice", 1.0), (0.55, "hit", 0.5), (S["hook"] + D["hook"] * 0.4, "tick", 0.5),
-          (S["hook"] + D["hook"] * 0.8, "whoosh", 0.9), (S["tief"], "glitch", 0.6), (S["tief"], "boom", 0.35),
-          (S["nerv"] + 0.1, "zap", 0.5), (S["nerv"] + D["nerv"] * 0.5, "zap", 0.4),
-          (S["blut"] + 0.3, "squish", 0.7), (S["blut"] + D["blut"] * 0.5, "bubble", 0.6),
-          (S["plaett"] + 0.4, "pop", 0.6), (S["plaett"] + 0.9, "pop", 0.5), (S["fibrin"] + 0.3, "whoosh", 0.4),
-          (S["schorf"] + 0.4, "hit", 0.25), (S["fress"] + D["fress"] * 0.55, "squish", 0.6),
-          (S["fress"] + D["fress"] * 0.75, "squish", 0.5), (S["heil"] + D["heil"] * 0.5, "whoosh", 0.6),
-          (S["heil"] + D["heil"] * 0.6, "ding", 0.8), (S["outro"], "whoosh", 0.8), (S["outro"], "glitch", 0.4)]
-    for (s, a0, *_rest) in LABELS:
-        ev.append((S[s] + D[s] * a0, "type", 0.35))
-    # Zaehler-Ticks
+    ev = []
+    hs = S["hook"]
+    ev += [(hs + 0.1, "whoosh", 0.6), (hs + 0.42, "slice", 1.0), (hs + 0.5, "hit", 0.6),
+           (hs + 0.95, "drip", 0.5), (hs + 1.2, "drip", 0.5), (hs + 1.45, "drip", 0.5),
+           (hs + 1.3, "tick", 0.6), (hs + 1.5, "tick", 0.6), (S["hook"] + D["hook"] * 0.78, "whoosh", 1.0)]
+    ev += [(S["tief"], "glitch", 0.7), (S["tief"], "boom", 0.5), (S["tief"] + 0.1, "slice", 0.6)]
+    ev += [(S["nerv"] + 0.05, "zap", 0.7), (S["nerv"] + 0.5, "heartbeat", 0.8), (S["nerv"] + 0.9, "zap", 0.5),
+           (S["nerv"] + 1.4, "heartbeat", 0.8), (S["nerv"] + 1.8, "zap", 0.5)]
+    ev += [(S["blut"] + 0.25, "squish", 0.8), (S["blut"] + 0.5, "bubble", 0.7), (S["blut"] + 1.4, "bubble", 0.7),
+           (S["blut"] + D["blut"] * 0.62, "drip", 0.8)]
+    for (f, s_, dl) in G["plates"][::3]:
+        ev.append((S["plaett"] + D["plaett"] * (dl * 0.6 + 0.3), "pop", 0.45))
+    ev += [(S["fibrin"] + D["fibrin"] * x, "stretch", 0.5) for x in (0.05, 0.3, 0.55)]
+    ev += [(S["schorf"] + 0.2, "crackle", 0.8), (S["schorf"] + 1.0, "crackle", 0.6)]
+    ev += [(S["fress"] + 0.05, "wiggle", 0.6), (S["fress"] + D["fress"] * 0.2, "squish", 0.5)]
+    for e in [0.55, 0.62, 0.7, 0.76, 0.82, 0.88, 0.93]:
+        ev.append((S["fress"] + D["fress"] * e, "gulp", 0.7))
+    ev += [(S["neu"] + D["neu"] * x, "sparkle", 0.4) for x in (0.1, 0.45, 0.8)]
+    ev += [(S["heil"] + D["heil"] * 0.45, "pop", 0.7), (S["heil"] + D["heil"] * 0.5, "whoosh", 0.7),
+           (S["heil"] + D["heil"] * 0.62, "ding", 0.9)]
+    ev += [(S["outro"], "whoosh", 0.9), (S["outro"], "glitch", 0.5), (S["outro"] + D["outro"] * 0.2, "ding", 0.6)]
+    for (s_, a0, *_rest) in LABELS:
+        ev.append((S[s_] + D[s_] * a0, "type", 0.4))
+    for name, txt, _ in SEGS:
+        if txt:
+            ev.append((S[name] + 0.02, "pop", 0.5))
     last = None
     for i in range(int(S["blut"] * FPS), int((S["heil"] + D["heil"]) * FPS), 3):
         v = K.fmt_time(counter_value(i / FPS))
         if v != last:
-            ev.append((i / FPS, "tick", 0.18))
+            ev.append((i / FPS, "tick", 0.22))
             last = v
     return ev
 
@@ -816,8 +850,8 @@ def main(preview=False):
         print(p)
         return
     wav = os.path.join(BUILD, "mix.wav")
-    K.build_audio(total, [(at, sig) for at, sig, *_ in G["voices"]], sfx_events(), wav)
-    out = os.path.join(OUT_DIR, "output", "video_ohne_musik.mp4")
+    K.build_audio(total, [], sfx_events(), wav, music=True)
+    out = os.path.join(OUT_DIR, "output", "video.mp4")
     K.encode(render_frame, n, out, wav, procs=os.cpu_count() or 4)
     Image.frombytes("RGB", (W, H), render_frame(int((G["starts"]["fibrin"] + 1.5) * FPS))).save(
         os.path.join(OUT_DIR, "output", "thumbnail.jpg"), quality=90)

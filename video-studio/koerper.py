@@ -206,14 +206,14 @@ def draw_label(d, ax, ay, tx, ty, l1, l2, p, alpha=255):
     d.ellipse([ax - r, ay - r, ax + r, ay + r], fill=(255, 255, 255, alpha), outline=(0, 0, 0, alpha), width=2)
     n = int(clamp((p - 0.25) / 0.75) * (len(l1) + len(l2)) * 1.0 + 0.999) if p > 0.25 else 0
     s1, s2 = l1[:n], l2[:max(0, n - len(l1))]
-    f1, f2 = font(MONO, 40), font(MONO, 34)
+    f1, f2 = font(MONO, 46), font(MONO, 38)
     up = ty < ay
-    y1 = ty - (78 if up else -4)
+    y1 = ty - (92 if up else -4)
     tw = max(f1.getlength(l1), f2.getlength(l2))
     x0 = tx if tx >= ax - 5 else tx - tw          # Text immer komplett im Bild
     x0 = max(28, min(W - 28 - tw, x0))
     text_stroke(d, (x0, y1), s1, f1, (255, 255, 255, alpha), 5, "la")
-    text_stroke(d, (x0, y1 + 44), s2, f2, (255, 206, 70, alpha), 5, "la")
+    text_stroke(d, (x0, y1 + 50), s2, f2, (255, 206, 70, alpha), 5, "la")
 
 
 def draw_brackets(d, cx, cy, w, h, col, L=34, wd=6):
@@ -253,13 +253,65 @@ def vignette_mask():
 
 
 # ---------------------------------------------------------------- Audio
-def build_audio(total, voices, events, out_wav):
+def music_loop(total, bpm=104, seed=3):
+    """Eigene, lizenzfreie Hintergrundmusik: leichter, neugieriger Wissenschafts-Lofi
+    (Pad + Pluck-Arpeggio + weiche Kick/Hi-Hat). Kein Content-ID-Risiko."""
+    n = int((total + 1) * SR)
+    t = np.arange(n) / SR
+    beat = 60 / bpm
+    bar = beat * 4
+    rng = np.random.default_rng(seed)
+    out = np.zeros(n, np.float32)
+    # Akkorde Am - F - C - G (Grundtoene in Hz)
+    chords = [[220.0, 261.63, 329.63], [174.61, 220.0, 261.63], [196.0, 261.63, 329.63], [196.0, 246.94, 293.66]]
+    nb = int(total / bar) + 2
+    for b in range(nb):
+        ch = chords[b % 4]
+        i0, i1 = int(b * bar * SR), min(n, int((b + 1) * bar * SR))
+        if i0 >= n:
+            break
+        tt = t[i0:i1] - b * bar
+        env = np.minimum(1, tt / 0.4) * np.minimum(1, (bar - tt) / 0.3)
+        for f in ch:  # weiches Pad
+            out[i0:i1] += 0.05 * env * (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * f * 2.002 * tt))
+        out[i0:i1] += 0.06 * env * np.sin(2 * np.pi * ch[0] / 2 * tt)  # Bass
+        for s in range(8):  # Pluck-Arpeggio in Achteln
+            f = ch[[0, 1, 2, 1, 0, 2, 1, 2][s]] * 2
+            j0 = i0 + int(s * beat / 2 * SR)
+            L = int(0.35 * SR)
+            j1 = min(n, j0 + L)
+            if j0 >= n:
+                break
+            u = np.arange(j1 - j0) / SR
+            out[j0:j1] += 0.07 * np.exp(-u * 9) * (np.sin(2 * np.pi * f * u) + 0.25 * np.sin(2 * np.pi * f * 3 * u))
+        for s in range(4):  # Kick auf 1 und 3, Hi-Hat in Achteln
+            j0 = i0 + int(s * beat * SR)
+            if j0 >= n:
+                break
+            if s in (0, 2):
+                L = min(n - j0, int(0.25 * SR))
+                u = np.arange(L) / SR
+                out[j0:j0 + L] += 0.22 * np.sin(2 * np.pi * (50 + 70 * np.exp(-u * 30)) * u) * np.exp(-u * 12)
+            for hh in (0, 0.5):
+                h0 = j0 + int(hh * beat * SR)
+                L = min(n - h0, int(0.05 * SR))
+                if L <= 0:
+                    continue
+                x = rng.standard_normal(L)
+                x = x - np.convolve(x, np.ones(4) / 4, mode="same")
+                out[h0:h0 + L] += 0.035 * x * np.exp(-np.arange(L) / SR * 70)
+    fade = np.minimum(1, np.minimum(t / 1.0, (total - t) / 1.5).clip(0))
+    return (out * fade)[: int(total * SR)]
+
+
+def build_audio(total, voices, events, out_wav, music=True):
     track = np.zeros(int((total + 1) * SR), np.float32)
     vtrack = np.zeros_like(track)
     for at, sig in voices:
         R.add(vtrack, sig, at, 1.0)
-    lv = R.lufs(vtrack)
-    vtrack *= 10 ** ((-15.5 - lv) / 20)
+    if voices:
+        lv = R.lufs(vtrack)
+        vtrack *= 10 ** ((-15.5 - lv) / 20)
     sfx = np.zeros_like(track)
     cache = {}
     for at, kind, gain in events:
@@ -267,8 +319,15 @@ def build_audio(total, voices, events, out_wav):
             cache[kind] = extra_sfx(kind)
         R.add(sfx, cache[kind], at, gain)
     peak = np.max(np.abs(sfx)) or 1
-    sfx = sfx / peak * 0.35
+    sfx = sfx / peak * (0.35 if voices else 0.6)
     track = vtrack + sfx
+    if music:
+        m = music_loop(total)
+        m = np.pad(m, (0, len(track) - len(m)))
+        lm = R.lufs(m)
+        track += m * 10 ** ((-24 - lm) / 20)     # Musik deutlich unter den Effekten
+    lt = R.lufs(track[: int(total * SR)])
+    track *= 10 ** ((-14.5 - lt) / 20)
     track = np.tanh(track * 1.1) / 1.1
     track = track[: int(total * SR)]
     import wave
@@ -312,6 +371,42 @@ def extra_sfx(kind):
         n = int(0.3 * SR)
         x = np.repeat(rng.standard_normal(n // 200 + 1), 200)[:n] * 0.5
         return x * np.exp(-np.arange(n) / SR * 8)
+    if kind == "crackle":
+        n = int(0.6 * SR)
+        x = np.zeros(n)
+        for _ in range(40):
+            i = int(rng.random() * (n - 300))
+            x[i:i + 300] += rng.standard_normal(300) * np.exp(-np.arange(300) / 40) * rng.uniform(0.3, 1)
+        return 0.6 * x
+    if kind == "stretch":
+        n = int(0.5 * SR)
+        t = np.arange(n) / SR
+        f = 300 + 900 * t / t[-1]
+        return 0.3 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / t[-1]) * (1 + 0.3 * np.sin(2 * np.pi * 30 * t))
+    if kind == "gulp":
+        n = int(0.22 * SR)
+        t = np.arange(n) / SR
+        f = 420 - 300 * t / t[-1]
+        return 0.7 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 10)
+    if kind == "sparkle":
+        n = int(0.7 * SR)
+        t = np.arange(n) / SR
+        x = np.zeros(n)
+        for k, f in enumerate((1568, 2093, 2637, 3136)):
+            i = int(k * 0.06 * SR)
+            u = t[: n - i]
+            x[i:] += 0.25 * np.sin(2 * np.pi * f * u) * np.exp(-u * 8)
+        return x
+    if kind == "wiggle":
+        n = int(0.4 * SR)
+        t = np.arange(n) / SR
+        f = 600 + 200 * np.sin(2 * np.pi * 14 * t)
+        return 0.25 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / t[-1])
+    if kind == "drip":
+        n = int(0.18 * SR)
+        t = np.arange(n) / SR
+        f = 900 + 1400 * t / t[-1]
+        return 0.5 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 25)
     if kind == "type":
         return R.type_ticks()
     return R.sfx(kind)
