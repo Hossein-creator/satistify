@@ -107,3 +107,4 @@
 - 2026-12-02: Nutzer will das Thumbnail IM Video, und zwar **am Ende** (letzte ~0,1 s, 3 Bilder). Umgesetzt in koerper.py (encode tail_image), gilt für alle Videos.
 - 2026-12-02 Abendlauf (History-Trigger): History ist laut Setup pausiert, der Nutzer hat auf „Body From the Inside“ (englisch) umgestellt. Keine History-Videos produziert, nichts eingeplant. Der Trigger muss auf das neue Format umgestellt werden, sobald die neuen Accounts in Metricool verbunden sind.
 - 2026-12-03 Abendlauf (History-Trigger): History pausiert, keine Antwort vom Nutzer. Nichts produziert, nichts eingeplant.
+- 2026-12-04 Abendlauf (History-Trigger): History pausiert, weiterhin keine Antwort vom Nutzer. Nichts produziert, nichts eingeplant.
