@@ -117,7 +117,7 @@ Die Serie umfasst nicht nur den Skorpion, sondern Tierstiche und -bisse allgemei
 | wasp sting | Arm | glatter Stachel, kann mehrfach stechen |
 | mosquito bite | Arm | Rüssel sucht ein Gefäß, Speichel betäubt, Histamin macht die Quaddel |
 | tick bite | Bein | Widerhaken-Rüssel, Zement, saugt tagelang |
-| scorpion sting | Fuß | Gift blockiert die Nerven-Kanäle |
+| scorpion sting | Fuß | Gift blockiert die Nerven-Kanäle (ERLEDIGT 10.12.2026: `koerper_skorpionstich.py`) |
 | jellyfish sting | Bein | Nesselzellen schießen Harpunen ab |
 | spider bite | Hand | 2 Kieferklauen, Gift ins Gewebe |
 | snake bite | Knöchel | 2 Giftzähne, Gift im Blut |
