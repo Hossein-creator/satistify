@@ -24,7 +24,7 @@ Dateinamen: `JJJJ-MM-TT-kurzer-titel.md` (z. B. `2026-11-06-projektidee.md`).
 ## Sprache
 Der Nutzer schreibt Deutsch – Antworten und Dateien standardmäßig auf Deutsch.
 
-## AKTUELLES SETUP (seit 02.12.2026): „Body From the Inside“ – englisch, ohne Sprecher
+## AKTUELLES SETUP (seit 02.12.2026): „Body From the Inside“ – englisch, MIT Sprecher (seit 10.12.2026)
 - **Nische:** Medizin/Biologie einfach erklärt, also was nach einer Alltagsverletzung im Körper passiert (Heilungs-Zeitraffer im Querschnitt).
 - **Seit 10.12.2026:**
   - Neue Serie „Animal Stings & Bites“ (Tierstiche und -bisse allgemein).
@@ -32,7 +32,10 @@ Der Nutzer schreibt Deutsch – Antworten und Dateien standardmäßig auf Deutsc
   - Beides steht in `playbook/KOERPER-PLAYBOOK.md`.
 - **Sagt der Nutzer „generiere“: nach `playbook/KOERPER-PLAYBOOK.md` vorgehen.**
 - **Video:** `python3 video-studio/koerper.py <thema>`. Vorlage ist `video-studio/koerper_papierschnitt.py`, ein neues Thema bekommt eine neue Datei `koerper_<thema>.py`.
-- **Ton:** kein Sprecher, eigene Hintergrundmusik, für JEDES Ereignis ein Soundeffekt.
+- **Ton (seit 10.12.2026):**
+  - **Sprecher ist ElevenLabs „Liam“** (voice_id TX3LPaxmHKxFdv7VOQHJ, `eleven:liam`, Modell eleven_multilingual_v2), so wie in den Referenzvideos.
+  - Dazu eigene Hintergrundmusik leise unter der Stimme und für JEDES Ereignis ein Soundeffekt.
+  - Die Texte auf dem Bildschirm bleiben, damit man das Video auch ohne Ton versteht.
 - **Text:** sehr einfach, nummerierte Schritt-Texte, alles auf ENGLISCH.
 - **Packaging zuerst:** 3 Titel und Cover. Regeln: Hook in 2. Person ab dem ersten Bild, Loop-Ende, Text nur in den sicheren Bereichen.
 - **Ausgabe:**

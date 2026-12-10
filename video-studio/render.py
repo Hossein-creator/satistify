@@ -102,6 +102,7 @@ def tts(text, voice_name, length_scale, out_path):
 # ElevenLabs: Stimmen-Kürzel -> voice_id (nur vom Nutzer genehmigte Stimmen eintragen)
 ELEVEN_VOICES = {
     "george": "JBFqnCBsd6RMkjVDRZzb",  # genehmigt 06.11.2026 (Gratis-Plan)
+    "liam": "TX3LPaxmHKxFdv7VOQHJ",    # genehmigt 10.12.2026 fuer „Body From the Inside“ (englisch)
 }
 
 

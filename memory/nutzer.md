@@ -119,3 +119,4 @@
   - Neues Thema: Tierstiche und -bisse ALLGEMEIN (nicht nur Skorpion), als Serie „Animal Stings & Bites“.
 - 2026-12-10: Nutzer will bei jedem Stich und jeder Verletzung im Video einen ganz kurzen Kamera-Ruck (0,2–0,3 s, steht im KOERPER-PLAYBOOK). Testvideo noch NICHT bauen, erst auf Ansage.
 - 2026-12-10: Nutzer will jetzt doch einen SPRECHER (englisch, wie in den Referenzvideos), über ElevenLabs (Key als Netzwerk-Secret, funktioniert, Gratis-Plan, Kontingent zurückgesetzt). 6 Proben in notizen/stimmproben-en/ (A Brian, B Liam, C Charlie, D Daniel, E George, F Alice). Wahl des Nutzers ist noch offen.
+- 2026-12-10: **Sprecher gewählt: ElevenLabs „Liam“** (TX3LPaxmHKxFdv7VOQHJ, eleven:liam) für „Body From the Inside“. Das Setup ist jetzt MIT Sprecher, Musik leise darunter, Effekte und Bildtexte bleiben. Steht in CLAUDE.md, im KOERPER-PLAYBOOK und in render.py.

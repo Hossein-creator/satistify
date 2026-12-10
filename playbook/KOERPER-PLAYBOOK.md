@@ -1,4 +1,4 @@
-# Playbook „Body From the Inside“ (englisch, ohne Sprecher)
+# Playbook „Body From the Inside“ (englisch, mit Sprecher Liam seit 10.12.2026)
 
 Rendern: `python3 video-studio/koerper.py <thema>` (Thema-Datei `video-studio/koerper_<thema>.py`, Vorlage: `koerper_papierschnitt.py`).
 `--preview` erzeugt Standbilder, Cover und Glance-Test.
@@ -127,3 +127,23 @@ Die Serie umfasst nicht nur den Skorpion, sondern Tierstiche und -bisse allgemei
 - Für jedes Tier die Fakten prüfen (Wikipedia oder medizinische Quellen) und nichts dramatisieren.
 - Bei gefährlichen Tieren (Schlange, Skorpion, Qualle) endet das Video immer mit dem Hinweis auf medizinische Hilfe.
 - Einen Dateinamen pro Thema wählen, zum Beispiel `koerper_bienenstich.py` oder `koerper_mueckenstich.py`.
+
+## Sprecher (Nutzer-Wahl 10.12.2026): ElevenLabs „Liam“
+- **Stimme:**
+  - voice_id `TX3LPaxmHKxFdv7VOQHJ`, Kürzel `eleven:liam` in `render.py`, Modell `eleven_multilingual_v2`.
+  - Einstellungen wie in der genehmigten Probe: stability 0.4, similarity_boost 0.8, style 0.35, speaker_boost an.
+  - Die Probe liegt in `notizen/stimmproben-en/B_Liam.mp3`.
+- **Key:** Netzwerk-Secret der Umgebung (Header `xi-api-key: proxy-injected`), nie im Repo.
+- **Kontingent:**
+  - Gratis-Plan mit 10.000 Zeichen pro Monat, etwa 400–450 Zeichen pro Video, also ungefähr 20 Videos.
+  - Vor jedem Render mit `/v1/user/subscription` prüfen.
+  - Ist es leer: melden und ohne Rückfrage nicht auf eine andere Stimme ausweichen.
+- **Skript wie in den Referenzen:**
+  - Kurze Sätze in der 2. Person („your nerves fire“), Hook gesprochen in den ersten 3 s.
+  - Etwa 2,5 Wörter pro Sekunde.
+  - Pro Stufe 1–2 Sätze, Ende mit Erste-Hilfe-Tipp und Frage.
+- **Mix:**
+  - Stimme bei -15,5 LUFS.
+  - Effekte darunter (`build_audio` mit voices skaliert die Effekte automatisch leiser).
+  - Musik noch leiser als bisher, etwa -27 LUFS.
+- **Texte im Bild:** Die Untertitel-Box und die Namensschilder bleiben, damit man das Video auch ohne Ton versteht. Die Untertitel-Box zeigt eine kurze Fassung des Gesprochenen.
