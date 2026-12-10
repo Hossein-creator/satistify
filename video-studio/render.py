@@ -106,7 +106,8 @@ ELEVEN_VOICES = {
 }
 
 
-def tts_eleven(text, voice_name, out_path, prev_text="", next_text="", model="eleven_multilingual_v2", speed=1.0):
+def tts_eleven(text, voice_name, out_path, prev_text="", next_text="", model="eleven_multilingual_v2", speed=1.0,
+               settings=None):
     """ElevenLabs mit Zeitstempeln. Schreibt out_path (mp3) und out_path + '.json' (Zeichen-Zeiten).
     Key nur aus der Umgebung (ELEVENLABS_API_KEY), nie im Repo speichern."""
     import base64
@@ -116,8 +117,9 @@ def tts_eleven(text, voice_name, out_path, prev_text="", next_text="", model="el
     # Lokal ohne Proxy: ELEVENLABS_API_KEY setzen. Key nie ins Repo schreiben.
     key = os.environ.get("ELEVENLABS_API_KEY") or "proxy-injected"
     vid = ELEVEN_VOICES.get(voice_name, voice_name)
-    body = {"text": text, "model_id": model,
-            "voice_settings": {"stability": 0.5, "similarity_boost": 0.75, "style": 0.2, "speed": speed}}
+    vs = {"stability": 0.5, "similarity_boost": 0.75, "style": 0.2, "speed": speed}
+    vs.update(settings or {})
+    body = {"text": text, "model_id": model, "voice_settings": vs}
     if prev_text:
         body["previous_text"] = prev_text
     if next_text:

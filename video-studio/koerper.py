@@ -310,7 +310,7 @@ def music_loop(total, bpm=104, seed=3):
     return (out * fade)[: int(total * SR)]
 
 
-def build_audio(total, voices, events, out_wav, music=True):
+def build_audio(total, voices, events, out_wav, music=True, music_lufs=-24):
     track = np.zeros(int((total + 1) * SR), np.float32)
     vtrack = np.zeros_like(track)
     for at, sig in voices:
@@ -331,7 +331,7 @@ def build_audio(total, voices, events, out_wav, music=True):
         m = music_loop(total)
         m = np.pad(m, (0, len(track) - len(m)))
         lm = R.lufs(m)
-        track += m * 10 ** ((-24 - lm) / 20)     # Musik deutlich unter den Effekten
+        track += m * 10 ** ((music_lufs - lm) / 20)     # Musik deutlich unter den Effekten (mit Sprecher ca. -27)
     lt = R.lufs(track[: int(total * SR)])
     track *= 10 ** ((-14.5 - lt) / 20)
     track = np.tanh(track * 1.1) / 1.1

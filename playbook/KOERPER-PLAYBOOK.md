@@ -11,7 +11,7 @@ Rendern: `python3 video-studio/koerper.py <thema>` (Thema-Datei `video-studio/ko
    - Neugier „was passiert als Nächstes?“
 3. Fakten prüfen: Ablauf und Zeiten anhand von Fachquellen.
 4. 8–9 Schritte, **jeder Schritt-Text max. ca. 30 Zeichen**, einfache Wörter (Niveau 12 Jahre).
-5. Zu jedem sichtbaren Ereignis ein Soundeffekt. Musik: `music_loop`, kein Sprecher.
+5. Zu jedem sichtbaren Ereignis ein Soundeffekt. Musik: `music_loop` (leise, `music_lufs=-27`), Sprecher Liam (seit 10.12.2026).
 6. Aufbau:
    - Hook mitten in der Handlung (erstes Bild!)
    - Zoom in den Querschnitt
@@ -105,7 +105,7 @@ Die Analyse steht in `dokumente/2026-12-10-analyse-referenz-stiche-und-karmin.md
 
 Unverändert bleiben:
 - realistischer, per Code gezeichneter Querschnitt (keine Pixel-Art, keine KI-Bilder)
-- Englisch, kein Sprecher, eigene Musik, ein Soundeffekt für jedes Ereignis
+- Englisch, Sprecher Liam, eigene Musik, ein Soundeffekt für jedes Ereignis
 - rote Thumbnails und eigene Titel pro Video, rund 30–40 s
 
 ## Serie „Animal Stings & Bites“ (Nutzer-Wunsch 10.12.2026)
@@ -147,3 +147,13 @@ Die Serie umfasst nicht nur den Skorpion, sondern Tierstiche und -bisse allgemei
   - Effekte darunter (`build_audio` mit voices skaliert die Effekte automatisch leiser).
   - Musik noch leiser als bisher, etwa -27 LUFS.
 - **Texte im Bild:** Die Untertitel-Box und die Namensschilder bleiben, damit man das Video auch ohne Ton versteht. Die Untertitel-Box zeigt eine kurze Fassung des Gesprochenen.
+
+## Vorlage für das neue Format: `koerper_papercut.py` (10.12.2026)
+- Erstes Video mit allen Regeln vom 10.12. und Sprecher Liam: `python3 video-studio/koerper.py papercut`.
+- Neue Themen kopieren **diese** Datei:
+  - `VOICE`: Sprechtext je Abschnitt
+  - `STAGES`, `SUBS`, `HP`, `LABELS`
+  - die Grafik (Querschnitt) aus der Themen-Datei
+- Der Zeitplan richtet sich automatisch nach der Stimme (Wort-Zeitstempel von ElevenLabs).
+- Die Aufnahmen werden in `.build` zwischengespeichert. Nur geänderte Texte kosten neue Zeichen.
+- Hook-Tempo: `SPEED = {"hook": 1.12}`, damit der Hook unter etwa 3 s bleibt.
