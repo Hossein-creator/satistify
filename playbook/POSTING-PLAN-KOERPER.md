@@ -28,10 +28,15 @@ dann vor allem aus den USA kommt, verschieben sich die Spitzen in den deutschen 
 ## Eingeplant (10.12.2026, Metricool-IDs)
 | Termin | Video | Instagram Reel | TikTok | YouTube Short |
 |---|---|---|---|---|
-| Fr 11.12. | Paper Cut | 463060555 (10:00) | 463061012 (10:00) | 463060788 (16:00) |
-| Mo 14.12. | Scorpion Sting | 463061229 (10:00) | 463061297 (10:00) | 463061393 (16:00) |
+| Fr 11.12. | Paper Cut | 463060555 (10:00) | 463062998 (10:00) | 463063087 (16:00) |
+| Mo 14.12. | Scorpion Sting | 463061229 (10:00) | 463063169 (10:00) | 463063312 (16:00) |
 Samstag/Sonntag bewusst ausgelassen: dort nur etwa halb so viel Reichweite; Montag 10:00 ist deutlich stärker.
 Hinweis Metricool: TikTok braucht immer `tiktokData.title`, sonst Fehler.
+
+## Vorschaubild (Nutzer-Wunsch 10.12.2026): IMMER bei JEDEM Post setzen
+- `videoThumbnailUrl` = `cover_9x16.jpg` bei Instagram, TikTok UND YouTube (nicht nur Instagram).
+- Grenzen der Plattformen: TikTok übernimmt ein eigenes Cover nur bei Business-Konten; YouTube zeigt eigene Shorts-Cover nur bei verifizierten Kanälen.
+  Deshalb steckt das Cover zusätzlich als letzte 3 Bilder im Video, damit es überall als Vorschau wählbar ist.
 
 Medien: komprimierte Datei (`video_klein.mp4`) über das öffentliche Repo `Hossein-creator/waswirklich-videos`
 (Raw-Link), Cover über `videoThumbnailUrl` mit `cover_9x16.jpg`. Captions und Hashtags je Plattform stehen in `upload.md`.
