@@ -3,9 +3,9 @@
 Stand: 10.12.2026. Quelle: Metricool „Best time to post“ (Brand 7558808, Zeitraum 11.–17.12.2026, Zeitzone Europe/Berlin).
 Metricool rechnet die Werte aus Reichweite und Interaktion (Aufrufe, Likes, Kommentare, Teilen).
 
-**Achtung:** Die Werte stammen noch vom alten deutschen History-Account. Sobald die neuen englischen Accounts
-verbunden sind, sofort neu abfragen. Bei einem Publikum aus den USA verschieben sich die Spitzen
-in den deutschen Abend und die Nacht (US-Ostküste = Berlin minus 6 Stunden).
+**Account:** `waswirklich.geschah` ist derselbe Account, nur mit neuer Nische (Nutzer, 10.12.2026). Die Werte stammen
+noch aus der History-Zeit (deutsches Publikum). Nach 2–3 Wochen mit der neuen Nische neu abfragen. Wenn das Publikum
+dann vor allem aus den USA kommt, verschieben sich die Spitzen in den deutschen Abend (US-Ostküste = Berlin minus 6 Stunden).
 
 ## Spitzen pro Plattform (Werte = Metricool-Punkte, höher ist besser)
 | Plattform | Beste Stunden Mo–Fr | Bester Tag | Schwach |
@@ -25,12 +25,13 @@ in den deutschen Abend und die Nacht (US-Ostküste = Berlin minus 6 Stunden).
 - Das stärkere Video bekommt den Slot 10:00 an einem Mi, Do oder Fr.
 - Wochenende nur, wenn nötig (etwa halb so viel Reichweite).
 
-## Konkreter Plan für die ersten zwei Videos
-Start am ersten Werktag, nachdem die neuen Accounts in Metricool verbunden sind:
-| Tag | 10:00 IG + TikTok | 16:00 YouTube Short |
-|---|---|---|
-| Tag 1 | Paper Cut | Paper Cut |
-| Tag 2 | Scorpion Sting | Scorpion Sting |
+## Eingeplant (10.12.2026, Metricool-IDs)
+| Termin | Video | Instagram Reel | TikTok | YouTube Short |
+|---|---|---|---|---|
+| Fr 11.12. | Paper Cut | 463060555 (10:00) | 463061012 (10:00) | 463060788 (16:00) |
+| Mo 14.12. | Scorpion Sting | 463061229 (10:00) | 463061297 (10:00) | 463061393 (16:00) |
+Samstag/Sonntag bewusst ausgelassen: dort nur etwa halb so viel Reichweite; Montag 10:00 ist deutlich stärker.
+Hinweis Metricool: TikTok braucht immer `tiktokData.title`, sonst Fehler.
 
 Medien: komprimierte Datei (`video_klein.mp4`) über das öffentliche Repo `Hossein-creator/waswirklich-videos`
 (Raw-Link), Cover über `videoThumbnailUrl` mit `cover_9x16.jpg`. Captions und Hashtags je Plattform stehen in `upload.md`.

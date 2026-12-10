@@ -44,7 +44,7 @@ Der Nutzer schreibt Deutsch – Antworten und Dateien standardmäßig auf Deutsc
   - automatisch: `cover_9x16.jpg`, `thumbnail_16x9.jpg`
   - selbst schreiben: `caption.txt` (prüfen mit `tools/caption_check.py` und `tools/human_check.py`), `upload.md`
 - **Grundlagen:** Recherche `dokumente/2026-12-02-recherche-thumbnails-und-videos.md`, Referenz-Analyse `dokumente/2026-12-02-analyse-neue-nische-koerper.md`.
-- **Accounts:** Setup-Prompt `dokumente/2026-12-02-prompt-social-media-setup-english.md`. Die neuen Accounts sind noch offen; erst posten, wenn sie in Metricool verbunden sind.
+- **Accounts (Nutzer, 10.12.2026):** Es gibt KEINE neuen Accounts. Der bisherige Account `waswirklich.geschah` (Instagram, TikTok, YouTube `UCZdQXYT8J0nuppF8BjVrxbg`, Metricool-Brand 7558808) wurde komplett auf diese Nische umgestellt. Dort wird gepostet. Zeiten und Hashtags: `playbook/POSTING-PLAN-KOERPER.md`.
 
 ## (ALT, pausiert) History-Kanal „Was wirklich geschah“
 Die folgenden Regeln gelten nur noch für das alte History-Format (`playbook/GENERIERE.md`).

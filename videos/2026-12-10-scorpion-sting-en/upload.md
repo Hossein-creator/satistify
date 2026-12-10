@@ -8,7 +8,7 @@
 - **Fakten:** Mayo Clinic „Scorpion sting“ (Symptome, Erste Hilfe, Warnzeichen), Seattle Children's „Scorpion sting“ (Verlauf etwa 1 Tag).
   Das Video endet mit dem Hinweis auf ärztliche Hilfe (Playbook-Regel für gefährliche Tiere).
 - **Ton:** Sprecher ElevenLabs „Liam“, keine Hintergrundmusik (seit 10.12.2026), eigene Soundeffekte.
-- **Posten:** erst, wenn die neuen Accounts in Metricool verbunden sind.
+- **Posten:** eingeplant, siehe unten.
 
 ## Hashtags je Plattform (10.12.2026)
 - **Instagram (max. 5):** #scorpion #scorpionsting #humanbody #venom #biology  (steht in caption.txt)
@@ -17,4 +17,4 @@
 - **YouTube-Tags:** scorpion sting, scorpion venom, human body, what happens inside your body, animal stings, biology, first aid, science shorts
 
 ## Posting
-Termin laut `playbook/POSTING-PLAN-KOERPER.md`. Erst einplanen, wenn die neuen englischen Accounts in Metricool verbunden sind.
+Termin laut `playbook/POSTING-PLAN-KOERPER.md`. EINGEPLANT am 10.12.2026 auf waswirklich.geschah (IG + TikTok 10:00, YouTube Short 16:00), IDs siehe Plan.
