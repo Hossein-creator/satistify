@@ -34,8 +34,10 @@ Der Nutzer schreibt Deutsch – Antworten und Dateien standardmäßig auf Deutsc
 - **Video:** `python3 video-studio/koerper.py <thema>`. Vorlage ist `video-studio/koerper_papierschnitt.py`, ein neues Thema bekommt eine neue Datei `koerper_<thema>.py`.
 - **Ton (seit 10.12.2026):**
   - **Sprecher ist ElevenLabs „Liam“** (voice_id TX3LPaxmHKxFdv7VOQHJ, `eleven:liam`, Modell eleven_multilingual_v2), so wie in den Referenzvideos.
-  - Dazu eigene Hintergrundmusik leise unter der Stimme und für JEDES Ereignis ein Soundeffekt.
+  - **KEINE Hintergrundmusik** (Nutzer-Wunsch 10.12.2026), nur Stimme und für JEDES Ereignis ein Soundeffekt.
   - Die Texte auf dem Bildschirm bleiben, damit man das Video auch ohne Ton versteht.
+- **Immer kreativ (Nutzer-Wunsch 10.12.2026):** jedes Video mit neuen Grafiken und neuen Effekten, nicht immer im gleichen Stil. Vorher `notizen/stil-log.md` lesen, danach eintragen.
+- **Immer `/ig-viral:ig-viral` benutzen** (in dieser Nische), Funde in unseren Stil umwandeln und in `notizen/ig-viral-funde.md` + Playbook speichern.
 - **Text:** sehr einfach, nummerierte Schritt-Texte, alles auf ENGLISCH.
 - **Packaging zuerst:** 3 Titel und Cover. Regeln: Hook in 2. Person ab dem ersten Bild, Loop-Ende, Text nur in den sicheren Bereichen.
 - **Ausgabe:**
@@ -49,7 +51,7 @@ Die folgenden Regeln gelten nur noch für das alte History-Format (`playbook/GEN
 Wenn der Nutzer ein Video, eine Videoidee, ein Skript oder eine Caption will:
 1. **Zuerst `playbook/VIDEO-PLAYBOOK.md` lesen** – dort stehen Stil, Ablauf, Regeln und Werkzeuge.
 2. **Immer diese Skills verwenden** (Wunsch des Nutzers):
-   - `/anthropic-skills:ig-viral` – virale Shorts/Reels der Nische finden & nach Ausreißer-Faktor ranken (monatlich / vor Ideen-Runden)
+   - `/anthropic-skills:ig-viral` (neu: `/ig-viral:ig-viral`) – virale Shorts/Reels der Nische finden & nach Ausreißer-Faktor ranken (monatlich / vor Ideen-Runden)
    - `/anthropic-skills:ig-human` – jedes Skript, jede Beschreibung, jeden Kommentar prüfen, bevor der Nutzer ihn sieht
    - `/anthropic-skills:ig-caption` – Beschreibung/Caption, Suchbegriffe, Hashtags
    Deren Prüf-Skripte fehlen in dieser Umgebung → Nachbauten in `video-studio/tools/` nutzen (`swipe.py`, `human_check.py`, `caption_check.py`).
@@ -57,6 +59,6 @@ Wenn der Nutzer ein Video, eine Videoidee, ein Skript oder eine Caption will:
 4. Fakten mit Wikipedia/Primärquellen prüfen; Legenden als Legenden kennzeichnen.
 4b. **Hook** nach `playbook/HOOKS.md` (5 Varianten, `tools/hook_check.py`), viele Effekte und Bewegung (Playbook §4). Immer mit `--variants` rendern.
 4d. **Spannung:** B-Roll-Slides, Dialogfenster, `mood:` pro Szene, Teaser, Blur-Reveal (Playbook §4b). **Jede genannte Kleinigkeit bekommt einen Effekt** (Zähler, Bildwechsel/Großaufnahme beim Wort, Dialog, Stempel), **aber KEINE Emojis** (Nutzer-Wunsch); etwa alle 2 s passiert etwas.
-4e. **NEUE NISCHE „Körper von innen“ (02.12.2026):** Renderer `video-studio/koerper.py <thema>`. Hier gilt: **seit 10.12.2026 MIT Sprecher ElevenLabs „Liam“, MIT Hintergrundmusik** (eigene Musik `music_loop`), **für JEDES Ereignis ein Soundeffekt**, sehr einfach dargestellt (große nummerierte Schritt-Texte, kurze Beschriftungen), sodass man es ohne Ton versteht. Länge ca. 30 s. **Sprache: ENGLISCH** (alle Texte, Captions, Accounts – Nutzer-Wunsch 02.12.2026). **Ablauf: `playbook/KOERPER-PLAYBOOK.md`.**
+4e. **NEUE NISCHE „Körper von innen“ (02.12.2026):** Renderer `video-studio/koerper.py <thema>`. Hier gilt: **seit 10.12.2026 MIT Sprecher ElevenLabs „Liam“, OHNE Hintergrundmusik** (Nutzer-Wunsch 10.12.2026), **jedes Video mit neuen Grafiken/Effekten**, **für JEDES Ereignis ein Soundeffekt**, sehr einfach dargestellt (große nummerierte Schritt-Texte, kurze Beschriftungen), sodass man es ohne Ton versteht. Länge ca. 30 s. **Sprache: ENGLISCH** (alle Texte, Captions, Accounts – Nutzer-Wunsch 02.12.2026). **Ablauf: `playbook/KOERPER-PLAYBOOK.md`.**
 4c. **(History-Format) KEINE Hintergrundmusik (Nutzer-Wunsch 13.11.2026):** hochgeladen/gepostet wird immer `output/video_ohne_musik.mp4` (Stimme + Soundeffekte). Figuren und Bilder IMMER an das Thema anpassen (Playbook §4a): `era:` festlegen → `music: {score: epoche, era: …}`, echte Porträts der genannten Personen, Bilder aus derselben Zeit und Region. Musik leise (`music_db: 21`, `duck: 0.5`). Phonk unter einem Barock-Thema hat dem Nutzer nicht gefallen.
 5. Videos liegen in `videos/JJJJ-MM-TT-titel/` (video.yaml, assets/, output/). Renderer: `video-studio/render.py`.

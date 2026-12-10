@@ -757,7 +757,7 @@ def make_covers():
     K.make_thumbnails(META, world, inset, os.path.join(OUT_DIR, "output"), BUILD, focus=(CX, 900, 2.1))
 
 
-def main(preview=False):
+def main(preview=False, audio_only=False):
     PS.prepare()
     G["body"] = build_body()
     total = timeline()
@@ -782,7 +782,11 @@ def main(preview=False):
         print(p)
         return
     wav = os.path.join(BUILD, "mix.wav")
-    K.build_audio(total + K.COVER_TAIL_FRAMES / FPS, G["vo"], sfx_events(), wav, music=True, music_lufs=-27)
+    K.build_audio(total + K.COVER_TAIL_FRAMES / FPS, G["vo"], sfx_events(), wav)  # ohne Musik
+    if audio_only:
+        K.remux_audio(os.path.join(OUT_DIR, "output", "video.mp4"), wav)
+        print("Ton ersetzt")
+        return
     out = os.path.join(OUT_DIR, "output", "video.mp4")
     K.encode(render_frame, n, out, wav, procs=os.cpu_count() or 4,
              tail_image=os.path.join(OUT_DIR, "output", "cover_9x16.jpg"))

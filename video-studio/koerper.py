@@ -310,7 +310,8 @@ def music_loop(total, bpm=104, seed=3):
     return (out * fade)[: int(total * SR)]
 
 
-def build_audio(total, voices, events, out_wav, music=True, music_lufs=-24):
+def build_audio(total, voices, events, out_wav, music=False, music_lufs=-24):
+    # Seit 10.12.2026: KEINE Hintergrundmusik (Nutzer-Wunsch). Nur Stimme + Soundeffekte.
     track = np.zeros(int((total + 1) * SR), np.float32)
     vtrack = np.zeros_like(track)
     for at, sig in voices:
@@ -569,10 +570,22 @@ def encode(frame_fn, n_frames, out_mp4, wav, procs=4, tail_image=None):
     p.wait()
 
 
+def remux_audio(mp4, wav):
+    """Nur den Ton eines fertigen Videos ersetzen (Bild wird kopiert, nicht neu gerendert)."""
+    tmp = mp4 + ".tmp.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp4, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                    "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", tmp], check=True)
+    os.replace(tmp, mp4)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("thema")
     ap.add_argument("--preview", action="store_true", help="nur Standbilder")
+    ap.add_argument("--audio-only", action="store_true", help="nur Ton neu mischen und ins fertige Video setzen")
     a = ap.parse_args()
     mod = __import__(f"koerper_{a.thema}")
-    mod.main(preview=a.preview)
+    if a.audio_only:
+        mod.main(audio_only=True)
+    else:
+        mod.main(preview=a.preview)

@@ -3,15 +3,28 @@
 Rendern: `python3 video-studio/koerper.py <thema>` (Thema-Datei `video-studio/koerper_<thema>.py`, Vorlage: `koerper_papierschnitt.py`).
 `--preview` erzeugt Standbilder, Cover und Glance-Test.
 
+## FESTE REGELN (Nutzer-Wunsch 10.12.2026, gelten für JEDES Video)
+1. **Keine Hintergrundmusik.** Nur Sprecher Liam und Soundeffekte. Gilt auch rückwirkend: Papercut und Skorpion wurden ohne Musik neu gemischt.
+2. **Jedes Mal kreativ und anders.** Nicht immer im gleichen Stil:
+   - neue Grafiken (andere Szene, andere Perspektive, andere Farben, anderer Querschnitt-Look)
+   - neue Effekte und Übergänge (z. B. Röntgen-Blick, Split-Screen, Wärmebild, Mikroskop-Linse, Lupen-Kreis, Tinten-Übergang, Zeitlupe mit Schlieren, Partikel, Glitch, Comic-Speedlines, Countdown, Lichtblitz)
+   - vor jedem neuen Video in `notizen/stil-log.md` nachsehen, was die letzten Videos benutzt haben, und mindestens 2–3 Dinge sichtbar anders machen; danach das neue Video dort eintragen
+   - Gleich bleiben nur die Format-Regeln (Hook, Zoom, 4 Stufen, HP-Balken, Untertitel, Tipp, Frage, Loop), rote Thumbnails, keine KI-Bilder, keine Emojis.
+3. **Immer `/ig-viral:ig-viral` benutzen**, und zwar in DIESER Nische (body / medical animation / what happens inside your body / stings & bites):
+   - Bei Ideen-Runden bzw. vor neuen Themen virale Reels/Shorts suchen und nach Ausreißer-Faktor ranken.
+   - Was funktioniert (Hook-Satz, Effekt, Schnitt, Thema, Cover), wird in UNSEREN Stil umgewandelt: per Code gezeichnet, englisch, Liam, rote Thumbnails, keine Musik. Nichts 1:1 kopieren.
+   - Funde und die daraus abgeleiteten Änderungen in `notizen/ig-viral-funde.md` speichern (Datum, Fund, was wir übernehmen) und neue Regeln hier im Playbook ergänzen.
+
 ## Reihenfolge pro Video (Verpackung zuerst)
-1. Thema wählen: eine Alltagsverletzung oder Körperreaktion.
+1. Thema wählen: eine Alltagsverletzung oder Körperreaktion (bei Ideen-Runden zuerst `/ig-viral:ig-viral` in der Nische, siehe Feste Regeln).
+1b. Stil festlegen: `notizen/stil-log.md` lesen und neue Grafik- und Effektideen wählen.
 2. **Zuerst 3 Titel + Cover-Idee**:
    - 2. Person („your“)
    - Cover-Text max. 4 Wörter
    - Neugier „was passiert als Nächstes?“
 3. Fakten prüfen: Ablauf und Zeiten anhand von Fachquellen.
 4. 8–9 Schritte, **jeder Schritt-Text max. ca. 30 Zeichen**, einfache Wörter (Niveau 12 Jahre).
-5. Zu jedem sichtbaren Ereignis ein Soundeffekt. Musik: `music_loop` (leise, `music_lufs=-27`), Sprecher Liam (seit 10.12.2026).
+5. Zu jedem sichtbaren Ereignis ein Soundeffekt. **KEINE Hintergrundmusik** (Nutzer-Wunsch 10.12.2026, `build_audio` hat `music=False` als Standard). Sprecher Liam (seit 10.12.2026).
 6. Aufbau:
    - Hook mitten in der Handlung (erstes Bild!)
    - Zoom in den Querschnitt
@@ -105,7 +118,7 @@ Die Analyse steht in `dokumente/2026-12-10-analyse-referenz-stiche-und-karmin.md
 
 Unverändert bleiben:
 - realistischer, per Code gezeichneter Querschnitt (keine Pixel-Art, keine KI-Bilder)
-- Englisch, Sprecher Liam, eigene Musik, ein Soundeffekt für jedes Ereignis
+- Englisch, Sprecher Liam, keine Hintergrundmusik, ein Soundeffekt für jedes Ereignis
 - rote Thumbnails und eigene Titel pro Video, rund 30–40 s
 
 ## Serie „Animal Stings & Bites“ (Nutzer-Wunsch 10.12.2026)
@@ -145,7 +158,7 @@ Die Serie umfasst nicht nur den Skorpion, sondern Tierstiche und -bisse allgemei
 - **Mix:**
   - Stimme bei -15,5 LUFS.
   - Effekte darunter (`build_audio` mit voices skaliert die Effekte automatisch leiser).
-  - Musik noch leiser als bisher, etwa -27 LUFS.
+  - Keine Musik (seit 10.12.2026). Nur Stimme und Soundeffekte.
 - **Texte im Bild:** Die Untertitel-Box und die Namensschilder bleiben, damit man das Video auch ohne Ton versteht. Die Untertitel-Box zeigt eine kurze Fassung des Gesprochenen.
 
 ## Vorlage für das neue Format: `koerper_papercut.py` (10.12.2026)
@@ -157,3 +170,5 @@ Die Serie umfasst nicht nur den Skorpion, sondern Tierstiche und -bisse allgemei
 - Der Zeitplan richtet sich automatisch nach der Stimme (Wort-Zeitstempel von ElevenLabs).
 - Die Aufnahmen werden in `.build` zwischengespeichert. Nur geänderte Texte kosten neue Zeichen.
 - Hook-Tempo: `SPEED = {"hook": 1.12}`, damit der Hook unter etwa 3 s bleibt.
+- Nur den Ton neu mischen (Bild bleibt): `python3 video-studio/koerper.py <thema> --audio-only`.
+- Wichtig: Die Datei übernimmt nur den Ablauf (Timing, Stimme, Stufen). Grafik und Effekte werden jedes Mal neu erfunden (siehe nächster Abschnitt).
