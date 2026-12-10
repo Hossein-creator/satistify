@@ -26,6 +26,10 @@ Der Nutzer schreibt Deutsch – Antworten und Dateien standardmäßig auf Deutsc
 
 ## AKTUELLES SETUP (seit 02.12.2026): „Body From the Inside“ – englisch, ohne Sprecher
 - **Nische:** Medizin/Biologie einfach erklärt, also was nach einer Alltagsverletzung im Körper passiert (Heilungs-Zeitraffer im Querschnitt).
+- **Seit 10.12.2026:**
+  - Neue Serie „Animal Stings & Bites“ (Tierstiche und -bisse allgemein).
+  - Neue Format-Regeln: 3-Takt-Hook, Zoom X1/X100/X500, 4 Stufen mit HP-Balken, Untertitel-Box, Zwischenschnitte, HEALED-Checkliste.
+  - Beides steht in `playbook/KOERPER-PLAYBOOK.md`.
 - **Sagt der Nutzer „generiere“: nach `playbook/KOERPER-PLAYBOOK.md` vorgehen.**
 - **Video:** `python3 video-studio/koerper.py <thema>`. Vorlage ist `video-studio/koerper_papierschnitt.py`, ein neues Thema bekommt eine neue Datei `koerper_<thema>.py`.
 - **Ton:** kein Sprecher, eigene Hintergrundmusik, für JEDES Ereignis ein Soundeffekt.

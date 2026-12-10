@@ -66,3 +66,59 @@ Recherche dazu: `dokumente/2026-12-02-recherche-thumbnails-und-videos.md`.
   - Lupe mit Außenansicht, rot-weißer Ring und Pfeil
 - 16:9-Thumbnail: dunkelroter Hintergrund, Text links, Motiv rechts, Lupe unten rechts.
 - **Thumbnail im Video:** Das Cover 9:16 wird automatisch als **letzte 3 Bilder (~0,1 s)** ans Video gehängt (`K.COVER_TAIL_FRAMES`). Beim Hochladen dieses letzte Bild als Cover auswählen, wenn kein eigenes Cover hochgeladen werden kann.
+
+## Format-Regeln aus Referenz 10.12.2026 (gelten für alle neuen Videos)
+Die Analyse steht in `dokumente/2026-12-10-analyse-referenz-stiche-und-karmin.md`.
+
+1. **Hook in 3 Takten, zusammen unter 3 s:**
+   - Warnsatz, zum Beispiel „WATCH YOUR STEP...“
+   - großes rotes Aktionswort mit Blitz und Boom-Sound, zum Beispiel „STING!“
+   - Frage in 2. Person mit farbigem Schlüsselwort, zum Beispiel „WHAT DOES THE VENOM DO TO YOU?“
+2. **Zoom-Übergang:**
+   - Text „LET'S ZOOM IN!“, dazu Sucher-Ecken (`draw_brackets`) und der Zähler X1, X100, X500.
+   - Jede Stufe bekommt einen Whoosh.
+3. **4 Stufen statt vieler Einzelschritte:**
+   - Box oben „STAGE n OF 4“ mit Titel und Zeitspanne (FIRST SECONDS / MINUTES / HOURS / DAYS).
+   - Jede Stufe hat eine eigene Rahmenfarbe: Schaden rot, Nerven gelb, Abwehr grün, Heilung cyan.
+4. **HP-Balken unter der Stufen-Box:**
+   - Er fällt bei Schaden und steigt beim Heilen; die Farbe geht von rot nach grün.
+   - Prozentzahl daneben.
+   - Bei jeder Änderung ein Soundeffekt (tick beim Fallen, sparkle beim Steigen).
+5. **Untertitel-Box unten:**
+   - 2 Zeilen, die zweite farbig, Schreibmaschinen-Effekt.
+   - Sie steht über SAFE_BOTTOM, also oberhalb der App-Leiste.
+   - Dazu wie bisher die Namensschilder mit Strich; bei Bedarf ein Kreis um die gemeinte Zelle.
+6. **1–2 Zwischenschnitte pro Video:**
+   - Körpersilhouette, auf der das Schmerzsignal zu SPINE und BRAIN läuft (Zap-Sound).
+   - oder Herzmonitor mit BPM-Zähler und EKG (Heartbeat-Sound).
+   - oder Warnsymbole über der Haut.
+7. **Ende:**
+   - „HEALED!“ mit Checkliste aller Stufen; jedes Häkchen bekommt einen Ding-Sound.
+   - Ein kurzer Erste-Hilfe-Tipp, ehrlich formuliert, bei Gefahr „GET MEDICAL HELP!“.
+   - Danach Loop zum Startbild und das rote Cover in den letzten 3 Frames.
+8. **Tempo:** etwa alle 1,5 s ein neues Element.
+
+Unverändert bleiben:
+- realistischer, per Code gezeichneter Querschnitt (keine Pixel-Art, keine KI-Bilder)
+- Englisch, kein Sprecher, eigene Musik, ein Soundeffekt für jedes Ereignis
+- rote Thumbnails und eigene Titel pro Video, rund 30–40 s
+
+## Serie „Animal Stings & Bites“ (Nutzer-Wunsch 10.12.2026)
+Die Serie umfasst nicht nur den Skorpion, sondern Tierstiche und -bisse allgemein. Jedes Tier ist ein eigenes Video:
+
+| Tier | Körperstelle | Besonderheit, die gezeigt wird |
+|------|--------------|--------------------------------|
+| bee sting | Hand | Stachel mit Widerhaken bleibt stecken, Giftsack pumpt weiter |
+| wasp sting | Arm | glatter Stachel, kann mehrfach stechen |
+| mosquito bite | Arm | Rüssel sucht ein Gefäß, Speichel betäubt, Histamin macht die Quaddel |
+| tick bite | Bein | Widerhaken-Rüssel, Zement, saugt tagelang |
+| scorpion sting | Fuß | Gift blockiert die Nerven-Kanäle |
+| jellyfish sting | Bein | Nesselzellen schießen Harpunen ab |
+| spider bite | Hand | 2 Kieferklauen, Gift ins Gewebe |
+| snake bite | Knöchel | 2 Giftzähne, Gift im Blut |
+| fire ant sting | Fuß | beißt fest und sticht im Kreis |
+| dog bite | Hand | Zahnabdruck, Bakterien, Entzündung |
+
+- Für jedes Tier die Fakten prüfen (Wikipedia oder medizinische Quellen) und nichts dramatisieren.
+- Bei gefährlichen Tieren (Schlange, Skorpion, Qualle) endet das Video immer mit dem Hinweis auf medizinische Hilfe.
+- Einen Dateinamen pro Thema wählen, zum Beispiel `koerper_bienenstich.py` oder `koerper_mueckenstich.py`.

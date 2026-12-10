@@ -113,3 +113,7 @@
 - 2026-12-07 Abendlauf (History-Trigger): History pausiert, weiterhin keine Antwort vom Nutzer. Nichts produziert, nichts eingeplant.
 - 2026-12-08 Abendlauf (History-Trigger): History pausiert, weiterhin keine Antwort vom Nutzer. Nichts produziert, nichts eingeplant.
 - 2026-12-09 Abendlauf (History-Trigger): History pausiert, weiterhin keine Antwort vom Nutzer. Nichts produziert, nichts eingeplant.
+- 2026-12-10: Nutzer hat 2 Referenzvideos geschickt (Karmin aus Schildläusen in 3D und Skorpionstich in Pixel-Art).
+  - Analyse in `dokumente/2026-12-10-analyse-referenz-stiche-und-karmin.md`, auf Wunsch gespeichert.
+  - Neue Format-Regeln im KOERPER-PLAYBOOK: 3-Takt-Hook, Zoom X1/X100/X500, 4 Stufen, HP-Balken, Untertitel-Box, Zwischenschnitte, HEALED-Checkliste.
+  - Neues Thema: Tierstiche und -bisse ALLGEMEIN (nicht nur Skorpion), als Serie „Animal Stings & Bites“.
