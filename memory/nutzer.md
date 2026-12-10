@@ -117,3 +117,4 @@
   - Analyse in `dokumente/2026-12-10-analyse-referenz-stiche-und-karmin.md`, auf Wunsch gespeichert.
   - Neue Format-Regeln im KOERPER-PLAYBOOK: 3-Takt-Hook, Zoom X1/X100/X500, 4 Stufen, HP-Balken, Untertitel-Box, Zwischenschnitte, HEALED-Checkliste.
   - Neues Thema: Tierstiche und -bisse ALLGEMEIN (nicht nur Skorpion), als Serie „Animal Stings & Bites“.
+- 2026-12-10: Nutzer will bei jedem Stich und jeder Verletzung im Video einen ganz kurzen Kamera-Ruck (0,2–0,3 s, steht im KOERPER-PLAYBOOK). Testvideo noch NICHT bauen, erst auf Ansage.

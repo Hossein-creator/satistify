@@ -97,6 +97,11 @@ Die Analyse steht in `dokumente/2026-12-10-analyse-referenz-stiche-und-karmin.md
    - Ein kurzer Erste-Hilfe-Tipp, ehrlich formuliert, bei Gefahr „GET MEDICAL HELP!“.
    - Danach Loop zum Startbild und das rote Cover in den letzten 3 Frames.
 8. **Tempo:** etwa alle 1,5 s ein neues Element.
+9. **Kamera-Ruck (Nutzer-Wunsch 10.12.2026):**
+   - Bei jedem Stich, Biss oder jeder Verletzung wackelt die Kamera kurz.
+   - Dauer nur 0,2–0,3 s, kräftig am Anfang und schnell abklingend.
+   - Immer zusammen mit dem Hit- oder Boom-Sound.
+   - Nur in diesen Momenten, sonst bleibt die Kamera ruhig.
 
 Unverändert bleiben:
 - realistischer, per Code gezeichneter Querschnitt (keine Pixel-Art, keine KI-Bilder)
