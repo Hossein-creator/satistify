@@ -31,8 +31,9 @@ Stand: 11.12.2026. Nutzer-Wunsch ab heute. Ersetzt die alte History-Aufgabe (`DA
 5. **Stil wählen:** `notizen/stil-log.md` lesen, für JEDES Video 2–3 sichtbar neue Dinge (Szene, Perspektive, Farben, Effekte, Übergänge).
    Die 3 Videos eines Tages sehen auch untereinander verschieden aus.
 6. Pro Video nach `KOERPER-PLAYBOOK.md`: 3 Titel + Cover zuerst, Fakten aus medizinischen Quellen prüfen, neue Datei
-   `video-studio/koerper_<thema>.py` (Ablauf von `koerper_papercut.py`/`koerper_skorpionstich.py`, Grafik neu), `--preview` ansehen,
+   `video-studio/koerper_<thema>.py` (Vorlage `koerper_skorpionstich.py`, Look wie Skorpion v3, Motive zum Thema), `--preview` ansehen,
    ALLE Bilder per KI (SDXL-Turbo img2img auf Code-Vorlage, KOERPER-PLAYBOOK Regel 6), Animation und Texte per Code.
+   Look wie Skorpion v3 (Regel 7), Motive passend zum Thema. Cover 0,2 s am Anfang kommt automatisch (Regel 8), im Video prüfen.
    Sprechertext VOR ElevenLabs mit `/ig-human:ig-human` (`tools/human_check.py`) auf PASS bringen (mit Zahlen), `K.clean_voice` benutzen,
    rendern, prüfen (Länge 30–40 s, ca. -14 LUFS, Loop, Hook unter ~3,3 s, silencedetect: keine Stille >= 0,5 s außer am Ende).
 7. `caption.txt` (caption_check READY, human_check PASS), Hashtags je Plattform (Instagram max. 5, TikTok 5, YouTube `#shorts` + 2 und Tags), `upload.md`.
@@ -42,7 +43,7 @@ Stand: 11.12.2026. Nutzer-Wunsch ab heute. Ersetzt die alte History-Aufgabe (`DA
    - Instagram: `instagramData {type: REEL, showReelOnFeed: true}`
    - TikTok: `tiktokData {title, privacyOption: PUBLIC_TO_EVERYONE}`: Titel ist Pflicht
    - YouTube: `youtubeData {title, type: short, privacy: public, category: EDUCATION, madeForKids: false, tags}`
-   - **Vorschau IMMER setzen:** Instagram + YouTube `videoThumbnailUrl` = Cover. TikTok stattdessen `videoCoverMilliseconds` = Videolänge in ms minus 70 (letztes Bild = Cover), KEIN `videoThumbnailUrl`.
+   - **Vorschau IMMER setzen:** Instagram + YouTube `videoThumbnailUrl` = Cover. TikTok stattdessen `videoCoverMilliseconds` = 100 (Cover steht 0,2 s am Anfang, Regel 8), KEIN `videoThumbnailUrl`.
    - Danach mit `getScheduledPosts` prüfen.
 10. Stil-Log ergänzen, `memory/nutzer.md` (eine Zeile pro Tag), committen und pushen (sauberer Baum).
 11. **Kurzer Tagesbericht** an den Nutzer auf Deutsch: 3 Themen + Hook, Uhrzeiten, ElevenLabs-Rest, Probleme. Nicht fragen.

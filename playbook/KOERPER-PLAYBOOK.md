@@ -1,6 +1,6 @@
 # Playbook „Body From the Inside“ (englisch, mit Sprecher Liam seit 10.12.2026)
 
-Rendern: `python3 video-studio/koerper.py <thema>` (Thema-Datei `video-studio/koerper_<thema>.py`, Vorlage: `koerper_papierschnitt.py`).
+Rendern: `python3 video-studio/koerper.py <thema>` (Thema-Datei `video-studio/koerper_<thema>.py`, Vorlage: `koerper_skorpionstich.py`, Look-Referenz seit 11.12.2026).
 `--preview` erzeugt Standbilder, Cover und Glance-Test.
 
 ## FESTE REGELN (Nutzer-Wunsch 10.12.2026, gelten für JEDES Video)
@@ -47,6 +47,18 @@ Rendern: `python3 video-studio/koerper.py <thema>` (Thema-Datei `video-studio/ko
    - Keine echten, erkennbaren Personen per KI. Wirkt ein Bild wie ein echtes Foto, beim Posten die KI-Kennzeichnung setzen
      (Instagram `isAiGenerated`, TikTok `isAigc`, YouTube `isAiGeneratedContent`). Klar gezeichnete 3D-Anatomie braucht sie nicht.
    - Modell-Download: `HF_HUB_DISABLE_XET=1` setzen (der xethub-Server ist gesperrt). Speicher: nur bfloat16 passt (fp32 = 14 GB, zu viel).
+7. **Skorpion v3 ist die Vorlage für den Look** (Nutzer, 11.12.2026: „viel besser geworden … jedes Video soll genau so aussehen, passend zum Thema“).
+   - Referenz: `videos/2026-12-10-scorpion-sting-en/output/video.mp4` bzw. `koerper_skorpionstich.py` (Stand 11.12.2026).
+   - So soll JEDES Video aussehen: realistische KI-Szene für Hook und Ende (z. B. echter Fuß im Sand mit KI-Tier),
+     KI-Querschnitt (3D-Hautschichten, Blutgefäße, Nerven) für alle 4 Stufen, KI-Körper (dunkles Glas, leuchtendes Nervensystem)
+     für den Schmerzweg, bewegte Figuren als freigestellte KI-Sprites. Darüber Code: Stufen-Box, HP-Balken, Untertitel-Box,
+     Partikel, Pfeile, Tipp-Liste, Cover-Text.
+   - Die MOTIVE passen immer zum Thema (Biene → Arm/Hand und Biene, Verbrennung → Hand am Herd, Zecke → Bein im Gras …).
+     Regel 2 gilt weiter: Szene, Perspektive, Farben, Effekte wechseln, aber Qualität und Aufbau bleiben auf Skorpion-v3-Niveau.
+8. **Cover 0,2 s am ANFANG jedes Videos** (Nutzer-Wunsch 11.12.2026), zusätzlich weiter als letzte 3 Bilder.
+   - Macht `K.encode(..., tail_image=cover)` automatisch (`K.COVER_HEAD_SEC = 0.2`, 6 Frames). Der Ton startet dadurch 0,2 s später (adelay).
+   - `K.remux_audio` rechnet den Vorlauf mit ein; nur für alte Videos ohne Cover vorne `head_sec=0` (Papercut).
+   - Beim Posten: TikTok `videoCoverMilliseconds = 100` (erstes Bild = Cover).
 
 ## Reihenfolge pro Video (Verpackung zuerst)
 1. Thema wählen: eine Alltagsverletzung oder Körperreaktion (bei Ideen-Runden zuerst `/ig-viral:ig-viral` in der Nische, siehe Feste Regeln).
@@ -84,7 +96,7 @@ Recherche dazu: `dokumente/2026-12-02-recherche-thumbnails-und-videos.md`.
 ## „generiere“ – Schritt für Schritt
 1. `memory/nutzer.md` lesen. Bereits gemachte Themen stehen in `videos/*-en/`.
 2. Neues Thema wählen und **3 Titel + Cover-Text** schreiben.
-3. `video-studio/koerper_papierschnitt.py` nach `koerper_<thema>.py` kopieren und anpassen:
+3. `video-studio/koerper_skorpionstich.py` nach `koerper_<thema>.py` kopieren und anpassen:
    - Gewebe/Szene
    - SEGS (Schritt-Texte)
    - LABELS
@@ -111,7 +123,7 @@ Recherche dazu: `dokumente/2026-12-02-recherche-thumbnails-und-videos.md`.
   - Badge mit rotem Rand
   - Lupe mit Außenansicht, rot-weißer Ring und Pfeil
 - 16:9-Thumbnail: dunkelroter Hintergrund, Text links, Motiv rechts, Lupe unten rechts.
-- **Thumbnail im Video:** Das Cover 9:16 wird automatisch als **letzte 3 Bilder (~0,1 s)** ans Video gehängt (`K.COVER_TAIL_FRAMES`). Beim Hochladen dieses letzte Bild als Cover auswählen, wenn kein eigenes Cover hochgeladen werden kann.
+- **Thumbnail im Video:** Das Cover 9:16 steht automatisch **0,2 s am Anfang** (`K.COVER_HEAD_SEC`, seit 11.12.2026) und als **letzte 3 Bilder (~0,1 s)** am Ende (`K.COVER_TAIL_FRAMES`). Beim Hochladen das erste Bild als Cover nehmen, wenn kein eigenes Cover hochgeladen werden kann.
 
 ## Format-Regeln aus Referenz 10.12.2026 (gelten für alle neuen Videos)
 Die Analyse steht in `dokumente/2026-12-10-analyse-referenz-stiche-und-karmin.md`.
@@ -141,7 +153,7 @@ Die Analyse steht in `dokumente/2026-12-10-analyse-referenz-stiche-und-karmin.md
 7. **Ende:**
    - „HEALED!“ mit Checkliste aller Stufen; jedes Häkchen bekommt einen Ding-Sound.
    - Ein kurzer Erste-Hilfe-Tipp, ehrlich formuliert, bei Gefahr „GET MEDICAL HELP!“.
-   - Danach Loop zum Startbild und das rote Cover in den letzten 3 Frames.
+   - Danach Loop zum Startbild und das rote Cover in den letzten 3 Frames (und 0,2 s ganz am Anfang, Regel 8).
 8. **Tempo:** etwa alle 1,5 s ein neues Element.
 9. **Kamera-Ruck (Nutzer-Wunsch 10.12.2026):**
    - Bei jedem Stich, Biss oder jeder Verletzung wackelt die Kamera kurz.

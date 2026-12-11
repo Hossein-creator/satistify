@@ -53,11 +53,11 @@ Hinweis Metricool: TikTok braucht immer `tiktokData.title`, sonst Fehler.
 ## Vorschaubild (Nutzer-Wunsch 10.12.2026): IMMER bei JEDEM Post setzen
 - `videoThumbnailUrl` = `cover_9x16.jpg` bei Instagram, TikTok UND YouTube (nicht nur Instagram).
 - **TikTok anders (11.12.2026):** `videoThumbnailUrl` wird bei TikTok ohne Business-Konto still ignoriert, die Vorschau war beim Paper Cut weiß.
-  Deshalb bei TikTok KEIN `videoThumbnailUrl`, sondern `videoCoverMilliseconds` = Videolänge in ms minus 70
-  (die letzten 3 Bilder im Video sind das Cover, z. B. Skorpion 37.367 ms → 37300). TikTok nimmt dann dieses Bild als Vorschau.
-  Länge holen: `ffprobe -v error -show_entries format=duration -of csv=p=0 video.mp4`. Vorher prüfen, dass das Bild dort das Cover zeigt.
+  Deshalb bei TikTok KEIN `videoThumbnailUrl`, sondern `videoCoverMilliseconds` = 100.
+  Seit 11.12.2026 steht das Cover 0,2 s am ANFANG jedes Videos (KOERPER-PLAYBOOK Regel 8), also ist das erste Bild das Cover.
+  (Alte Videos ohne Cover vorne: Videolänge in ms minus 70 = letztes Bild.) Vorher prüfen, dass das Bild dort das Cover zeigt.
 - Grenzen der Plattformen: TikTok übernimmt ein eigenes Cover nur bei Business-Konten; YouTube zeigt eigene Shorts-Cover nur bei verifizierten Kanälen.
-  Deshalb steckt das Cover zusätzlich als letzte 3 Bilder im Video, damit es überall als Vorschau wählbar ist.
+  Deshalb steckt das Cover zusätzlich im Video (0,2 s am Anfang + letzte 3 Bilder), damit es überall die Vorschau ist.
 
 Medien: komprimierte Datei (`video_klein.mp4`) über das öffentliche Repo `Hossein-creator/waswirklich-videos`
 (Raw-Link), Cover über `videoThumbnailUrl` mit `cover_9x16.jpg`. Captions und Hashtags je Plattform stehen in `upload.md`.
