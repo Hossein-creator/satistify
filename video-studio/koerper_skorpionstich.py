@@ -625,9 +625,35 @@ def cam_world(t):
 # ================================================================ Zwischenschnitt Fuss -> Gehirn
 BY = 70
 BODY_PATH = [(447, 1760), (452, 1600 + BY), (470, 1290 + BY), (540, 1250 + BY), (540, 792 + BY), (540, 650 + BY)]
+BRAIN = (540, 600 + BY)
+SPINE_LBL = (540, 1000 + BY)
+# TEST 11.12.2026 (Nutzer wollte KI-Bilder testen, z. B. den Körper-Frame): KI_BILDER=1 nimmt ein mit
+# SDXL-Turbo erzeugtes Körperbild (tools/ki_bild_test.py, img2img auf build_body()) statt der Code-Grafik.
+KI_BODY = os.path.join(OUT_DIR, "assets", "body_ki.png")
+USE_KI = os.environ.get("KI_BILDER") == "1" and os.path.exists(KI_BODY)
+KI_S, KI_TOP = 0.84, 590          # KI-Bild verkleinern, Kopf unter die Stufen-Box
+
+
+def ki_pt(x, y):                  # Punkt im KI-Bild (1080x1920) -> Bildschirm
+    return (540 + (x - 540) * KI_S, KI_TOP + (y - 370) * KI_S)
+
+
+if USE_KI:
+    BODY_PATH = [ki_pt(*p) for p in [(460, 1800), (466, 1440), (496, 1110), (540, 1030), (540, 560), (545, 450)]]
+    BRAIN = ki_pt(545, 430)
+    SPINE_LBL = ki_pt(540, 800)
 
 
 def build_body():
+    if USE_KI:
+        src = Image.open(KI_BODY).convert("RGB").resize((W, H))
+        bg = src.filter(ImageFilter.GaussianBlur(60))
+        sm = src.resize((int(W * KI_S), int(H * KI_S)), Image.LANCZOS)
+        x0, y0 = ki_pt(0, 0)
+        mask = Image.new("L", sm.size, 0)
+        ImageDraw.Draw(mask).rectangle([40, 40, sm.size[0] - 40, sm.size[1] - 40], fill=255)
+        bg.paste(sm, (int(round(x0)), int(round(y0))), mask.filter(ImageFilter.GaussianBlur(25)))
+        return bg.convert("RGBA")
     img = Image.fromarray(np.clip(K.grid_bg(), 0, 255).astype(np.uint8)).convert("RGBA")
     ss = 2
     lay = Image.new("RGBA", (W * ss, H * ss), (0, 0, 0, 0))
@@ -705,10 +731,10 @@ def frame_cut(t):
         for j in range(10):
             ang = j * 0.628
             r0, r1 = 110 + 40 * hit, 150 + 70 * hit
-            d.line([(540 + math.cos(ang) * r0, 600 + BY + math.sin(ang) * r0),
-                    (540 + math.cos(ang) * r1, 600 + BY + math.sin(ang) * r1)],
+            d.line([(BRAIN[0] + math.cos(ang) * r0, BRAIN[1] + math.sin(ang) * r0),
+                    (BRAIN[0] + math.cos(ang) * r1, BRAIN[1] + math.sin(ang) * r1)],
                    fill=(255, 80, 80, int(255 * (1 - hit * 0.6))), width=7)
-        d.ellipse([540 - 70, 600 + BY - 54, 540 + 70, 600 + BY + 54], fill=(255, 90, 110, int(140 * (1 - hit * 0.5))))
+        d.ellipse([BRAIN[0] - 70, BRAIN[1] - 54, BRAIN[0] + 70, BRAIN[1] + 54], fill=(255, 90, 110, int(140 * (1 - hit * 0.5))))
     lay = lay.filter(ImageFilter.GaussianBlur(0.6))
     img.alpha_composite(lay)
     return img
@@ -718,12 +744,12 @@ def overlay_cut(d, t):
     q = Q("cut", t)
     fs = path_frac_of(BODY_PATH, 3)
     p_sp = (q - 0.05 - 0.5 * fs ** 1.25) / 0.35
-    K.draw_label(d, 540, 1000 + BY, 680, 1120 + BY, "SPINE", "RELAYS IT", clamp(p_sp))
+    K.draw_label(d, SPINE_LBL[0], SPINE_LBL[1], SPINE_LBL[0] + 140, SPINE_LBL[1] + 120, "SPINE", "RELAYS IT", clamp(p_sp))
     if q > 0.55:
-        K.draw_label(d, 540, 600 + BY, 130, 760 + BY, "BRAIN", "BURNING!", clamp((q - 0.55) / 0.3))
+        K.draw_label(d, BRAIN[0], BRAIN[1], 130, BRAIN[1] + 160, "BRAIN", "BURNING!", clamp((q - 0.55) / 0.3))
         s = ease_out(clamp((q - 0.58) / 0.12))
         if s > 0:
-            K.text_stroke(d, (745, 660 + BY), "OUCH!", font(ANTON, int(70 + 60 * s)), (236, 48, 56, 255), 8, "mm",
+            K.text_stroke(d, (BRAIN[0] + 205, BRAIN[1] + 60), "OUCH!", font(ANTON, int(70 + 60 * s)), (236, 48, 56, 255), 8, "mm",
                           sc=(255, 255, 255))
 
 
