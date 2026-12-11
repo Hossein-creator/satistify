@@ -40,7 +40,7 @@ Stand: 11.12.2026. Nutzer-Wunsch ab heute. Ersetzt die alte History-Aufgabe (`DA
    - Instagram: `instagramData {type: REEL, showReelOnFeed: true}`
    - TikTok: `tiktokData {title, privacyOption: PUBLIC_TO_EVERYONE}`: Titel ist Pflicht
    - YouTube: `youtubeData {title, type: short, privacy: public, category: EDUCATION, madeForKids: false, tags}`
-   - **IMMER `videoThumbnailUrl` = Cover bei allen 3 Plattformen.**
+   - **Vorschau IMMER setzen:** Instagram + YouTube `videoThumbnailUrl` = Cover. TikTok stattdessen `videoCoverMilliseconds` = Videolänge in ms minus 70 (letztes Bild = Cover), KEIN `videoThumbnailUrl`.
    - Danach mit `getScheduledPosts` prüfen.
 10. Stil-Log ergänzen, `memory/nutzer.md` (eine Zeile pro Tag), committen und pushen (sauberer Baum).
 11. **Kurzer Tagesbericht** an den Nutzer auf Deutsch: 3 Themen + Hook, Uhrzeiten, ElevenLabs-Rest, Probleme. Nicht fragen.

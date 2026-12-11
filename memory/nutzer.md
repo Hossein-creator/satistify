@@ -131,3 +131,4 @@
 - 11.12.2026: Regel ElevenLabs: Wenn Guthaben leer -> GAR NICHT produzieren, bis Nutzer den Plan kauft (keine Ersatzstimme). Papercut: IG um 10:00 veröffentlicht, TikTok um 10:07 noch „publishing“, YouTube kommt 16:00.
 - 11.12.2026: Nutzer: jedes Video auf allen Plattformen zur selben Uhrzeit. Paper Cut YouTube auf 10:20 (463620390), Skorpion komplett auf heute 16:00 (IG 463620531, TikTok 463620574, YT 463620668). Montag ist wieder frei.
 - 11.12.2026: Wochenende wird auch gepostet. Metricool-Zeiten Sa/So: 10:00, 12:00, 18:00 (statt 16:00). Mo–Fr bleibt 10/16/18. Gespeichert in POSTING-PLAN-KOERPER.md, DAILY-KOERPER.md, Trigger-Prompt.
+- 11.12.2026: TikTok-Vorschau war weiß (videoThumbnailUrl wird ohne TikTok-Business ignoriert). Neue Regel: TikTok bekommt videoCoverMilliseconds = Länge minus 70 ms (letztes Bild = Cover). Skorpion-TikTok umgestellt (neue ID 463624544). Paper Cut TikTok ist schon online, Vorschau nur in der TikTok-App änderbar.
