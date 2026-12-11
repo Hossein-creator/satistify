@@ -139,3 +139,4 @@
 - 11.12.2026: KI-Körperbild (SDXL-Turbo, img2img auf Code-Vorlage, strength 0.82, Seed 5) im Skorpion getestet. Nutzer: „sieht gut aus, ich will dass du alle Bilder so erstellst“. Regel 6 im KOERPER-PLAYBOOK, CLAUDE.md, DAILY. Ersetzt die alte Regel „keine KI-Bilder“.
 - 11.12.2026: Skorpion v3 (alle Bilder KI) gefällt dem Nutzer („viel besser“) → JEDES Video soll so aussehen, passend zum Thema (Playbook Regel 7). Cover 0,2 s am ANFANG jedes Videos (Regel 8, `K.COVER_HEAD_SEC`), TikTok videoCoverMilliseconds = 100.
 - 11.12.2026: Skorpion v3 in die 3 Posts 16:00 getauscht (IG 463805345, TikTok 463805555 Cover 100 ms, YT 463805437), KI-Kennzeichnung an, weil Fuß fotorealistisch.
+- 11.12.2026: Nutzer will NICHT ständig nach Erlaubnis gefragt werden. Videos in diesem Kanal bauen, hochladen, in Metricool einplanen oder austauschen ohne Rückfrage. Fragen nur bei Geld (ElevenLabs-Plan), Stimme wechseln, Löschen von schon Veröffentlichtem, Stickman-Accounts.

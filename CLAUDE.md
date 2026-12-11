@@ -39,6 +39,7 @@ Der Nutzer schreibt Deutsch – Antworten und Dateien standardmäßig auf Deutsc
   - Die Texte auf dem Bildschirm bleiben, damit man das Video auch ohne Ton versteht.
 - **Immer kreativ (Nutzer-Wunsch 10.12.2026):** jedes Video mit neuen Grafiken und neuen Effekten, nicht immer im gleichen Stil. Vorher `notizen/stil-log.md` lesen, danach eintragen.
 - **Alle Bilder per KI (Nutzer-Wunsch 11.12.2026):** Vorlage per Code zeichnen, dann SDXL-Turbo img2img (`video-studio/tools/ki_bild_test.py`, lokal, kein Key). Animation und alle Texte bleiben Code. Details: `playbook/KOERPER-PLAYBOOK.md` Regel 6.
+- **Nicht ständig fragen (Nutzer, 11.12.2026):** Videos bauen, hochladen, in Metricool einplanen/austauschen ohne Rückfrage. Fragen nur bei Geld, Stimmwechsel, Löschen von Veröffentlichtem.
 - **Look wie Skorpion v3 (Nutzer, 11.12.2026: „jedes Video genau so, passend zum Thema“)** und **Cover 0,2 s am Anfang** jedes Videos (automatisch in `K.encode`). Playbook Regeln 7 und 8.
 - **Sprechertext vor ElevenLabs mit `/ig-human:ig-human` prüfen** (PASS, mit Zahlen) und `K.clean_voice` benutzen (Regeln 4 und 5).
 - **Immer `/ig-viral:ig-viral` benutzen** (in dieser Nische), Funde in unseren Stil umwandeln und in `notizen/ig-viral-funde.md` + Playbook speichern.
