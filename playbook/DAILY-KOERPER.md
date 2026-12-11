@@ -33,6 +33,10 @@ Stand: 11.12.2026. Nutzer-Wunsch ab heute. Ersetzt die alte History-Aufgabe (`DA
 6. Pro Video nach `KOERPER-PLAYBOOK.md`: 3 Titel + Cover zuerst, Fakten aus medizinischen Quellen prüfen, neue Datei
    `video-studio/koerper_<thema>.py` (Vorlage `koerper_skorpionstich.py`, Look wie Skorpion v3, Motive zum Thema), `--preview` ansehen,
    ALLE Bilder per KI (SDXL-Turbo img2img auf Code-Vorlage, KOERPER-PLAYBOOK Regel 6), Animation und Texte per Code.
+   Vorher prüfen, ob die KI-Werkzeuge da sind (neuer Container = alles weg):
+   `python3 -c "import torch, diffusers, rembg"`. Fehlt etwas:
+   `pip install torch diffusers transformers accelerate safetensors rembg onnxruntime` und `export HF_HUB_DISABLE_XET=1`
+   (das SDXL-Turbo-Modell lädt beim ersten Bild von selbst, ca. 7 GB, dauert ein paar Minuten).
    Look wie Skorpion v3 (Regel 7), Motive passend zum Thema. Cover 0,2 s am Anfang kommt automatisch (Regel 8), im Video prüfen.
    Sprechertext VOR ElevenLabs mit `/ig-human:ig-human` (`tools/human_check.py`) auf PASS bringen (mit Zahlen), `K.clean_voice` benutzen,
    rendern, prüfen (Länge 30–40 s, ca. -14 LUFS, Loop, Hook unter ~3,3 s, silencedetect: keine Stille >= 0,5 s außer am Ende).
