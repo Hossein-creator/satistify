@@ -31,6 +31,7 @@ Der Nutzer schreibt Deutsch – Antworten und Dateien standardmäßig auf Deutsc
   - Neue Format-Regeln: 3-Takt-Hook, Zoom X1/X100/X500, 4 Stufen mit HP-Balken, Untertitel-Box, Zwischenschnitte, HEALED-Checkliste.
   - Beides steht in `playbook/KOERPER-PLAYBOOK.md`.
 - **Sagt der Nutzer „generiere“: nach `playbook/KOERPER-PLAYBOOK.md` vorgehen.**
+- **Tägliche Aufgabe (seit 11.12.2026):** jeden Abend 21:37 Uhr 3 neue Videos für den nächsten Tag (10/16/18 Uhr), selbst posten ohne Rückfrage. Ablauf: `playbook/DAILY-KOERPER.md`.
 - **Video:** `python3 video-studio/koerper.py <thema>`. Vorlage ist `video-studio/koerper_papierschnitt.py`, ein neues Thema bekommt eine neue Datei `koerper_<thema>.py`.
 - **Ton (seit 10.12.2026):**
   - **Sprecher ist ElevenLabs „Liam“** (voice_id TX3LPaxmHKxFdv7VOQHJ, `eleven:liam`, Modell eleven_multilingual_v2), so wie in den Referenzvideos.
