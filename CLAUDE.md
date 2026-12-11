@@ -38,6 +38,8 @@ Der Nutzer schreibt Deutsch – Antworten und Dateien standardmäßig auf Deutsc
   - **KEINE Hintergrundmusik** (Nutzer-Wunsch 10.12.2026), nur Stimme und für JEDES Ereignis ein Soundeffekt.
   - Die Texte auf dem Bildschirm bleiben, damit man das Video auch ohne Ton versteht.
 - **Immer kreativ (Nutzer-Wunsch 10.12.2026):** jedes Video mit neuen Grafiken und neuen Effekten, nicht immer im gleichen Stil. Vorher `notizen/stil-log.md` lesen, danach eintragen.
+- **Alle Bilder per KI (Nutzer-Wunsch 11.12.2026):** Vorlage per Code zeichnen, dann SDXL-Turbo img2img (`video-studio/tools/ki_bild_test.py`, lokal, kein Key). Animation und alle Texte bleiben Code. Details: `playbook/KOERPER-PLAYBOOK.md` Regel 6.
+- **Sprechertext vor ElevenLabs mit `/ig-human:ig-human` prüfen** (PASS, mit Zahlen) und `K.clean_voice` benutzen (Regeln 4 und 5).
 - **Immer `/ig-viral:ig-viral` benutzen** (in dieser Nische), Funde in unseren Stil umwandeln und in `notizen/ig-viral-funde.md` + Playbook speichern.
 - **Text:** sehr einfach, nummerierte Schritt-Texte, alles auf ENGLISCH.
 - **Packaging zuerst:** 3 Titel und Cover. Regeln: Hook in 2. Person ab dem ersten Bild, Loop-Ende, Text nur in den sicheren Bereichen.

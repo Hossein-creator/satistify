@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TEST (11.12.2026): KI-Bild statt Code-Grafik, lokal mit SDXL-Turbo (Hugging Face, kein API-Key).
+"""KI-Bilder (seit 11.12.2026 für ALLE Bilder): KI-Bild statt Code-Grafik, lokal mit SDXL-Turbo (Hugging Face, kein API-Key).
 
 Der Nutzer wollte Google Flow testen. Flow hat keine Schnittstelle und es gibt keinen Gemini-Key,
 deshalb SDXL-Turbo (Stability AI) auf der CPU. img2img: das per Code gezeichnete Bild ist die
@@ -8,6 +8,8 @@ Vorlage, damit Gehirn, Wirbelsäule und Schmerzweg an derselben Stelle bleiben.
   python3 ki_bild_test.py vorlage.png ausgabe.png "prompt" [--strength 0.55] [--seed 7]
 """
 import argparse
+import os
+os.environ.setdefault("HF_HUB_DISABLE_XET", "1")  # xethub-Server ist im Netz gesperrt
 import torch
 from diffusers import AutoPipelineForImage2Image
 from PIL import Image

@@ -9,7 +9,7 @@ Rendern: `python3 video-studio/koerper.py <thema>` (Thema-Datei `video-studio/ko
    - neue Grafiken (andere Szene, andere Perspektive, andere Farben, anderer Querschnitt-Look)
    - neue Effekte und Übergänge (z. B. Röntgen-Blick, Split-Screen, Wärmebild, Mikroskop-Linse, Lupen-Kreis, Tinten-Übergang, Zeitlupe mit Schlieren, Partikel, Glitch, Comic-Speedlines, Countdown, Lichtblitz)
    - vor jedem neuen Video in `notizen/stil-log.md` nachsehen, was die letzten Videos benutzt haben, und mindestens 2–3 Dinge sichtbar anders machen; danach das neue Video dort eintragen
-   - Gleich bleiben nur die Format-Regeln (Hook, Zoom, 4 Stufen, HP-Balken, Untertitel, Tipp, Frage, Loop), rote Thumbnails, keine KI-Bilder, keine Emojis.
+   - Gleich bleiben nur die Format-Regeln (Hook, Zoom, 4 Stufen, HP-Balken, Untertitel, Tipp, Frage, Loop), rote Thumbnails, KI-Bilder nach Regel 6, keine Emojis.
 3. **Immer `/ig-viral:ig-viral` benutzen**, und zwar in DIESER Nische (body / medical animation / what happens inside your body / stings & bites):
    - Bei Ideen-Runden bzw. vor neuen Themen virale Reels/Shorts suchen und nach Ausreißer-Faktor ranken.
    - Was funktioniert (Hook-Satz, Effekt, Schnitt, Thema, Cover), wird in UNSEREN Stil umgewandelt: per Code gezeichnet, englisch, Liam, rote Thumbnails, keine Musik. Nichts 1:1 kopieren.
@@ -25,6 +25,23 @@ Rendern: `python3 video-studio/koerper.py <thema>` (Thema-Datei `video-studio/ko
      `word_at()` die Zeiten mit `tmap(st[i])` umrechnen (Vorlage: `koerper_skorpionstich.py`).
    - Pausen zwischen den Sätzen höchstens ca. 0,6 s (`min_len` in `put()` nicht zu groß).
    - Nach dem Rendern prüfen: `ffmpeg -i video.mp4 -af silencedetect=n=-45dB:d=0.5 -f null -` darf nur die Stille am Ende zeigen.
+6. **ALLE Bilder per KI erzeugen** (Nutzer-Wunsch 11.12.2026, nach dem Test mit dem Körper-Frame im Skorpion-Video: „sieht gut aus, alle Bilder so“).
+   - Werkzeug: `python3 video-studio/tools/ki_bild_test.py vorlage.png ausgabe.png "prompt" --strength 0.82 --seed N`
+     (SDXL-Turbo von Stability AI, läuft lokal auf der CPU, kein API-Key, ca. 30 s pro Bild).
+     Google Flow ging nicht: keine Schnittstelle, kein Gemini-Key.
+   - Ablauf: Erst die Szene grob per Code zeichnen (Lage von Körper, Organen, Wunde = Vorlage), dann img2img.
+     strength 0.82 gibt echte 3D-Anatomie bei fast gleicher Lage; 0.6 bleibt zu nah an der Code-Grafik, ab ca. 0.9 verrutscht alles.
+     Immer 3 Seeds erzeugen und das beste nehmen (gerade, symmetrisch, keine falschen Organe/Flecken).
+   - Prompt-Muster, das gut war: „symmetrical front view of a realistic full human body …, translucent dark blue glass skin,
+     glowing golden nervous system, …, dark navy background, medical 3d render, educational anatomy animation, centered, high detail“.
+   - KI-Bilder sind Standbilder. Bewegung, Partikel, Pfeile, Schmerzweg, Beschriftungen, Untertitel, HP-Balken, Zähler und
+     alle TEXTE bleiben Code (KI kann keine sauberen Texte). Danach die Koordinaten der Animation an das KI-Bild anpassen
+     (Vorlage: `USE_KI`, `ki_pt()`, `BODY_PATH`, `BRAIN` in `koerper_skorpionstich.py`).
+   - Kopf/Motiv nicht hinter Stufen-Box (oben bis ca. y 520) oder Untertitel-Box legen: Bild verkleinern/verschieben.
+   - Cover/Thumbnail: Hintergrund darf KI sein, Titeltext und rote Banner bleiben Code.
+   - Keine echten, erkennbaren Personen per KI. Wirkt ein Bild wie ein echtes Foto, beim Posten die KI-Kennzeichnung setzen
+     (Instagram `isAiGenerated`, TikTok `isAigc`, YouTube `isAiGeneratedContent`). Klar gezeichnete 3D-Anatomie braucht sie nicht.
+   - Modell-Download: `HF_HUB_DISABLE_XET=1` setzen (der xethub-Server ist gesperrt). Speicher: nur bfloat16 passt (fp32 = 14 GB, zu viel).
 
 ## Reihenfolge pro Video (Verpackung zuerst)
 1. Thema wählen: eine Alltagsverletzung oder Körperreaktion (bei Ideen-Runden zuerst `/ig-viral:ig-viral` in der Nische, siehe Feste Regeln).
@@ -128,7 +145,7 @@ Die Analyse steht in `dokumente/2026-12-10-analyse-referenz-stiche-und-karmin.md
    - Nur in diesen Momenten, sonst bleibt die Kamera ruhig.
 
 Unverändert bleiben:
-- realistischer, per Code gezeichneter Querschnitt (keine Pixel-Art, keine KI-Bilder)
+- realistischer Querschnitt: Vorlage per Code, Bild per SDXL-Turbo (Regel 6), keine Pixel-Art
 - Englisch, Sprecher Liam, keine Hintergrundmusik, ein Soundeffekt für jedes Ereignis
 - rote Thumbnails und eigene Titel pro Video, rund 30–40 s
 
