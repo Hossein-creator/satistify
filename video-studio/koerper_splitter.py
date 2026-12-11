@@ -68,7 +68,7 @@ LABELS = [
     ("tief", 0.6, None, (CX - 310, 1150), "GERMS", "RIDE IN"),
     ("nerv", 0.1, (494, 740), (220, 860), "PAIN NERVE", "FIRING"),
     ("abwehr", 0.15, None, (CX + 160, 1100), "WHITE BLOOD", "CELLS"),
-    ("eiter", 0.2, None, (CX + 170, 1060), "PUS", "DEAD CELLS + GERMS"),
+    ("eiter", 0.2, None, (CX + 180, 980), "PUS", "DEAD CELLS + GERMS"),
     ("raus", 0.25, None, (CX - 330, 860), "PUSHED", "UP + OUT"),
     ("zu", 0.1, None, (CX + 170, 780), "NEW SKIN", ""),
 ]
@@ -169,7 +169,7 @@ def prepare():
     G["tissue"] = Image.open(os.path.join(A, "tissue_ki.png")).convert("RGBA").resize((W, H))
     G["scene"] = Image.open(os.path.join(A, "scene_ki.png")).convert("RGBA").resize((W, H))
     G["spl_big"] = splinter_sprite(600, ANG)
-    G["spl_small"] = splinter_sprite(190, math.radians(152))
+    G["spl_small"] = splinter_sprite(190, math.radians(205))
     rng = np.random.default_rng(17)
     G["germs"] = [dict(f=rng.uniform(0.0, 0.6), o=rng.normal(0, 26), a=rng.uniform(0, math.pi), d=rng.uniform(0, 1),
                        eat=rng.uniform(0.1, 0.95), late=rng.random() < 0.4) for _ in range(46)]
@@ -223,7 +223,7 @@ def spl_offset(t):
     slide = 520 * (1 - ease_out(clamp(q / 0.25)))
     out = 0.0
     if t >= T["raus"]:
-        out = 620 * ease_in(clamp((t - T["raus"]) / max(0.5, T["zu"] - T["raus"] + 0.6)))
+        out = 900 * ease_in(clamp((t - T["raus"]) / max(0.5, T["zu"] - T["raus"] + 0.6)))
     return slide + out
 
 
@@ -357,10 +357,10 @@ def frame_world(t):
                 d.line([(x + 2 - q * 10, y + 16), (x + 12 - q * 10, y + 16)], fill=C_GERM + (alpha,), width=6)
     # Splitter (KI-Sprite)
     o = spl_offset(t)
-    if o < 880:
+    if o < 760:
         im, (tx, ty) = G["spl_big"]
         sx, sy = spl_tip(t)
-        al = 1 - clamp((o - 560) / 120)
+        al = 1 - clamp((o - 600) / 150)
         sp = im
         if al < 0.99:
             sp = im.copy()
