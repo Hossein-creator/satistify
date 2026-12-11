@@ -28,3 +28,11 @@ Schon zweimal benutzt, beim nächsten Mal ersetzen oder deutlich abwandeln: Zoom
 ## 11.12.2026 – Skorpion v3 = Look-Referenz
 - Alle Bilder KI (Fuß-Foto mit KI-Skorpion-Sprite, 3D-Querschnitt, Glas-Körper mit goldenem Nervensystem), Texte/HUD per Code.
 - Nutzer: „viel besser“ → alle neuen Videos auf diesem Niveau, Motive je Thema neu. Cover 0,2 s am Anfang.
+
+## 12.12.2026 – 3 Videos auf neuem Unterbau `koerper_v3basis.py` (Skorpion-v3-Aufbau, Thema-Dateien nur noch Inhalt)
+| Datum | Video | Szene/Perspektive | Farben/Look | Effekte/Übergänge |
+|-------|-------|-------------------|-------------|-------------------|
+| 12.12.2026 | Mosquito Bite (`koerper_mueckenstich.py`) | Unterarm waagerecht auf dunklem Holztisch, Lampenlicht; KI-Mücke fliegt ein | Querschnitt violett/magenta, Körper lila Glas mit cyan Nerven | Mikroskop-Linse mit Fadenkreuz statt Sucher-Ecken, Blut fließt den Rüssel hoch, Speichel-Partikel, platzende Mastzellen (Histamin), Haut wölbt sich zur Quaddel, Mücken-Sirren |
+| 12.12.2026 | Splinter (`koerper_splitter.py`) | Fingerkuppe auf altem Holzbrett, Tageslicht; Bewegungslinien beim Rutschen | Querschnitt bernstein/orange, Körper Rauchglas mit orangen Nerven | Röntgen-Scan-Balken beim Zoom, KI-Splitter-Sprite im Gewebe, Keime als grüne Stäbchen, Eiter-Tasche, Splitter wandert raus, Holz-Knarzen |
+| 12.12.2026 | Goosebumps (`koerper_gaensehaut.py`) | Unterarm schräg im Schneetreiben, Gänsehaut-Pünktchen erscheinen | eisblauer Querschnitt, Körper Eisglas weißblau, warmer Umschlag am Ende | Wärmebild-Zoom, Haare + Haarmuskeln (Code), Signal zum Gehirn UND zurück, Fell-Vergleich mit warmer Luft + „1872“, Wind-Sound |
+Nächstes Mal anders: Zoom-Stil (Linse/Scan/Wärmebild sind jetzt verbraucht), Querschnitt nicht wieder violett/orange/eisblau.

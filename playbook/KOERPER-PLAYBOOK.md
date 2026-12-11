@@ -1,6 +1,13 @@
 # Playbook „Body From the Inside“ (englisch, mit Sprecher Liam seit 10.12.2026)
 
 Rendern: `python3 video-studio/koerper.py <thema>` (Thema-Datei `video-studio/koerper_<thema>.py`, Vorlage: `koerper_skorpionstich.py`, Look-Referenz seit 11.12.2026).
+
+**Seit 12.12.2026: gemeinsamer Unterbau `video-studio/koerper_v3basis.py`** (Stimme, Zeitplan, Stufen-Box, HP, Untertitel, Labels, Zoom in 4 Stilen
+`brackets/lens/scan/thermal`, Körper-Zwischenschnitt auch mit Signal zurück, HEALED, Tipp, Frage, Loop, Cover, Grund-Soundeffekte).
+Neue Themen kopieren eine der Thema-Dateien vom 12.12. (`koerper_mueckenstich.py` = Tier, `koerper_splitter.py` = Verletzung,
+`koerper_gaensehaut.py` = Körperreaktion ohne Wunde) und ändern nur Inhalt, Szene, Querschnitt-Animation und eigene Effekte.
+KI-Bilder: Vorlagen + SDXL in einem Lauf mit `video-studio/tools/ki_assets_1212.py` (als Muster kopieren, Modell lädt nur einmal);
+Körper in neuer Farbe ohne KI-Lauf: `video-studio/tools/body_farbe.py ziel.png nerv_rgb haut_rgb` (Lage bleibt gleich).
 `--preview` erzeugt Standbilder, Cover und Glance-Test.
 
 ## FESTE REGELN (Nutzer-Wunsch 10.12.2026, gelten für JEDES Video)

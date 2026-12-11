@@ -414,6 +414,27 @@ def extra_sfx(kind):
         t = np.arange(n) / SR
         f = 900 + 1400 * t / t[-1]
         return 0.5 * np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 25)
+    if kind == "buzz":        # Mücke (12.12.2026): hohes Sirren mit Vibrato, an- und abschwellend
+        n = int(1.2 * SR)
+        t = np.arange(n) / SR
+        f = 560 + 40 * np.sin(2 * np.pi * 7 * t) + 30 * rng.standard_normal(n).cumsum() / np.sqrt(n)
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        x = 0.5 * np.sin(ph) + 0.25 * np.sin(2 * ph) + 0.12 * np.sin(3 * ph)
+        return 0.35 * x * np.sin(np.pi * t / t[-1]) ** 0.7
+    if kind == "wind":        # Kälte (12.12.2026): kalter Windstoß, gefiltertes Rauschen
+        n = int(1.4 * SR)
+        t = np.arange(n) / SR
+        x = rng.standard_normal(n)
+        for k in (40, 40):
+            x = np.convolve(x, np.ones(k) / k, mode="same")
+        x = x / (np.max(np.abs(x)) or 1)
+        return 0.6 * x * np.sin(np.pi * t / t[-1]) * (0.7 + 0.3 * np.sin(2 * np.pi * 1.3 * t))
+    if kind == "creak":       # Holz/Splitter (12.12.2026): kurzes Knarzen
+        n = int(0.4 * SR)
+        t = np.arange(n) / SR
+        pulses = (np.sin(2 * np.pi * (35 + 25 * t / t[-1]) * t) > 0.97).astype(float)
+        x = np.convolve(pulses, np.exp(-np.arange(200) / 25) * np.sin(np.arange(200) * 0.9), mode="same")
+        return 0.6 * x / (np.max(np.abs(x)) or 1) * np.exp(-t * 3)
     if kind == "type":
         return R.type_ticks()
     return R.sfx(kind)
