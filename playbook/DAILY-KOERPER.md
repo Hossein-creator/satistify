@@ -6,7 +6,8 @@ Stand: 11.12.2026. Nutzer-Wunsch ab heute. Ersetzt die alte History-Aufgabe (`DA
 - **Jeden Tag 3 verschiedene Videos** in der Nische „Body From the Inside“ (englisch, Liam, keine Musik).
 - **Selbst posten, NICHT nachfragen.** Die Aufgabe läuft abends um 21:37 Uhr (Berlin) und plant für den NÄCHSTEN Tag.
   Der Nutzer kann im Metricool-Planer löschen oder ändern. Nur bei echten Blockern melden.
-- **Uhrzeiten:** 10:00, 16:00, 18:00 Uhr (Europe/Berlin), jedes Video auf Instagram Reel + TikTok + YouTube Short zur selben Uhrzeit.
+- **Uhrzeiten Mo–Fr:** 10:00, 16:00, 18:00 Uhr (Europe/Berlin), jedes Video auf Instagram Reel + TikTok + YouTube Short zur selben Uhrzeit.
+- **Uhrzeiten Sa + So:** 10:00, 12:00, 18:00 Uhr (Metricool 11.12.2026, siehe POSTING-PLAN-KOERPER.md). Auch am Wochenende IMMER posten (Nutzer 11.12.2026).
   (Bei nur einem Video pro Tag war YouTube um 16:00 besser; bei 3 Videos bekommt jedes Video einen Slot auf allen 3 Plattformen.)
 - **Themen-Mischung pro Tag:**
   1. 1 Tier-Stich oder -Biss (Serie „Animal Stings & Bites“)
@@ -23,7 +24,7 @@ Stand: 11.12.2026. Nutzer-Wunsch ab heute. Ersetzt die alte History-Aufgabe (`DA
 2. Checks:
    - Metricool-Brand 7558808 zeigt Instagram `waswirklich.geschah` (sonst abbrechen und melden). Stickman nie anfassen.
    - ElevenLabs: `curl -s https://api.elevenlabs.io/v1/user/subscription -H "xi-api-key: proxy-injected"`, ca. 550 Zeichen pro Video einplanen.
-   - `getScheduledPosts` für morgen: welche Slots (10/16/18) sind schon belegt? Nur freie Slots füllen.
+   - `getScheduledPosts` für morgen: welche Slots (Mo–Fr 10/16/18, Sa/So 10/12/18) sind schon belegt? Nur freie Slots füllen.
 3. **Ideen mit `/ig-viral:ig-viral`** in der Nische (body, medical animation, what happens inside your body, stings & bites).
    Was gut läuft, in unseren Stil umwandeln. Funde in `notizen/ig-viral-funde.md` speichern. Kann der Skill nichts holen: WebSearch nutzen und das im Bericht sagen.
 4. **3 Themen wählen** (Mischung oben), kein Thema doppelt (`videos/*-en/` prüfen). Ideen-Vorrat unten.

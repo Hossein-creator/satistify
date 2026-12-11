@@ -23,7 +23,24 @@ dann vor allem aus den USA kommt, verschieben sich die Spitzen in den deutschen 
 
 - Pro Video: IG + TikTok um 10:00, dasselbe Video als YouTube Short um 16:00.
 - Das stärkere Video bekommt den Slot 10:00 an einem Mi, Do oder Fr.
-- Wochenende nur, wenn nötig (etwa halb so viel Reichweite).
+- Wochenende: Es wird auch Sa und So gepostet (Nutzer 11.12.2026), mit eigenen Zeiten, siehe unten.
+
+## Wochenende (Metricool-Abfrage 11.12.2026 für Sa 12.12. und So 13.12.)
+Punkte pro Stunde (höher ist besser). „Summe“ = jede Plattform durch ihre Tages-Spitze geteilt, dann addiert (max. 3,0).
+
+| Stunde | Sa IG | Sa TikTok | Sa YouTube | **Sa Summe** | So IG | So TikTok | So YouTube | **So Summe** |
+|---|---|---|---|---|---|---|---|---|
+| 10:00 | 3.409 | 852 | 5.392 | **2,92** | 2.582 | 816 | 4.402 | **2,78** |
+| 12:00 | 2.822 | 815 | 5.108 | **2,65** | 2.410 | 720 | 3.542 | **2,44** |
+| 16:00 | 2.091 | 620 | 5.880 | 2,34 | 1.696 | 595 | 5.648 | 2,39 |
+| 18:00 | 2.393 | 709 | 4.747 | **2,34** | 2.253 | 677 | 5.189 | **2,62** |
+| 19:00 | 2.028 | 573 | 3.753 | 2,07 | 2.232 | 632 | 4.224 | 2,39 |
+
+**Feste Wochenend-Zeiten (Sa + So): 10:00, 12:00, 18:00 Uhr** (Berlin), jedes Video auf allen 3 Plattformen gleichzeitig.
+- 10:00 ist an beiden Tagen klar am stärksten, dort das beste Video.
+- 12:00 ersetzt 16:00: am Wochenende ist Mittag auf Instagram und TikTok stärker als 16 Uhr.
+- 18:00 bleibt (So sogar zweitbeste Stunde). Sa sind 16 und 18 Uhr gleich stark, 18 Uhr gibt mehr Abstand.
+- Wochenende hat etwa 30–50 % weniger Reichweite als Mi–Fr. Deshalb nicht das stärkste Thema der Woche aufs Wochenende legen.
 
 ## Eingeplant (10.12.2026, Metricool-IDs)
 | Termin | Video | Instagram Reel | TikTok | YouTube Short |
