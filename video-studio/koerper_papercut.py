@@ -784,7 +784,7 @@ def main(preview=False, audio_only=False):
     wav = os.path.join(BUILD, "mix.wav")
     K.build_audio(total + K.COVER_TAIL_FRAMES / FPS, G["vo"], sfx_events(), wav)  # ohne Musik
     if audio_only:
-        K.remux_audio(os.path.join(OUT_DIR, "output", "video.mp4"), wav)
+        K.remux_audio(os.path.join(OUT_DIR, "output", "video.mp4"), wav, head_sec=0)  # altes Video ohne Cover am Anfang
         print("Ton ersetzt")
         return
     out = os.path.join(OUT_DIR, "output", "video.mp4")

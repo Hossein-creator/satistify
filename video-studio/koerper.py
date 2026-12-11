@@ -550,6 +550,7 @@ def write_meta(meta, out_dir):
 
 # ---------------------------------------------------------------- Rendering-Pipeline
 COVER_TAIL_FRAMES = 3   # Nutzer-Wunsch 02.12.2026: Thumbnail als letzte ~0,1 s ins Video (als Cover auswaehlbar)
+COVER_HEAD_SEC = 0.2    # Nutzer-Wunsch 11.12.2026: Cover auch AM ANFANG 0,2 s (Vorschau auf allen Plattformen); Ton startet 0,2 s spaeter
 
 
 def clean_voice(x, thr_db=-40.0, max_pause=0.35, blip_max=0.25, blip_gap=0.25, pad_pre=0.03, pad_post=0.06):
@@ -621,11 +622,20 @@ def clean_voice(x, thr_db=-40.0, max_pause=0.35, blip_max=0.25, blip_gap=0.25, p
     return y, tmap
 
 
-def encode(frame_fn, n_frames, out_mp4, wav, procs=4, tail_image=None):
+def encode(frame_fn, n_frames, out_mp4, wav, procs=4, tail_image=None, head_sec=COVER_HEAD_SEC):
+    """Video bauen. tail_image = Cover: kommt 0,2 s an den ANFANG (head_sec) und als letzte 3 Frames ans Ende."""
+    head_n = int(round(head_sec * FPS)) if tail_image is not None else 0
+    delay = int(round(head_n * 1000 / FPS))
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
-           "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
-           "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out_mp4]
+           "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p"]
+    if delay:
+        cmd += ["-af", f"adelay={delay}:all=1"]
+    cmd += ["-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", out_mp4]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+    if head_n:
+        hb = Image.open(tail_image).convert("RGB").resize((W, H)).tobytes()
+        for _ in range(head_n):
+            p.stdin.write(hb)
     with Pool(procs) as pool:
         for i, fr in enumerate(pool.imap(frame_fn, range(n_frames), chunksize=4)):
             p.stdin.write(fr)
@@ -639,11 +649,14 @@ def encode(frame_fn, n_frames, out_mp4, wav, procs=4, tail_image=None):
     p.wait()
 
 
-def remux_audio(mp4, wav):
-    """Nur den Ton eines fertigen Videos ersetzen (Bild wird kopiert, nicht neu gerendert)."""
+def remux_audio(mp4, wav, head_sec=COVER_HEAD_SEC):
+    """Nur den Ton eines fertigen Videos ersetzen (Bild wird kopiert, nicht neu gerendert).
+    head_sec: Cover-Vorlauf am Anfang (0 fuer alte Videos ohne Cover am Anfang)."""
     tmp = mp4 + ".tmp.mp4"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp4, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
-                    "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", tmp], check=True)
+    delay = int(round(int(round(head_sec * FPS)) * 1000 / FPS))
+    af = ["-af", f"adelay={delay}:all=1"] if delay else []
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", mp4, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy"]
+                   + af + ["-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", tmp], check=True)
     os.replace(tmp, mp4)
 
 
