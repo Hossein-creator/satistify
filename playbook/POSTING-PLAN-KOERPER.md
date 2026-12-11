@@ -1,5 +1,13 @@
 # Posting-Plan „Body From the Inside“
 
+> **NEU 11.12.2026 abends: Metricool wird NICHT mehr benutzt.** Gepostet wird über das eigene Tool `Hossein-creator/tool`
+> (`schedule.yml`, GitHub Actions alle 15 Min.). Konten: `bodyfromtheinside_yt`, `bodyfromtheinside_ig`, `bodyfromtheinside_tt`.
+> Ablauf: `DAILY-KOERPER.md` Schritt 8–9. Vorschau: Cover = erstes Bild, `instagram.thumb_offset: 0`, `tiktok.cover_timestamp_ms: 0`;
+> YouTube wählt die Vorschau selbst (darum Cover als erstes Bild). TikTok vorerst nur privat (SELF_ONLY), bis TikTok die App geprüft hat.
+> Instagram erst nach Test-Freigabe durch den Nutzer. Die Uhrzeiten unten gelten weiter. Alles zu Metricool unten ist nur noch Archiv.
+>
+> **Test 11.12.2026:** id `2026-12-11-test-scorpion`, 22:05, nur YouTube (unlisted) + TikTok (privat).
+
 Stand: 10.12.2026. Quelle: Metricool „Best time to post“ (Brand 7558808, Zeitraum 11.–17.12.2026, Zeitzone Europe/Berlin).
 Metricool rechnet die Werte aus Reichweite und Interaktion (Aufrufe, Likes, Kommentare, Teilen).
 
