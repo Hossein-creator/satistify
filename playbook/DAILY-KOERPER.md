@@ -13,7 +13,9 @@ Stand: 11.12.2026. Nutzer-Wunsch ab heute. Ersetzt die alte History-Aufgabe (`DA
   2. 1 Alltagsverletzung
   3. 1 Körperreaktion
 - **Stimme:** Der Nutzer kauft einen größeren ElevenLabs-Plan (Bedarf ca. 45.000 Zeichen im Monat). Vor jedem Lauf das Guthaben prüfen.
-  Reicht es nicht: so viele Videos wie möglich, Rest im Bericht melden. NIE ohne Rückfrage auf eine andere Stimme ausweichen.
+  **Ist das Guthaben leer (reicht nicht für ein ganzes Video): NICHTS mehr produzieren, bis der Nutzer den Plan gekauft hat**
+  (Nutzer, 11.12.2026). Dann nur kurz melden: „ElevenLabs leer, keine Videos, bitte Plan kaufen.“ Keine andere Stimme.
+  Reicht es für 1–2 Videos: nur diese machen und den Rest melden.
 
 ## Ablauf jeden Abend
 1. Repo holen (`claude/gallant-davinci-7e2ami`), `CLAUDE.md`, `memory/nutzer.md`, dieses Dokument, `KOERPER-PLAYBOOK.md`,
