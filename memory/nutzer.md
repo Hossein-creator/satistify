@@ -142,3 +142,4 @@
 - 11.12.2026: Nutzer will NICHT ständig nach Erlaubnis gefragt werden. Videos in diesem Kanal bauen, hochladen, in Metricool einplanen oder austauschen ohne Rückfrage. Fragen nur bei Geld (ElevenLabs-Plan), Stimme wechseln, Löschen von schon Veröffentlichtem, Stickman-Accounts.
 - 11.12.2026: Skorpion nochmal gepusht, jetzt mit NEUEM KI-Cover als Vorschau (IG 463813856, TikTok 463813984, YT 463813901). Vorher hing noch das alte gezeichnete Cover als Thumbnail dran.
 - 11.12.2026: Nutzer hat Metricool-Werkzeuge im Connector auf „Immer erlauben“ gestellt → tägliche Aufgabe sollte ohne Erlaubnis-Fenster posten können.
+- 11.12.2026 16:00: Skorpion v3 online: IG https://www.instagram.com/reel/Dg0BBvLhibH/ · TikTok https://www.tiktok.com/@waswirklich.geschah/video/7718063491717827862 · YT https://www.youtube.com/shorts/ytzvLBDAAHM (Thumbnail-Warnung, Kanal nicht verifiziert). IG/TikTok brauchten ca. 10 min.
