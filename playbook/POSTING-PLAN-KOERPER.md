@@ -46,7 +46,7 @@ Punkte pro Stunde (höher ist besser). „Summe“ = jede Plattform durch ihre T
 | Termin | Video | Instagram Reel | TikTok | YouTube Short |
 |---|---|---|---|---|
 | Fr 11.12. | Paper Cut | 463060555 (10:00, online) | 463062998 (10:00, online) | 463620390 (10:20) |
-| Fr 11.12. | Scorpion Sting (v3, alle Bilder KI, Cover vorne) | 463805345 (16:00) | 463805555 (16:00, Cover 100 ms) | 463805437 (16:00) |
+| Fr 11.12. | Scorpion Sting (v3, alle Bilder KI, Cover vorne) | 463813856 (16:00) | 463813984 (16:00, Cover 100 ms) | 463813901 (16:00) |
 Nutzer 11.12.: jedes Video auf allen 3 Plattformen zur SELBEN Uhrzeit (kein Extra-Slot 16:00 nur für YouTube). Skorpion von Mo auf Fr 16:00 vorgezogen.
 Hinweis Metricool: TikTok braucht immer `tiktokData.title`, sonst Fehler.
 
