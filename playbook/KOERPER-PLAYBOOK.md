@@ -14,6 +14,17 @@ Rendern: `python3 video-studio/koerper.py <thema>` (Thema-Datei `video-studio/ko
    - Bei Ideen-Runden bzw. vor neuen Themen virale Reels/Shorts suchen und nach Ausreißer-Faktor ranken.
    - Was funktioniert (Hook-Satz, Effekt, Schnitt, Thema, Cover), wird in UNSEREN Stil umgewandelt: per Code gezeichnet, englisch, Liam, rote Thumbnails, keine Musik. Nichts 1:1 kopieren.
    - Funde und die daraus abgeleiteten Änderungen in `notizen/ig-viral-funde.md` speichern (Datum, Fund, was wir übernehmen) und neue Regeln hier im Playbook ergänzen.
+4. **Sprechertext mit `/ig-human:ig-human` prüfen, BEVOR ElevenLabs ihn spricht** (Nutzer-Wunsch 11.12.2026).
+   - Die Skill-Skripte `humanize.py`/`detect.py` fehlen hier, deshalb den Nachbau nehmen: `python3 video-studio/tools/human_check.py sprechertext.txt`.
+   - Ziel ist PASS (Gesamt >= 70, kein Wert unter 55). Der Skorpion-Text hatte SPECIFICITY 0 (FAIL), weil keine Zahlen drin waren.
+     Also konkrete Zahlen und Namen in den gesprochenen Text: „in about 2 hours“, „only 25 of 2,500 species“, „Arizona bark scorpion“.
+   - Auch Caption, Kommentare und Titel damit prüfen.
+5. **Stimme sauber schneiden** (Nutzer hörte im Skorpion-Video Pausen und komische Laute, 11.12.2026):
+   - ElevenLabs hängt manchmal ans Satzende Stille + Klick oder den angeschnittenen Anfang des nächsten Satzes.
+   - In `load_voice()` IMMER `y, tmap = K.clean_voice(x)` benutzen (schneidet solche Reste ab, kürzt Pausen über 0,35 s) und in
+     `word_at()` die Zeiten mit `tmap(st[i])` umrechnen (Vorlage: `koerper_skorpionstich.py`).
+   - Pausen zwischen den Sätzen höchstens ca. 0,6 s (`min_len` in `put()` nicht zu groß).
+   - Nach dem Rendern prüfen: `ffmpeg -i video.mp4 -af silencedetect=n=-45dB:d=0.5 -f null -` darf nur die Stille am Ende zeigen.
 
 ## Reihenfolge pro Video (Verpackung zuerst)
 1. Thema wählen: eine Alltagsverletzung oder Körperreaktion (bei Ideen-Runden zuerst `/ig-viral:ig-viral` in der Nische, siehe Feste Regeln).

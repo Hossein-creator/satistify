@@ -32,7 +32,8 @@ Stand: 11.12.2026. Nutzer-Wunsch ab heute. Ersetzt die alte History-Aufgabe (`DA
    Die 3 Videos eines Tages sehen auch untereinander verschieden aus.
 6. Pro Video nach `KOERPER-PLAYBOOK.md`: 3 Titel + Cover zuerst, Fakten aus medizinischen Quellen prüfen, neue Datei
    `video-studio/koerper_<thema>.py` (Ablauf von `koerper_papercut.py`/`koerper_skorpionstich.py`, Grafik neu), `--preview` ansehen,
-   rendern, prüfen (Länge 30–40 s, ca. -14 LUFS, Loop, Hook unter ~3,3 s).
+   Sprechertext VOR ElevenLabs mit `/ig-human:ig-human` (`tools/human_check.py`) auf PASS bringen (mit Zahlen), `K.clean_voice` benutzen,
+   rendern, prüfen (Länge 30–40 s, ca. -14 LUFS, Loop, Hook unter ~3,3 s, silencedetect: keine Stille >= 0,5 s außer am Ende).
 7. `caption.txt` (caption_check READY, human_check PASS), Hashtags je Plattform (Instagram max. 5, TikTok 5, YouTube `#shorts` + 2 und Tags), `upload.md`.
 8. `video_klein.mp4` (crf 24, maxrate 3M) + `cover_9x16.jpg` nach `Hossein-creator/waswirklich-videos` unter `JJJJ-MM/` pushen, Raw-Links prüfen.
    Dateien dort, die älter als 7 Tage sind, löschen (Metricool hat eigene Kopien).

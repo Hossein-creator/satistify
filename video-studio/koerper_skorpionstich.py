@@ -33,7 +33,7 @@ VOICE = [
     ("s2", "The venom jams your nerve cells, so they fire nonstop. Burning pain shoots up to your brain.", 0.3),
     ("s3", "Your body fights back. The spot swells and gets warm. Blood carries the venom away.", 0.3),
     ("s4", "Slowly, the nerves calm down. The tingling fades, and the tiny hole seals.", 0.4),
-    ("e1", "Most stings fade in about a day!", 0.9),
+    ("e1", "Most stings fade in about a day!", 0.6),
     ("e2", "Tip: wash it, cool it, and if you feel sick, get medical help fast.", 0.3),
     ("e3", "Which animal should be next?", 0.7),
 ]
@@ -114,20 +114,18 @@ def load_voice():
                          speed=SPEED.get(k, 1.0))
             open(os.path.join(BUILD, f"voice_{k}.txt"), "w").write(txt)
         x = R.ffmpeg_to_mono(mp3)
-        idx = np.where(np.abs(x) > 0.012)[0]
-        a = max(0, idx[0] - int(0.03 * SR)) if len(idx) else 0
-        b = min(len(x), idx[-1] + int(0.06 * SR)) if len(idx) else len(x)
-        G.setdefault("voice", {})[k] = (x[a:b], a / SR, json.load(open(mp3 + ".json")), txt)
+        y, tmap = K.clean_voice(x)  # Reste/Klicks am Ende weg, lange Pausen kürzen (11.12.2026)
+        G.setdefault("voice", {})[k] = (y, tmap, json.load(open(mp3 + ".json")), txt)
 
 
 def word_at(key, sub):
-    x, off, align, txt = G["voice"][key]
+    x, tmap, align, txt = G["voice"][key]
     chars = "".join(align.get("characters") or [])
     st = align.get("character_start_times_seconds") or []
     i = chars.find(sub)
     if i < 0 or i >= len(st):
         raise SystemExit(f"Wort '{sub}' nicht in der Ausrichtung von {key}")
-    return max(0.0, st[i] - off)
+    return max(0.0, tmap(st[i]))
 
 
 def timeline():
@@ -151,21 +149,21 @@ def timeline():
     V["slice"] = at("hook", "Sting")
     V["question"] = at("hook", "What") - 0.05
     T["zoom"] = place["hook"] + dur["hook"] + 0.05
-    put("zoom", 1.7)
+    put("zoom", 1.4)
     T["tief"] = cur - 0.05
     put("s1", 2.6)
     T["nerv"] = cur - 0.1
     put("s2", 4.2)
     T["cut"] = max(T["nerv"] + 1.6, at("s2", "Burning") - 0.1)
     T["abwehr"] = cur - 0.1
-    put("s3", 5.4)
+    put("s3", 5.2)
     T["schwell"] = at("s3", "The spot") - 0.15
     T["abtrans"] = at("s3", "Blood") - 0.15
     T["ruhe"] = cur - 0.1
     put("s4", 3.8)
     T["zu"] = at("s4", "and the tiny") - 0.1
     T["heil"] = cur - 0.1
-    put("e1", 2.8)
+    put("e1", 2.4)
     T["tip"] = cur - 0.1
     put("e2", 2.6)
     V["tip_words"] = [at("e2", "wash"), at("e2", "cool"), at("e2", "medical")]

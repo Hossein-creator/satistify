@@ -552,6 +552,75 @@ def write_meta(meta, out_dir):
 COVER_TAIL_FRAMES = 3   # Nutzer-Wunsch 02.12.2026: Thumbnail als letzte ~0,1 s ins Video (als Cover auswaehlbar)
 
 
+def clean_voice(x, thr_db=-40.0, max_pause=0.35, blip_max=0.25, blip_gap=0.25, pad_pre=0.03, pad_post=0.06):
+    """ElevenLabs-Clip säubern (11.12.2026, Nutzer hörte Pausen/komische Laute im Skorpion-Video).
+
+    - Reste am Ende/Anfang weg: ein kurzer Laut (< blip_max s) nach/vor einer Stille (>= blip_gap s)
+      ist ein Klick oder der angeschnittene Anfang des nächsten Satzes.
+    - Pausen im Satz, die länger als max_pause sind, werden auf max_pause gekürzt (10 ms Überblendung).
+    Gibt (neues Signal, tmap) zurück. tmap(t) rechnet eine Zeit im Original-Clip (z. B. aus der
+    ElevenLabs-Ausrichtung) in die Zeit im gesäuberten Clip um.
+    """
+    hop = int(0.01 * SR)
+    n = len(x) // hop
+    if n < 3:
+        return x, (lambda t: t)
+    rms = np.sqrt((x[:n * hop].reshape(n, hop) ** 2).mean(1))
+    loud = 20 * np.log10(rms + 1e-9) > thr_db
+    regs, i = [], 0
+    while i < n:
+        if loud[i]:
+            j = i
+            while j < n and loud[j]:
+                j += 1
+            if regs and (i - regs[-1][1]) * 0.01 < 0.08:
+                regs[-1][1] = j
+            else:
+                regs.append([i, j])
+            i = j
+        else:
+            i += 1
+    if not regs:
+        return x, (lambda t: t)
+    while len(regs) > 1 and (regs[-1][1] - regs[-1][0]) * 0.01 < blip_max and (regs[-1][0] - regs[-2][1]) * 0.01 >= blip_gap:
+        regs.pop()
+    while len(regs) > 1 and (regs[0][1] - regs[0][0]) * 0.01 < blip_max and (regs[1][0] - regs[0][1]) * 0.01 >= blip_gap:
+        regs.pop(0)
+    a = max(0, regs[0][0] * hop - int(pad_pre * SR))
+    b = min(len(x), regs[-1][1] * hop + int(pad_post * SR))
+    # Abschnitte behalten: [a, ende Region k + halbe Pause] ...
+    keep = []
+    s = a
+    for r0, r1 in zip(regs, regs[1:]):
+        g0, g1 = r0[1] * hop, r1[0] * hop
+        if (g1 - g0) / SR > max_pause:
+            half = int(max_pause * SR / 2)
+            keep.append((s, g0 + half))
+            s = g1 - half
+    keep.append((s, b))
+    xf = int(0.01 * SR)
+    out, segs, pos = [], [], 0
+    for s0, s1 in keep:
+        seg = x[s0:s1].astype(np.float32).copy()
+        if out and len(seg) > xf and len(out[-1]) > xf:
+            ramp = np.linspace(0, 1, xf, dtype=np.float32)
+            out[-1][-xf:] = out[-1][-xf:] * (1 - ramp) + seg[:xf] * ramp
+            seg = seg[xf:]
+            s0 += xf
+        segs.append((s0 / SR, s1 / SR, pos / SR))
+        out.append(seg)
+        pos += len(seg)
+    y = np.concatenate(out)
+
+    def tmap(t):
+        for s0, s1, p in segs:
+            if t < s1:
+                return p + max(0.0, t - s0)
+        s0, s1, p = segs[-1]
+        return p + (s1 - s0)
+    return y, tmap
+
+
 def encode(frame_fn, n_frames, out_mp4, wav, procs=4, tail_image=None):
     cmd = ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
            "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-pix_fmt", "yuv420p",
