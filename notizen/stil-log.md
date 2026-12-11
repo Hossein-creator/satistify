@@ -20,3 +20,7 @@ Schon zweimal benutzt, beim nächsten Mal ersetzen oder deutlich abwandeln: Zoom
 - Comic-Speedlines beim Stich, Lichtblitz
 - Heller Look (weißes Labor, Blaupause/Schema-Zeichnung) statt dunkel
 - Zellen als „Figuren“ mit Augen (einfach, ohne Emojis)
+
+## 11.12.2026 – Skorpion v2 (erste KI-Bilder)
+- Alle festen Bilder per SDXL-Turbo img2img auf der Code-Vorlage: Fuß im Sand (strength 0.7), Haut-Querschnitt (0.65), Körper mit leuchtendem Nervensystem (0.82), Skorpion als freigestelltes Sprite in 2 Posen.
+- Animation, Partikel, Schmerzweg, Texte, HP-Balken bleiben Code. Stimme mit clean_voice gesäubert.

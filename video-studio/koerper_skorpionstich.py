@@ -374,6 +374,22 @@ SC_POS = (880.0, 1398.0)
 BASE = (640.0, 1130.0, 1.22)     # Grundkamera im Hook (naeher an Fuss + Skorpion)
 
 
+def ki_scorpion(lay, dx, dy, strike):
+    """KI-Skorpion (SDXL-Turbo + rembg, 2 Posen: 0 = Schwanz oben, 1 = Stich), überblendet nach strike."""
+    K.aa_poly(lay, oval(SC_POS[0] + 10 + dx, SC_POS[1] + 50 + dy, 170, 16, 0), (0, 0, 0, 90))
+    w = clamp((strike - 0.3) / 0.4)
+    for k, a in ((0, 1 - w), (1, w)):
+        if a <= 0.01:
+            continue
+        sp = G["sc"][k]
+        if a < 0.99:
+            sp = sp.copy()
+            sp.putalpha(sp.getchannel("A").point(lambda v: int(v * a)))
+        tmp = Image.new("RGBA", lay.size, (0, 0, 0, 0))
+        tmp.paste(sp, (int(round(dx)), int(round(dy))), sp)
+        lay.alpha_composite(tmp)
+
+
 def strike_at(t):
     ts = V["slice"]
     if t < ts - 0.12:
@@ -395,7 +411,10 @@ def frame_foot(t, with_scorpion=True, healed=False):
     if with_scorpion:
         leave = ease_in(clamp((t - V["question"] - 0.3) / 0.9))
         if leave < 1:
-            scorpion(lay, SC_POS[0] + 560 * leave, SC_POS[1] + 40 * leave, strike_at(t), t, target=SP)
+            if USE_KI:
+                ki_scorpion(lay, 560 * leave, 40 * leave + 2 * math.sin(t * 9), strike_at(t))
+            else:
+                scorpion(lay, SC_POS[0] + 560 * leave, SC_POS[1] + 40 * leave, strike_at(t), t, target=SP)
     bp = clamp((t - ts) / 0.35)
     if 0 < bp < 1 and not healed:
         mx, my = SP
@@ -629,8 +648,11 @@ BRAIN = (540, 600 + BY)
 SPINE_LBL = (540, 1000 + BY)
 # TEST 11.12.2026 (Nutzer wollte KI-Bilder testen, z. B. den Körper-Frame): KI_BILDER=1 nimmt ein mit
 # SDXL-Turbo erzeugtes Körperbild (tools/ki_bild_test.py, img2img auf build_body()) statt der Code-Grafik.
+# Seit 11.12.2026 Standard (Nutzer: „alle Bilder so“). KI_BILDER=0 rendert die alte Code-Grafik.
 KI_BODY = os.path.join(OUT_DIR, "assets", "body_ki.png")
-USE_KI = os.environ.get("KI_BILDER") == "1" and os.path.exists(KI_BODY)
+KI_FOOT = os.path.join(OUT_DIR, "assets", "foot_ki.png")        # img2img auf build_foot(), strength 0.7, Seed 9
+KI_TISSUE = os.path.join(OUT_DIR, "assets", "tissue_ki.png")    # img2img auf PS-Gewebe, strength 0.65, Seed 9
+USE_KI = os.environ.get("KI_BILDER", "1") == "1" and os.path.exists(KI_BODY)
 KI_S, KI_TOP = 0.84, 590          # KI-Bild verkleinern, Kopf unter die Stufen-Box
 
 
@@ -1064,7 +1086,10 @@ def make_covers():
     world = frame_world(t)
     img = G["foot"].copy()
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    scorpion(lay, SC_POS[0], SC_POS[1], 1.0, 0.0, target=SP)
+    if USE_KI:
+        ki_scorpion(lay, 0, 0, 1.0)
+    else:
+        scorpion(lay, SC_POS[0], SC_POS[1], 1.0, 0.0, target=SP)
     img.alpha_composite(lay)
     inset = img.crop((int(SP[0] - 150), int(SP[1] - 260), int(SP[0] + 330), int(SP[1] + 220)))
     K.make_thumbnails(META, world, inset, os.path.join(OUT_DIR, "output"), BUILD, focus=(CX, 880, 2.0))
@@ -1076,6 +1101,10 @@ def main(preview=False, audio_only=False):
     G["vig"] = PS.G["vig"]
     G["foot"] = build_foot()
     G["body"] = build_body()
+    if USE_KI:
+        G["tissue"] = Image.open(KI_TISSUE).convert("RGBA").resize((W, H))
+        G["foot"] = Image.open(KI_FOOT).convert("RGBA").resize((W, H))
+        G["sc"] = [Image.open(os.path.join(OUT_DIR, "assets", f"scorpion_ki_{k}.png")).convert("RGBA") for k in (0, 1)]
     ys, xs = np.mgrid[0:H, 0:W].astype(np.float32)
     G["heat"] = np.clip(150 * np.exp(-(((xs - CX) / 300) ** 2 + ((ys - 820) / 240) ** 2)), 0, 255)
     prepare_world()

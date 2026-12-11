@@ -37,6 +37,11 @@ Rendern: `python3 video-studio/koerper.py <thema>` (Thema-Datei `video-studio/ko
    - KI-Bilder sind Standbilder. Bewegung, Partikel, Pfeile, Schmerzweg, Beschriftungen, Untertitel, HP-Balken, Zähler und
      alle TEXTE bleiben Code (KI kann keine sauberen Texte). Danach die Koordinaten der Animation an das KI-Bild anpassen
      (Vorlage: `USE_KI`, `ki_pt()`, `BODY_PATH`, `BRAIN` in `koerper_skorpionstich.py`).
+   - **Bewegte Figuren (Tiere, Gegenstände) als KI-Sprites** (Skorpion, 11.12.2026):
+     Code-Figur groß auf flachem hellgrauem Hintergrund zeichnen → img2img (strength 0.6, „isolated on plain light gray studio background“)
+     → mit `rembg` freistellen (`new_session("isnet-general-use")`, `pip install rembg`) → als RGBA an die alte Stelle setzen, Schatten per Code.
+     Für Bewegung 2 Posen mit DEMSELBEN Seed (z. B. Schwanz oben / Stich) und dazwischen überblenden, dazu leichtes Wippen per Code.
+     NICHT direkt in der Szene erzeugen und mit Maske ausschneiden: gibt sichtbare Ränder und die KI verschiebt das Tier.
    - Kopf/Motiv nicht hinter Stufen-Box (oben bis ca. y 520) oder Untertitel-Box legen: Bild verkleinern/verschieben.
    - Cover/Thumbnail: Hintergrund darf KI sein, Titeltext und rote Banner bleiben Code.
    - Keine echten, erkennbaren Personen per KI. Wirkt ein Bild wie ein echtes Foto, beim Posten die KI-Kennzeichnung setzen
