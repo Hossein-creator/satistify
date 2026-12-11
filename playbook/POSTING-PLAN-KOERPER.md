@@ -28,9 +28,9 @@ dann vor allem aus den USA kommt, verschieben sich die Spitzen in den deutschen 
 ## Eingeplant (10.12.2026, Metricool-IDs)
 | Termin | Video | Instagram Reel | TikTok | YouTube Short |
 |---|---|---|---|---|
-| Fr 11.12. | Paper Cut | 463060555 (10:00) | 463062998 (10:00) | 463063087 (16:00) |
-| Mo 14.12. | Scorpion Sting | 463061229 (10:00) | 463063169 (10:00) | 463063312 (16:00) |
-Samstag/Sonntag bewusst ausgelassen: dort nur etwa halb so viel Reichweite; Montag 10:00 ist deutlich stärker.
+| Fr 11.12. | Paper Cut | 463060555 (10:00, online) | 463062998 (10:00, online) | 463620390 (10:20) |
+| Fr 11.12. | Scorpion Sting | 463620531 (16:00) | 463620574 (16:00) | 463620668 (16:00) |
+Nutzer 11.12.: jedes Video auf allen 3 Plattformen zur SELBEN Uhrzeit (kein Extra-Slot 16:00 nur für YouTube). Skorpion von Mo auf Fr 16:00 vorgezogen.
 Hinweis Metricool: TikTok braucht immer `tiktokData.title`, sonst Fehler.
 
 ## Vorschaubild (Nutzer-Wunsch 10.12.2026): IMMER bei JEDEM Post setzen
