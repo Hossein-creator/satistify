@@ -51,3 +51,6 @@ Hier stehen nur die Dinge, die für Gesundheit und Ernährung ANDERS oder ZUSÄT
 ## Erledigte Videos
 | Datum | Thema | Datei | Hook-Formel |
 |-------|-------|-------|-------------|
+| 13.12.2026 (Test 12.12.) | Walk after eating → blood sugar | `video-studio/koerper_spaziergang.py`, `videos/2026-12-13-walk-after-eating-en` | Experiment („What if you walk for 10 minutes?“) |
+
+Technik (seit 12.12.2026): Themen-Datei kann `draw_meter` (Anzeige statt HP), `frame_cut`/`overlay_cut` (eigener Zwischenschnitt) und `ZOOM_STYLE = "hex"` setzen; KI-Bilder mit `video-studio/tools/ki_assets_food.py`. Neue Sounds `step`, `rise`.

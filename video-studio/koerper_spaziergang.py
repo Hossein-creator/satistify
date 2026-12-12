@@ -135,7 +135,7 @@ def place(put, at, pl, dur):
     c = put("s5", 5.0)
     V["sit"] = at("s5", "Even")
     T["heil"] = c - 0.1
-    c = put("e1", 2.6)
+    c = put("e1", 2.05)
     T["tip"] = c - 0.1
     c = put("e2", 2.8)
     V["tip_words"] = [at("e2", "walk"), at("e2", "Even"), at("e2", "Diabetes")]
@@ -369,7 +369,7 @@ def frame_cut(t):
 def overlay_cut(d, t):
     q = Q("cut", t)
     tx, ty = cut_screen(*THIGHS[0])
-    K.draw_label(d, tx - 40, ty - 40, 120, ty + 170, "LEG MUSCLES", "SUGAR SPONGE", clamp((q - 0.2) / 0.3))
+    K.draw_label(d, tx - 40, ty - 40, 110, ty - 260, "LEG MUSCLES", "SUGAR SPONGE", clamp((q - 0.2) / 0.3))
     sx, sy = cut_screen(*STOMACH)
     K.draw_label(d, sx + 30, sy, 700, sy + 130, "PASTA SUGAR", "IN YOUR BLOOD", clamp((q - 0.05) / 0.3))
     walk_hud(d, t)
