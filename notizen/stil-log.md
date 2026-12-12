@@ -36,3 +36,8 @@ Schon zweimal benutzt, beim nächsten Mal ersetzen oder deutlich abwandeln: Zoom
 | 12.12.2026 | Splinter (`koerper_splitter.py`) | Fingerkuppe auf altem Holzbrett, Tageslicht; Bewegungslinien beim Rutschen | Querschnitt bernstein/orange, Körper Rauchglas mit orangen Nerven | Röntgen-Scan-Balken beim Zoom, KI-Splitter-Sprite im Gewebe, Keime als grüne Stäbchen, Eiter-Tasche, Splitter wandert raus, Holz-Knarzen |
 | 12.12.2026 | Goosebumps (`koerper_gaensehaut.py`) | Unterarm schräg im Schneetreiben, Gänsehaut-Pünktchen erscheinen | eisblauer Querschnitt, Körper Eisglas weißblau, warmer Umschlag am Ende | Wärmebild-Zoom, Haare + Haarmuskeln (Code), Signal zum Gehirn UND zurück, Fell-Vergleich mit warmer Luft + „1872“, Wind-Sound |
 Nächstes Mal anders: Zoom-Stil (Linse/Scan/Wärmebild sind jetzt verbraucht), Querschnitt nicht wieder violett/orange/eisblau.
+
+## 13.12.2026 – Food Inside You #1: Walk After Eating (`koerper_spaziergang.py`), erste Folge der neuen Serie
+| Datum | Video | Szene/Perspektive | Farben/Look | Effekte/Übergänge |
+|-------|-------|-------------------|-------------|-------------------|
+| 13.12.2026 | Walk After Eating | Teller Spaghetti von schräg oben auf Holztisch (KI), rote Zucker-Kurve schießt im Hook hoch | Querschnitt Blutgefäß über Muskel (purpur/rot mit Türkis), Körper grünes Glas | Glukose-Sechseck-Zoom (neuer Stil `hex`), Zucker-Sechsecke, Insulin-Schlüssel docken an, GLUT4-Türen öffnen sich, Beinmuskeln leuchten im Geh-Takt, Uhr + Schritt-Zähler, Diagramm Sitzen vs. Gehen, Blutzucker-Anzeige statt HP, neue Sounds `step` und `rise` |

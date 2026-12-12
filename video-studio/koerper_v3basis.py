@@ -270,6 +270,15 @@ def overlay_zoom(d, t, z):
         d.rectangle([0, yy - 40, W, yy - 6], fill=col + (int(a * 0.18),))
         K.draw_brackets(d, sx, sy, 300, 190, col + (a,), L=40, wd=7)
         tx, ty = min(sx + 158, K.SAFE_RIGHT - 160), sy - 129
+    elif style == "hex":                      # Glukose-Ring (Food Inside You, 13.12.2026): drehendes Sechseck
+        for k, (rr, al) in enumerate(((170, 1.0), (205, 0.45))):
+            ang0 = t * (1.4 if k == 0 else -0.9)
+            pts = [(sx + rr * math.cos(ang0 + j * math.pi / 3), sy + rr * math.sin(ang0 + j * math.pi / 3)) for j in range(6)]
+            d.line(pts + [pts[0]], fill=col + (int(a * al),), width=8 if k == 0 else 4, joint="curve")
+            if k == 0:
+                for (px, py) in pts:
+                    d.ellipse([px - 11, py - 11, px + 11, py + 11], fill=col + (a,))
+        tx, ty = min(sx + 215, K.SAFE_RIGHT - 160), sy - 170
     else:                                     # thermal / brackets: Sucher-Ecken + Kreis
         K.draw_brackets(d, sx, sy, 300, 190, col + (int(a * (0.75 + 0.25 * math.sin(t * 22))),), L=40, wd=7)
         if style == "thermal":
@@ -466,7 +475,7 @@ def overlay_heal(d, t):
     while f.getlength(M.HEAL_WORD) > 860:
         f = font(ANTON, f.size - 6)
     K.text_stroke(d, (480, 380), M.HEAL_WORD, f, C_GRN + (a,), 10, "mm")
-    draw_hp(d, t)
+    (getattr(M, "draw_meter", None) or draw_hp)(d, t)
     y0 = 1050
     n = len(M.STAGES)
     d.rounded_rectangle([60, y0, 880, y0 + n * 104 + 40], radius=22, fill=(10, 12, 16, int(a * 0.85)), outline=C_GRN + (a,), width=4)
@@ -545,7 +554,7 @@ def core_frame(t):
     if seg in ("hook", "zoom"):
         img, z = frame_hook(t)
     elif seg == M.CUT_SEG:
-        img = frame_cut(t)
+        img = (getattr(M, "frame_cut", None) or frame_cut)(t)
     elif seg in ("tip", "ask", "loop"):
         img = frame_end(t)
     else:
@@ -570,9 +579,9 @@ def core_frame(t):
             if hasattr(M, "overlay_world"):
                 M.overlay_world(d, t, seg, cam)
         else:
-            overlay_cut(d, t)
+            (getattr(M, "overlay_cut", None) or overlay_cut)(d, t)
         draw_stage(d, t, seg)
-        draw_hp(d, t)
+        (getattr(M, "draw_meter", None) or draw_hp)(d, t)
         draw_sub(d, t, seg)
     img.alpha_composite(ov)
     arr = np.asarray(img.convert("RGB"), np.float32) * G["vig"]
@@ -633,6 +642,13 @@ def sfx_events():
     for (s, a0, *_r) in M.LABELS:
         ev.append((S[s] + D[s] * a0, "type", 0.35))
     c = M.CUT_SEG
+    if hasattr(M, "frame_cut"):                # eigener Zwischenschnitt bringt eigene Sounds (sfx_topic)
+        ev += [(S["heil"] + 0.35, "sparkle", 0.8), (S["heil"] + 0.35, "whoosh", 0.6)]
+        ev += [(S["heil"] + 0.6 + k * 0.32, "ding", 0.8) for k in range(len(M.STAGES))]
+        ev += [(S["tip"], "whoosh", 0.8), (S["tip"] + 0.1, "type", 0.3)]
+        ev += [(w, "pop", 0.7) for w in V["tip_words"]]
+        ev += [(S["ask"], "pop", 0.7), (S["ask"] + 0.05, "whoosh", 0.5), (S["loop"], "whoosh", 0.6)]
+        return ev + M.sfx_topic(D)
     span = 0.42 if getattr(M, "CUT_BACK", False) else 0.5
     path = G["path"]
     fs = path_frac_of(path, len(path) - 3)

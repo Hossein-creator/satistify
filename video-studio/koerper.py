@@ -435,6 +435,18 @@ def extra_sfx(kind):
         pulses = (np.sin(2 * np.pi * (35 + 25 * t / t[-1]) * t) > 0.97).astype(float)
         x = np.convolve(pulses, np.exp(-np.arange(200) / 25) * np.sin(np.arange(200) * 0.9), mode="same")
         return 0.6 * x / (np.max(np.abs(x)) or 1) * np.exp(-t * 3)
+    if kind == "step":        # Schritt (13.12.2026): dumpfer Tritt
+        n = int(0.16 * SR)
+        t = np.arange(n) / SR
+        x = np.sin(2 * np.pi * (95 - 40 * t / t[-1]) * t) * np.exp(-t * 30)
+        nz = np.convolve(rng.standard_normal(n), np.ones(12) / 12, mode="same") * np.exp(-t * 60)
+        return 0.8 * x + 0.5 * nz
+    if kind == "rise":        # Anstieg (13.12.2026): Ton steigt schnell nach oben (Zucker-Spitze)
+        n = int(0.7 * SR)
+        t = np.arange(n) / SR
+        f = 220 * 2 ** (2.2 * t / t[-1])
+        ph = 2 * np.pi * np.cumsum(f) / SR
+        return 0.35 * (np.sin(ph) + 0.3 * np.sin(2 * ph)) * np.sin(np.pi * t / t[-1]) ** 0.5
     if kind == "type":
         return R.type_ticks()
     return R.sfx(kind)
