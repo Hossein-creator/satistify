@@ -279,7 +279,26 @@ def overlay_zoom(d, t, z):
                 for (px, py) in pts:
                     d.ellipse([px - 11, py - 11, px + 11, py + 11], fill=col + (a,))
         tx, ty = min(sx + 215, K.SAFE_RIGHT - 160), sy - 170
-    else:                                     # thermal / brackets: Sucher-Ecken + Kreis
+    elif style == "heat":                     # Hitze-Ringe + Thermometer (Verbrennung, 13.12.2026)
+        for k in range(3):
+            ph = (t * 1.3 + k / 3) % 1
+            rr = 60 + 200 * ph
+            pts = [(sx + rr * math.cos(j * math.pi / 24) * (1 + 0.06 * math.sin(j * 1.3 + t * 9)),
+                    sy + rr * math.sin(j * math.pi / 24) * (1 + 0.06 * math.sin(j * 1.3 + t * 9))) for j in range(48)]
+            d.line(pts + [pts[0]], fill=col + (int(a * (1 - ph)),), width=7)
+        temp = int(lerp(37, 220, ease(clamp(tz / 1.1))))
+        K.text_stroke(d, (sx, sy + 170), f"{temp} °C", font(MONO, 52), (255, 230, 200, a), 5, "mm")
+        tx, ty = min(sx + 200, K.SAFE_RIGHT - 160), sy - 170
+    elif style == "ripple":                   # Wasser-Ringe + fallender Tropfen (Schrumpelfinger, 13.12.2026)
+        for k in range(4):
+            ph = (t * 0.9 + k / 4) % 1
+            rx, ry = 50 + 260 * ph, (50 + 260 * ph) * 0.45
+            d.ellipse([sx - rx, sy - ry, sx + rx, sy + ry], outline=col + (int(a * (1 - ph)),), width=7)
+        dq = (t * 1.2) % 1
+        dy = sy - 320 * (1 - dq)
+        d.ellipse([sx - 14, dy - 22, sx + 14, dy + 14], fill=col + (int(a * (1 - dq * 0.6)),))
+        tx, ty = min(sx + 200, K.SAFE_RIGHT - 160), sy - 150
+    else:                                   # thermal / brackets: Sucher-Ecken + Kreis
         K.draw_brackets(d, sx, sy, 300, 190, col + (int(a * (0.75 + 0.25 * math.sin(t * 22))),), L=40, wd=7)
         if style == "thermal":
             rr = 60 + 30 * ((t * 2) % 1)
