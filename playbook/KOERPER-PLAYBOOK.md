@@ -173,6 +173,9 @@ Unverändert bleiben:
 - Englisch, Sprecher Liam, keine Hintergrundmusik, ein Soundeffekt für jedes Ereignis
 - rote Thumbnails und eigene Titel pro Video, rund 30–40 s
 
+## Serie „Food Inside You“ (Gesundheit/Ernährung, seit 12.12.2026)
+Eigene Regeln und Recherche: `playbook/ERNAEHRUNG-PLAYBOOK.md`. Alles aus diesem Playbook gilt dort weiter.
+
 ## Serie „Animal Stings & Bites“ (Nutzer-Wunsch 10.12.2026)
 Die Serie umfasst nicht nur den Skorpion, sondern Tierstiche und -bisse allgemein. Jedes Tier ist ein eigenes Video:
 

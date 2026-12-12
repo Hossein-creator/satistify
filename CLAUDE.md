@@ -42,6 +42,7 @@ Der Nutzer schreibt Deutsch – Antworten und Dateien standardmäßig auf Deutsc
 - **Nicht ständig fragen (Nutzer, 11.12.2026):** Videos bauen, hochladen, in Metricool einplanen/austauschen ohne Rückfrage. Fragen nur bei Geld, Stimmwechsel, Löschen von Veröffentlichtem.
 - **Look wie Skorpion v3 (Nutzer, 11.12.2026: „jedes Video genau so, passend zum Thema“)** und **Cover 0,2 s am Anfang** jedes Videos (automatisch in `K.encode`). Playbook Regeln 7 und 8.
 - **Sprechertext vor ElevenLabs mit `/ig-human:ig-human` prüfen** (PASS, mit Zahlen) und `K.clean_voice` benutzen (Regeln 4 und 5).
+- **NEU 12.12.2026: Serie „Food Inside You“ (Gesundheit/Ernährung)** auf demselben Kanal, Regeln in `playbook/ERNAEHRUNG-PLAYBOOK.md` (Hook-Formeln aus /ig-viral, Essen im ersten Bild, Anzeige statt HP, jede Zahl mit Quelle, keine Heilversprechen, „Not medical advice.“).
 - **Immer `/ig-viral:ig-viral` benutzen** (in dieser Nische), Funde in unseren Stil umwandeln und in `notizen/ig-viral-funde.md` + Playbook speichern.
 - **Text:** sehr einfach, nummerierte Schritt-Texte, alles auf ENGLISCH.
 - **Packaging zuerst:** 3 Titel und Cover. Regeln: Hook in 2. Person ab dem ersten Bild, Loop-Ende, Text nur in den sicheren Bereichen.
