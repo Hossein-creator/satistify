@@ -126,7 +126,7 @@ def place(put, at, pl, dur):
     T["neu"] = c - 0.1
     c = put("s5", 2.4)
     T["heil"] = c - 0.1
-    c = put("e1", 2.2)
+    c = put("e1", 2.6)
     T["tip"] = c - 0.1
     c = put("e2", 2.6)
     V["tip_words"] = [at("e2", "cool"), at("e2", "ice"), at("e2", "pop")]
@@ -144,6 +144,8 @@ def prepare():
     xs = np.arange(W)
     G["surf"] = np.array([float(PS.surf(x)) for x in xs], np.float32)
     G["basal"] = np.array([float(PS.basal(x)) for x in xs], np.float32)
+    k = np.ones(161, np.float32) / 161
+    G["basal_s"] = np.convolve(np.pad(G["basal"], 80, mode="edge"), k, mode="valid")
     ys, xx = np.mgrid[0:H, 0:W].astype(np.float32)
     G["depth"] = ys - G["surf"][None, :]                 # Abstand unter der Hautoberfläche
     G["xmask"] = np.clip(1 - np.abs(xx - CX) / 470, 0, 1) ** 0.6
@@ -224,7 +226,7 @@ def blister(t):
 
 def blister_h(x, b):
     u = (x - BX) / BR
-    return np.where(np.abs(u) < 1, BH * b * np.cos(np.clip(u, -1, 1) * math.pi / 2) ** 1.6, 0.0)
+    return np.where(np.abs(u) < 1, BH * b * np.maximum(np.cos(np.clip(u, -1, 1) * math.pi / 2), 0) ** 1.6, 0.0)
 
 
 def lift_skin(img, b):
@@ -236,14 +238,16 @@ def lift_skin(img, b):
     for x, h in zip(xs, hs):
         if h < 1:
             continue
-        bs = int(G["basal"][x]) - 20
+        bs = int(G["basal_s"][x]) - 40
         col = arr[:, x].copy()
         arr[0:bs - h, x] = col[h:bs]
         gap = col[bs - h:bs].astype(np.float32)
         yy = np.arange(h, dtype=np.float32) / max(1, h)
         shine = (0.75 + 0.25 * np.sin(yy * math.pi))[:, None]
         fl = np.array(C_FLUID + (255,), np.float32)
-        arr[bs - h:bs, x] = np.clip(gap * 0.3 + fl * 0.7 * shine, 0, 255).astype(np.uint8)
+        arr[bs - h:bs, x] = np.clip(gap * 0.2 + fl * 0.8 * shine, 0, 255).astype(np.uint8)
+        e = min(4, h)
+        arr[bs - h:bs - h + e, x] = (255, 250, 220, 255)
     return Image.fromarray(arr)
 
 
@@ -315,7 +319,7 @@ def frame_world(t):
             if fade <= 0:
                 continue
             y0 = float(PS.plexus_y(g["x"]))
-            y1 = float(G["basal"][int(g["x"])]) - 30
+            y1 = float(G["basal_s"][int(g["x"])]) - 45
             y = lerp(y0, y1, u)
             x = g["x"] + 8 * math.sin(u * 9 + g["w"])
             s = g["s"]
@@ -334,7 +338,7 @@ def frame_world(t):
             if gq <= 0:
                 continue
             x = c["x"]
-            y = float(G["basal"][int(x)]) - 26 - 30 * c["d"]
+            y = float(G["basal_s"][int(x)]) - 50 - 30 * c["d"]
             rr = c["r"] * gq
             fade = 1 - clamp((t - seg_end("neu") - 0.2) / 0.5)
             d.ellipse([x - rr, y - rr * 0.8, x + rr, y + rr * 0.8], fill=(255, 190, 175, int(235 * fade)),
@@ -364,7 +368,7 @@ def dyn_anchor(l1, t):
         return (BX + 92, float(PS.plexus_y(BX + 92)))
     if l1 == "BLISTER":
         b = blister(t)
-        return (BX - 40, float(G["basal"][int(BX - 40)]) - 20 - float(blister_h(np.float32(BX - 40), b)) / 2)
+        return (BX - 40, float(G["basal_s"][int(BX - 40)]) - 40 - float(blister_h(np.float32(BX - 40), b)) / 2)
     if l1 == "NEW SKIN":
         return (BX + 60, float(G["basal"][int(BX + 60)]) - 40)
     return (CX, 800)
@@ -392,6 +396,7 @@ def sfx_topic(D):
     ev += [(S["leck"] + x, "drip", 0.55) for x in (0.15, 0.6, 1.05, 1.5, 1.95)]
     ev += [(S["blase"] + 0.1, "stretch", 0.7), (S["blase"] + 0.8, "bubble", 0.6), (S["blase"] + 1.5, "squish", 0.5)]
     ev += [(S["neu"] + x, "pop", 0.4) for x in (0.05, 0.25, 0.45, 0.65, 0.85)]
+    ev += [(S["tip"] - 0.6, "sparkle", 0.5), (S["tip"] - 0.35, "pop", 0.4)]
     return ev
 
 

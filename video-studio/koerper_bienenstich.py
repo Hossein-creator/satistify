@@ -103,8 +103,8 @@ BODY_START = [(800, 990), (740, 860), (690, 700), (630, 610), (548, 590), (545, 
 CUT_SEG = "cut"
 CUT_TEXT = ("BRAIN", "PAIN ALARM", "OUCH!")
 CUT_COL = (255, 200, 60)
-CAM_KEYS = [("tief", (540, 880, 1.1)), ("gift", (540, 900, 1.12)), ("mast", (540, 980, 1.05)),
-            ("schwell", (540, 820, 1.08)), ("ruhe", (540, 900, 1.1)), ("zu", (540, 780, 1.25)),
+CAM_KEYS = [("tief", (540, 790, 1.1)), ("gift", (540, 800, 1.12)), ("mast", (540, 830, 1.05)),
+            ("schwell", (540, 790, 1.08)), ("ruhe", (540, 900, 1.1)), ("zu", (540, 780, 1.25)),
             ("heil", (540, 880, 1.1)), ("tip", (540, 900, 1.0))]
 
 
@@ -112,7 +112,7 @@ def place(put, at, pl, dur):
     T["hook"] = 0.0
     put("hook")
     V["slice"] = at("hook", "Sting")
-    V["question"] = at("hook", "What") - 0.05
+    V["question"] = at("hook", "Why") - 0.05
     T["zoom"] = pl["hook"] + dur["hook"] + 0.05
     c = put("zoom", 1.4)
     T["tief"] = c - 0.05

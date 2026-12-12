@@ -41,3 +41,11 @@ Nächstes Mal anders: Zoom-Stil (Linse/Scan/Wärmebild sind jetzt verbraucht), Q
 | Datum | Video | Szene/Perspektive | Farben/Look | Effekte/Übergänge |
 |-------|-------|-------------------|-------------|-------------------|
 | 13.12.2026 | Walk After Eating | Teller Spaghetti von schräg oben auf Holztisch (KI), rote Zucker-Kurve schießt im Hook hoch | Querschnitt Blutgefäß über Muskel (purpur/rot mit Türkis), Körper grünes Glas | Glukose-Sechseck-Zoom (neuer Stil `hex`), Zucker-Sechsecke, Insulin-Schlüssel docken an, GLUT4-Türen öffnen sich, Beinmuskeln leuchten im Geh-Takt, Uhr + Schritt-Zähler, Diagramm Sitzen vs. Gehen, Blutzucker-Anzeige statt HP, neue Sounds `step` und `rise` |
+
+## 13.12.2026 – Tages-Auftrag Sonntag: 3 Videos (Biene 10:00, Pfanne 12:00, Schrumpelfinger 18:00)
+| Datum | Video | Szene/Perspektive | Farben/Look | Effekte/Übergänge |
+|-------|-------|-------------------|-------------|-------------------|
+| 13.12.2026 | Bee Sting (`koerper_bienenstich.py`) | Unterarm auf Wiese mit Gänseblümchen (KI), KI-Biene landet und sticht | Querschnitt honig-gold getönt, Körper gelb/schwarz | Sucher-Ecken in Gold, Widerhaken-Stachel + pumpende Giftblase (Code), Melittin-Punkte, Mastzellen, Stachel wird rausgezogen, Summen/Pumpen |
+| 13.12.2026 | Hot Pan Burn (`koerper_verbrennung.py`) | Finger berührt Rand einer heißen schwarzen Pfanne, Dampf, Zisch-Funken | Querschnitt rot-glühend, Körper weißgold mit dunkelroten Nerven | neuer Zoom `heat` (Hitze-Ringe + °C-Zähler 37→220), Pfannenboden drückt auf die Haut, Hitze-Front wandert nach unten, Plasma-Tropfen steigen, Oberhaut wird echt zur Blase angehoben (Spalten-Verschiebung), neue Haut wächst darunter |
+| 13.12.2026 | Pruney Fingers (`koerper_schrumpelfinger.py`) | Finger senkrecht im türkisen Badewasser, Blasen, Licht-Kaustik | Querschnitt aqua getönt mit Wasserschicht, Körper aqua | neuer Zoom `ripple` (Wasserringe + Tropfen), Schweißkanäle mit Wassertropfen, Gefäß-Klammern + weniger Blutkörperchen, Haut wird in Falten gezogen, 1935-Nervenschnitt (halbe Seite glatt), Reifenprofil-Pfeile, Signal hin und zurück |
+Nächstes Mal anders: Zoom-Stile heat/ripple/hex/scan/lens/thermal/brackets sind verbraucht. Querschnitt nicht wieder rot-glühend/aqua/gold.

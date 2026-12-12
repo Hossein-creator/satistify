@@ -68,7 +68,7 @@ HP = [("wasser", 92), ("cut", 86), ("eng", 78), ("falten", 70), ("beweis", 72), 
 LABELS = [
     ("wasser", 0.15, None, (CX + 220, 470 + 150), "BATH WATER", ""),
     ("wasser", 0.5, None, (180, 980), "SWEAT PORE", "WATER GETS IN"),
-    ("eng", 0.15, None, (CX + 200, 1180), "BLOOD VESSEL", "SQUEEZED"),
+    ("eng", 0.15, None, (CX + 200, 1060), "BLOOD VESSEL", "SQUEEZED"),
     ("falten", 0.3, None, (CX + 230, 520 + 140), "WRINKLE", "SKIN FOLDS"),
     ("beweis", 0.25, None, (200, 1000), "CUT NERVE", "NO SIGNAL"),
     ("grip", 0.25, None, (CX + 230, 520 + 150), "GROOVES", "WATER DRAINS"),
@@ -107,7 +107,7 @@ CUT_BACK = True
 CUT_BACK_COL = (255, 210, 90)
 CUT_BACK_TEXT = ("SIGNAL BACK", "SQUEEZE VESSELS!")
 CAM_KEYS = [("wasser", (540, 800, 1.05)), ("eng", (540, 960, 1.05)), ("falten", (540, 780, 1.1)),
-            ("beweis", (520, 820, 1.0)), ("grip", (560, 740, 1.15)), ("heil", (540, 860, 1.05)), ("tip", (540, 900, 1.0))]
+            ("beweis", (470, 800, 1.0)), ("grip", (470, 780, 1.05)), ("heil", (540, 860, 1.05)), ("tip", (540, 900, 1.0))]
 
 
 def place(put, at, pl, dur):
@@ -172,12 +172,13 @@ def frame_scene(t, healed=False):
         d.ellipse([x - r, y - r, x + r, y + r], outline=(225, 250, 255, 170), width=3)
     ts = V["slice"]
     if not healed and t >= ts:                         # Falten leuchten auf
+        fade = 1 - 0.6 * clamp((t - ts - 0.8) / 0.5)
         for k in range(8):
-            qq = ease_out(clamp((t - ts - k * 0.05) / 0.3))
+            qq = ease_out(clamp((t - ts - k * 0.05) / 0.3)) * fade
             if qq <= 0:
                 continue
             y = 1045 + k * 26
-            d.arc([330, y - 20, 610, y + 20], 200, 340, fill=(255, 255, 255, int(200 * qq)), width=5)
+            d.arc([395, y - 16, 545, y + 16], 200, 340, fill=(255, 255, 255, int(190 * qq)), width=4)
     bp = clamp((t - ts) / 0.35)
     if 0 < bp < 1 and not healed:
         mx, my = SP
@@ -217,7 +218,7 @@ def groove(x, t):
     amp = 70 * w * (s ** 2.2)
     pr = proof(t)
     if pr > 0:
-        amp = amp * (1 - pr * np.clip((CX - 60 - x) / 120, 0, 1))
+        amp = amp * (1 - pr * np.clip((CX - 40 - x) / 60, 0, 1))
     return amp
 
 
@@ -311,7 +312,7 @@ def frame_world(t):
         for s_ in (-1, 1):
             d.line([(gx - 30, gy - 30 * s_), (gx + 30, gy + 30 * s_)], fill=C_RED + (int(255 * gq),), width=10)
         if pr > 0.05:
-            K.text_stroke(d, (CX - 300, 560), "NO WRINKLES", K.font(K.ANTON, 56), C_RED + (int(255 * pr),), 6, "mm")
+            K.text_stroke(d, (CX - 190, 540), "NO WRINKLES", K.font(K.ANTON, 56), C_RED + (int(255 * pr),), 6, "mm")
     # Reifenprofil: Wasser fließt aus den Rillen
     gr = ease(clamp((t - T["grip"]) / 0.5)) * (1 - clamp((t - T["heil"]) / 0.4)) if t >= T["grip"] else 0.0
     if gr > 0.01:
@@ -369,6 +370,7 @@ def sfx_topic(D):
     ev += [(S["beweis"] + 0.1, "slice", 0.8), (S["beweis"] + 0.4, "hit", 0.5)]
     ev += [(S["grip"] + x, "drip", 0.5) for x in (0.1, 0.45, 0.8, 1.15)]
     ev += [(S["grip"] + 0.2, "whoosh", 0.4)]
+    ev += [(S["tip"] - 0.6, "sparkle", 0.5), (S["tip"] - 0.35, "pop", 0.4)]
     return ev
 
 
