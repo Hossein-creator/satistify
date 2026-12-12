@@ -51,6 +51,7 @@ Der Nutzer schreibt Deutsch – Antworten und Dateien standardmäßig auf Deutsc
 - **Grundlagen:** Recherche `dokumente/2026-12-02-recherche-thumbnails-und-videos.md`, Referenz-Analyse `dokumente/2026-12-02-analyse-neue-nische-koerper.md`.
 - **POSTEN SEIT 11.12.2026 ABENDS: eigenes Tool `Hossein-creator/tool`, NICHT mehr Metricool, NICHT mehr waswirklich-videos.**
   Video nach `videos/JJJJ-MM-TT-thema.mp4` im Tool-Repo, Eintrag in `schedule.yml`, `post.py --check` + `pytest`, auf `main` pushen.
+  **NIE OHNE COVER HOCHLADEN (Nutzer, 12.12.2026):** zu jedem Video `output/cover_9x16.jpg` als `videos/JJJJ-MM-TT-thema.jpg` (gleicher Name) ins Tool-Repo legen, Vorschaubild auf YouTube, Instagram und TikTok (`instagram.thumb_offset 0`, `tiktok.cover_timestamp_ms 0`, Cover-Feld setzen, sobald das Tool es kennt). Ohne Cover-Bild nicht einplanen.
   Konten `bodyfromtheinside_yt/_ig/_tt`. Instagram erst nach Test-Freigabe durch den Nutzer. Details `playbook/DAILY-KOERPER.md` Schritt 8–9.
 - **Accounts (Nutzer, 10.12.2026, Metricool-Zeit, Archiv):** Es gibt KEINE neuen Accounts. Der bisherige Account `waswirklich.geschah` (Instagram, TikTok, YouTube `UCZdQXYT8J0nuppF8BjVrxbg`, Metricool-Brand 7558808) wurde komplett auf diese Nische umgestellt. Dort wird gepostet. Zeiten und Hashtags: `playbook/POSTING-PLAN-KOERPER.md`.
 
