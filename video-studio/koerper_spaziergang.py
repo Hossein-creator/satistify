@@ -107,7 +107,7 @@ CUT_TEXT = ("", "", "")
 CAM_KEYS = [("zucker", (540, 900, 1.08)), ("insulin", (540, 960, 1.0)), ("tueren", (540, 990, 1.02)),
             ("studie", (540, 960, 1.0)), ("heil", (540, 960, 1.0)), ("tip", (540, 960, 1.0))]
 # Körper-Ausschnitt im Zwischenschnitt (Bauch oben, Knie unten)
-CUT_CAM = (540.0, 1185.0, 1.18)
+CUT_CAM = (540.0, 1150.0, 1.35)
 STOMACH = (595.0, 905.0)
 THIGHS = ((468.0, 1250.0), (618.0, 1250.0))
 KNEES = ((470.0, 1430.0), (612.0, 1430.0))
@@ -423,9 +423,9 @@ def chart(d, t):
         d.line(pts[:n], fill=col + (a,), width=10, joint="curve")
         if q > 0.55:
             la = int(a * clamp((q - 0.55) / 0.2))
-            px, py = pts[25 + 6 * ly]
-            K.text_stroke(d, (px + 60, py - 30 + 70 * ly), lab, font(ANTON, 58), col + (la,), 5, "lm")
-    K.text_stroke(d, (gx1, gy0 + 4), "EXAMPLE CURVES", font(MONO, 24), (160, 160, 160, a), 0, "rm")
+            px, py = pts[36 if ly == 0 else 40]
+            K.text_stroke(d, (px + 30, py - 20 + 30 * ly), lab, font(ANTON, 58), col + (la,), 5, "lm")
+    K.text_stroke(d, (x1 - 30, y0 + 44), "EXAMPLE CURVES", font(MONO, 24), (160, 160, 160, a), 0, "rm")
 
 
 # ================================================================ Blutzucker-Anzeige statt HP
