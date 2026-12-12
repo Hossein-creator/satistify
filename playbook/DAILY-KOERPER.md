@@ -46,7 +46,7 @@ Stand: 11.12.2026 (abends: Posting über eigenes Tool statt Metricool). Nutzer-W
    rendern, prüfen (Länge 30–40 s, ca. -14 LUFS, Loop, Hook unter ~3,3 s, silencedetect: keine Stille >= 0,5 s außer am Ende).
 7. `caption.txt` (caption_check READY, human_check PASS), Hashtags je Plattform (Instagram max. 5, TikTok 5, YouTube `#shorts` + 2 und Tags), `upload.md`.
 8. **Video ins Tool legen:** `output/video.mp4` (H.264 + AAC, 1080x1920, 3–90 s, unter 50 MB, Cover ist das ERSTE Bild 0,2 s lang)
-   nach `/home/user/tool/videos/JJJJ-MM-TT-thema.mp4` kopieren (Datum = Posting-Tag). Kein extra Cover-Upload.
+   nach `/home/user/tool/videos/JJJJ-MM-TT-thema.mp4` kopieren (Datum = Posting-Tag). Dazu IMMER das Cover als `/home/user/tool/videos/JJJJ-MM-TT-thema.jpg` ablegen (output/cover_9x16.jpg, 1080x1920, JPG unter 2 MB), gleicher Name wie das Video. Das Tool nutzt es als Vorschaubild (YouTube thumbnails.set, Instagram cover_url, TikTok über cover_timestamp_ms 0) – Nutzer-Wunsch 12.12.2026.
 9. **In `schedule.yml` einplanen** (Tool-Repo, Liste `posts:`), pro Video EIN Eintrag:
    ```yaml
      - id: 2026-12-12-wespenstich          # = Dateiname ohne .mp4, eindeutig, nie wiederverwenden, nach dem Posten nie umbenennen
