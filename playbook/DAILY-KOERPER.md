@@ -52,7 +52,7 @@ Stand: 11.12.2026 (abends: Posting über eigenes Tool statt Metricool). Nutzer-W
      - id: 2026-12-12-wespenstich          # = Dateiname ohne .mp4, eindeutig, nie wiederverwenden, nach dem Posten nie umbenennen
        video: videos/2026-12-12-wespenstich.mp4
        publish_at: "2026-12-12 10:00"       # Berlin, mind. 30 Min. nach dem Push
-       accounts: [bodyfromtheinside_yt, bodyfromtheinside_tt]   # + bodyfromtheinside_ig erst nach Test-Freigabe
+       accounts: [bodyfromtheinside_yt, bodyfromtheinside_tt, bodyfromtheinside_ig]   # IMMER alle drei (Tool-Regel seit 13.12.2026)
        caption: |
          Hook-Zeile ...
          ... (Text aus caption.txt, max. 2200 Zeichen)
@@ -72,6 +72,11 @@ Stand: 11.12.2026 (abends: Posting über eigenes Tool statt Metricool). Nutzer-W
    - NIE anfassen: `state/posted.json`, `accounts.yml`, `.github/workflows/`, `scripts/`. Keine Tokens eintragen.
    - Status der Posts von heute: `state/posted.json` (done + Link / failed + Fehler). Videos in `videos/` erst löschen, wenn sie dort auf
      ALLEN Konten done/skipped/failed sind; der Eintrag in `schedule.yml` bleibt stehen.
+9b. **Rolle VIDEO (seit 13.12.2026, 3 Sessions arbeiten zusammen, Regeln in `/home/user/tool/CLAUDE.md` + `HANDOFF.md`):**
+   - Start: im Tool-Repo `git pull`, `HANDOFF.md` und `TIKTOK_QUEUE.md` lesen.
+   - Jedes neue Video zusätzlich in `TIKTOK_QUEUE.md` eintragen (Zeit, Video, Cover, Beschreibung, Status offen). TikTok postet LOKAL über TikTok Studio.
+   - KEINE Posting-Läufe (workflow_dispatch) selbst starten, das macht TOOL. Neue Posts spätestens 1 h vor der ersten Uhrzeit pushen.
+   - Nur den eigenen Abschnitt „VIDEO“ in `HANDOFF.md` ändern, Bitten an andere als „An [ROLLE]: …“. Ende: `git pull --rebase`, pushen.
 10. Stil-Log ergänzen, `memory/nutzer.md` (eine Zeile pro Tag), committen und pushen (sauberer Baum).
 11. **Kurzer Tagesbericht** an den Nutzer auf Deutsch: 3 Themen + Hook, Uhrzeiten, ElevenLabs-Rest, Status der heutigen Posts (posted.json), Probleme. Nicht fragen.
     Lieber 2 gute als 3 schlechte Videos, und das dann im Bericht sagen.
