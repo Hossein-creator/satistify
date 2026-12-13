@@ -298,6 +298,49 @@ def overlay_zoom(d, t, z):
         dy = sy - 320 * (1 - dq)
         d.ellipse([sx - 14, dy - 22, sx + 14, dy + 14], fill=col + (int(a * (1 - dq * 0.6)),))
         tx, ty = min(sx + 200, K.SAFE_RIGHT - 160), sy - 150
+    elif style == "sonar":                    # Sonar-Kreise + drehender Strahl (Qualle, 14.12.2026)
+        for k in range(3):
+            rr = 90 + k * 75
+            d.ellipse([sx - rr, sy - rr, sx + rr, sy + rr], outline=col + (int(a * (0.8 - 0.2 * k)),), width=4)
+        ang = t * 4.0
+        for j in range(14):
+            aa = ang - j * 0.06
+            d.line([(sx, sy), (sx + 240 * math.cos(aa), sy + 240 * math.sin(aa))], fill=col + (int(a * (1 - j / 14) * 0.8),), width=6)
+        ph = (t * 1.5) % 1
+        rr = 240 * ph
+        d.ellipse([sx - rr, sy - rr, sx + rr, sy + rr], outline=(255, 255, 255, int(a * (1 - ph))), width=3)
+        tx, ty = min(sx + 250, K.SAFE_RIGHT - 160), sy - 190
+    elif style == "impact":                   # Aufprall: Risse + Druckwelle (Blauer Fleck, 14.12.2026)
+        rng = np.random.default_rng(7)
+        g = ease_out(clamp(tz / 0.35))
+        for j in range(9):
+            ang = j * 0.698 + rng.uniform(-0.2, 0.2)
+            pts, r = [(sx, sy)], 0
+            for k in range(5):
+                r += rng.uniform(30, 55) * g
+                aa = ang + rng.uniform(-0.35, 0.35)
+                pts.append((sx + r * math.cos(aa), sy + r * math.sin(aa)))
+            d.line(pts, fill=col + (a,), width=6, joint="curve")
+        ph = (t * 1.6) % 1
+        rr = 60 + 230 * ph
+        d.ellipse([sx - rr, sy - rr * 0.8, sx + rr, sy + rr * 0.8], outline=(255, 255, 255, int(a * (1 - ph))), width=8)
+        tx, ty = min(sx + 240, K.SAFE_RIGHT - 160), sy - 190
+    elif style == "frost":                    # Eiskristall wächst (Hirnfrost, 14.12.2026)
+        g = ease_out(clamp(tz / 0.9))
+        rot = t * 0.6
+        for j in range(6):
+            aa = rot + j * math.pi / 3
+            L = 230 * g
+            ex, ey = sx + L * math.cos(aa), sy + L * math.sin(aa)
+            d.line([(sx, sy), (ex, ey)], fill=col + (a,), width=7)
+            for k in (0.35, 0.6, 0.82):
+                bx, by = sx + L * k * math.cos(aa), sy + L * k * math.sin(aa)
+                bl = 70 * (1 - k) * 1.6 * g
+                for s_ in (-1, 1):
+                    d.line([(bx, by), (bx + bl * math.cos(aa + s_ * 0.8), by + bl * math.sin(aa + s_ * 0.8))],
+                           fill=col + (int(a * 0.85),), width=5)
+        d.ellipse([sx - 16, sy - 16, sx + 16, sy + 16], fill=(255, 255, 255, a))
+        tx, ty = min(sx + 250, K.SAFE_RIGHT - 160), sy - 200
     else:                                   # thermal / brackets: Sucher-Ecken + Kreis
         K.draw_brackets(d, sx, sy, 300, 190, col + (int(a * (0.75 + 0.25 * math.sin(t * 22))),), L=40, wd=7)
         if style == "thermal":
@@ -388,7 +431,8 @@ def overlay_cut(d, t):
     fs = path_frac_of(path, len(path) - 3)
     sp = path_point(path, fs)
     p_sp = (q - 0.05 - span * fs ** 1.25) / 0.3
-    K.draw_label(d, sp[0], sp[1], sp[0] + 150, sp[1] + 150, "SPINE", "RELAYS IT", clamp(p_sp))
+    m1, m2 = getattr(M, "CUT_MID", ("SPINE", "RELAYS IT"))
+    K.draw_label(d, sp[0], sp[1], sp[0] + 150, sp[1] + 150, m1, m2, clamp(p_sp))
     B = G["brain"]
     hit0 = 0.05 + span
     l1, l2, word = M.CUT_TEXT

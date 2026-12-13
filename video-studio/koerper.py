@@ -441,6 +441,17 @@ def extra_sfx(kind):
         x = np.sin(2 * np.pi * (95 - 40 * t / t[-1]) * t) * np.exp(-t * 30)
         nz = np.convolve(rng.standard_normal(n), np.ones(12) / 12, mode="same") * np.exp(-t * 60)
         return 0.8 * x + 0.5 * nz
+    if kind == "freeze":      # Hirnfrost (14.12.2026): Eis knistert, hohes Klirren + Knacken
+        n = int(0.8 * SR)
+        t = np.arange(n) / SR
+        x = np.zeros(n)
+        for k in range(10):
+            i = int(rng.random() * (n - 2000))
+            f = rng.uniform(2500, 5200)
+            u = np.arange(n - i) / SR
+            x[i:] += 0.12 * np.sin(2 * np.pi * f * u) * np.exp(-u * 18)
+        cr = rng.standard_normal(n) * (rng.random(n) > 0.985)
+        return x + 0.5 * np.convolve(cr, np.exp(-np.arange(60) / 8), mode="same") * np.exp(-t * 3)
     if kind == "rise":        # Anstieg (13.12.2026): Ton steigt schnell nach oben (Zucker-Spitze)
         n = int(0.7 * SR)
         t = np.arange(n) / SR
@@ -582,7 +593,7 @@ def write_meta(meta, out_dir):
 
 
 # ---------------------------------------------------------------- Rendering-Pipeline
-COVER_TAIL_FRAMES = 3   # Nutzer-Wunsch 02.12.2026: Thumbnail als letzte ~0,1 s ins Video (als Cover auswaehlbar)
+COVER_TAIL_FRAMES = 30  # Nutzer-Wunsch 02.12.2026 + LOKAL 13.12.2026: Cover als letzte 1 s ins Video (in YouTube Studio als Bild 3 waehlbar)
 COVER_HEAD_SEC = 0.2    # Nutzer-Wunsch 11.12.2026: Cover auch AM ANFANG 0,2 s (Vorschau auf allen Plattformen); Ton startet 0,2 s spaeter
 
 
