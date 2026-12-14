@@ -82,8 +82,8 @@ Stand: 11.12.2026 (abends: Posting über eigenes Tool statt Metricool). Nutzer-W
     Lieber 2 gute als 3 schlechte Videos, und das dann im Bericht sagen.
 
 ## Ideen-Vorrat (abhaken, was gemacht ist)
-- **Stiche & Bisse:** ~~scorpion~~, ~~bee~~, wasp, ~~mosquito~~, tick, ~~jellyfish~~, spider, snake, fire ant, dog bite, cat scratch, leech
+- **Stiche & Bisse:** ~~scorpion~~, ~~bee~~, wasp, ~~mosquito~~, ~~tick~~, ~~jellyfish~~, spider, snake, fire ant, dog bite, cat scratch, leech
 - **Alltagsverletzungen:** ~~paper cut~~, ~~burn (hot pan)~~, ~~splinter~~, ~~bruise~~, sunburn, blister, nosebleed, stubbed toe, broken bone,
   bitten tongue, scraped knee, ingrown toenail, frostbite
-- **Körperreaktionen:** sneeze, ~~goosebumps~~, hiccups, ~~brain freeze~~, yawn, muscle cramp, pins and needles, crying (onion),
+- **Körperreaktionen:** sneeze, ~~goosebumps~~, ~~hiccups~~, ~~brain freeze~~, yawn, muscle cramp, pins and needles, crying (onion),
   fever, stomach growl, sore muscles, hangover, allergy (pollen), food poisoning

@@ -341,6 +341,31 @@ def overlay_zoom(d, t, z):
                            fill=col + (int(a * 0.85),), width=5)
         d.ellipse([sx - 16, sy - 16, sx + 16, sy + 16], fill=(255, 255, 255, a))
         tx, ty = min(sx + 250, K.SAFE_RIGHT - 160), sy - 200
+    elif style == "crosshair":                # Zielfernrohr: Ring + Fadenkreuz + Entfernungs-Striche (Zecke, 15.12.2026)
+        g = ease_out(clamp(tz / 0.4))
+        rr = 230 - 60 * g
+        d.ellipse([sx - rr, sy - rr, sx + rr, sy + rr], outline=col + (a,), width=6)
+        d.ellipse([sx - rr * 0.5, sy - rr * 0.5, sx + rr * 0.5, sy + rr * 0.5], outline=col + (int(a * 0.5),), width=3)
+        for ang in (0, math.pi / 2, math.pi, 1.5 * math.pi):
+            d.line([(sx + math.cos(ang) * rr * 0.35, sy + math.sin(ang) * rr * 0.35),
+                    (sx + math.cos(ang) * (rr + 50), sy + math.sin(ang) * (rr + 50))], fill=col + (a,), width=5)
+        for k in range(-4, 5):
+            if k:
+                d.line([(sx + k * 30, sy + rr + 70), (sx + k * 30, sy + rr + 70 + (16 if k % 2 else 28))], fill=col + (int(a * 0.8),), width=3)
+        d.ellipse([sx - 8, sy - 8, sx + 8, sy + 8], fill=(255, 80, 80, a))
+        tx, ty = min(sx + 230, K.SAFE_RIGHT - 160), sy - 200
+    elif style == "pulse":                    # Monitor-Kurve mit Zacke "HIC" (Schluckauf, 15.12.2026)
+        x0 = sx - 330
+        pts = []
+        for i in range(67):
+            x = x0 + i * 10
+            ph = ((t * 1.4) % 1) * 660
+            dd = abs(i * 10 - ph)
+            y = sy + 6 * math.sin(i * 0.5) - (160 * math.exp(-(dd / 22) ** 2) if dd < 80 else 0)
+            pts.append((x, y))
+        d.line(pts, fill=col + (a,), width=6, joint="curve")
+        d.rounded_rectangle([sx - 350, sy - 230, sx + 350, sy + 90], 20, outline=col + (int(a * 0.6),), width=4)
+        tx, ty = min(sx + 200, K.SAFE_RIGHT - 160), sy - 290
     else:                                   # thermal / brackets: Sucher-Ecken + Kreis
         K.draw_brackets(d, sx, sy, 300, 190, col + (int(a * (0.75 + 0.25 * math.sin(t * 22))),), L=40, wd=7)
         if style == "thermal":
