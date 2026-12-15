@@ -1,0 +1,6 @@
+{
+ "skin": ["tpl/skin.png", "professional medical illustration, cross section of human skin, three layers, thin epidermis with cells on top, thick pink dermis with collagen fibers, a hair follicle, red artery and blue vein, yellow fat lobules at the bottom, realistic 3d medical render, anatomy textbook style, dark background, sharp, high detail", 0.72],
+ "butter": ["tpl/butter.png", "medical 3d render, cross section of burned human skin with a thick layer of yellow butter on top of the skin surface, glowing red orange heat trapped in the upper skin layers under the butter, epidermis, dermis, yellow fat at the bottom, dark background, educational anatomy illustration, sharp, high detail", 0.7],
+ "blister": ["tpl/blister.png", "medical 3d render, cross section of human skin with a large burn blister, the top epidermis layer lifted up into a dome filled with clear yellowish fluid, red inflamed dermis below, yellow fat at the bottom, dark background, educational anatomy illustration, sharp, high detail", 0.7],
+ "tap": ["tpl/tap.png", "photo of a teenage boy's hand held under a gently running stream of cool clear water from a chrome kitchen faucet into a white sink, slightly red burned skin on the back of the hand, water droplets, bright kitchen light, realistic photography, sharp, high detail", 0.72]
+}

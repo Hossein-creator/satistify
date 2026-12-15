@@ -366,6 +366,20 @@ def overlay_zoom(d, t, z):
         d.line(pts, fill=col + (a,), width=6, joint="curve")
         d.rounded_rectangle([sx - 350, sy - 230, sx + 350, sy + 90], 20, outline=col + (int(a * 0.6),), width=4)
         tx, ty = min(sx + 200, K.SAFE_RIGHT - 160), sy - 290
+    elif style == "fangs":                    # 2 Bissmarken + Gift-Tropfen-Ringe (Schlangenbiss, 16.12.2026)
+        g = ease_out(clamp(tz / 0.35))
+        for side in (-1, 1):
+            px = sx + side * 70
+            d.ellipse([px - 16, sy - 16, px + 16, sy + 16], fill=(140, 10, 20, a))
+            for k in range(3):
+                rq = ((t * 1.3 + k / 3) % 1)
+                rr = 20 + 110 * rq * g
+                d.ellipse([px - rr, sy - rr * 0.7, px + rr, sy + rr * 0.7], outline=col + (int(a * (1 - rq)),), width=5)
+        d.line([(sx - 70, sy - 150), (sx - 70, sy - 40)], fill=col + (int(a * 0.7),), width=4)
+        d.line([(sx + 70, sy - 150), (sx + 70, sy - 40)], fill=col + (int(a * 0.7),), width=4)
+        d.line([(sx - 70, sy - 150), (sx + 70, sy - 150)], fill=col + (int(a * 0.7),), width=4)
+        K.text_stroke(d, (sx, sy - 185), "2 FANGS", font(MONO, 40), col + (a,), 4, "mm")
+        tx, ty = min(sx + 200, K.SAFE_RIGHT - 160), sy + 150
     else:                                   # thermal / brackets: Sucher-Ecken + Kreis
         K.draw_brackets(d, sx, sy, 300, 190, col + (int(a * (0.75 + 0.25 * math.sin(t * 22))),), L=40, wd=7)
         if style == "thermal":
