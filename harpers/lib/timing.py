@@ -12,9 +12,10 @@ import json, os, re, sys
 
 S = json.load(open('script.json'))
 WPS = {'liam': 2.85, 'zoe': 2.4, 'dad': 2.75, 'max': 2.6, 'mom': 2.4}
-GAP = 0.40
-GAP_WHO = 0.55
-ABSATZ = 0.60
+# Nutzer 15.12.2026 (echte Stimmen): "es gibt noch kleine Pausen" -> enger
+GAP = 0.15
+GAP_WHO = 0.25
+ABSATZ = 0.30
 F = json.load(open('folge.json')) if os.path.exists('folge.json') else {}
 P = json.load(open('ton/pausen.json')) if os.path.exists('ton/pausen.json') else {}
 vor_zeile = P.get('vor_zeile', {})

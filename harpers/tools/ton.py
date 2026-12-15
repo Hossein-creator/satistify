@@ -35,6 +35,7 @@ import render as R  # noqa: E402
 SR = R.SR
 MAX_LEN = 85.0
 MIN_SZENE = 2.4   # nur mit --szenen-pausen
+SATZ_PAUSE = 0.22  # laengste Atempause im Satz (Nutzer 15.12.2026: keine kleinen Pausen)
 # Nutzer 15.12.2026 (echte Stimmen): KEINE Extra-Pausen einbauen, um kurze Szenen zu strecken.
 # Es bleiben nur die normalen Abstaende aus timing.py (GAP/GAP_WHO/ABSATZ). Alte Logik nur noch per --szenen-pausen.
 PAUSE_MAX_WORT = 0.9    # Pause mitten in einer Zeile (an Satzgrenze) hoechstens so lang
@@ -103,7 +104,7 @@ def make_voices(ep, script, voices, test):
         if test:
             wav = os.path.join(ep, "ton", f"test_{lid}.wav")
             test_voice(txt, v, wav)
-            y, _ = K.clean_voice(R.ffmpeg_to_mono(wav))
+            y, _ = K.clean_voice(R.ffmpeg_to_mono(wav), max_pause=SATZ_PAUSE)
             words = words_even(txt, len(y) / SR)
         else:
             if (lid, who, txt) in need:
@@ -113,7 +114,7 @@ def make_voices(ep, script, voices, test):
                 R.tts_eleven(txt, v["voice_id"], base + ".mp3", prev_text=prev, next_text=nxt,
                              settings=v.get("settings"))
                 open(base + ".txt", "w").write(f"{v['voice_id']}|{v.get('settings', {}).get('speed', 1.0)}|{txt}")
-            y, tmap = K.clean_voice(R.ffmpeg_to_mono(base + ".mp3"))
+            y, tmap = K.clean_voice(R.ffmpeg_to_mono(base + ".mp3"), max_pause=SATZ_PAUSE)
             wt = R.eleven_word_timings(txt, json.load(open(base + ".mp3.json")), 0.0)
             words = ([[w, round(tmap(s), 3), round(max(tmap(e), tmap(s) + 0.05), 3)] for w, s, e in wt]
                      if wt else words_even(txt, len(y) / SR))
