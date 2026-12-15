@@ -1,0 +1,27 @@
+{
+ "sagittal": [
+  "tpl/sagittal.png",
+  "professional medical illustration, sagittal cross section of a child's head and neck tilted backwards, side view, nasal cavity, mouth and tongue, pharynx, esophagus going down to the stomach, trachea in front, bright red blood flowing from the nose down the back of the throat into the stomach, realistic 3d medical render, detailed anatomy textbook style, soft volumetric lighting, dark navy blue background, high detail, sharp",
+  0.82
+ ],
+ "septum": [
+  "tpl/septum.png",
+  "professional medical illustration, side cross section of the human nose, nasal septum wall in pink, many small red blood vessels converging at the front of the septum just inside the nostril forming a glowing red network, Kiesselbach area, realistic 3d medical render, detailed anatomy textbook style, dark background, sharp, high detail",
+  0.8
+ ],
+ "stomach": [
+  "tpl/stomach.png",
+  "medical 3d render of the human esophagus and stomach, front view, pink muscular esophagus tube leading down into the curved stomach, glossy realistic tissue with subtle muscle texture, isolated on dark navy background, educational anatomy illustration, sharp, high detail",
+  0.68
+ ],
+ "web": [
+  "tpl/nose_web_vorlage.jpg",
+  "medical 3d render, macro view inside the human nose, moist glossy pink nasal mucosa, dense network of fine red capillaries converging at one spot, wet surface with mucus highlights, dark cavity at the top, educational anatomy illustration, cinematic lighting, sharp, high detail",
+  0.68
+ ],
+ "cut": [
+  "tpl/nose_cut_vorlage.jpg",
+  "medical 3d render, histology cross section of nasal mucosa, row of columnar epithelial cells with purple nuclei and fine cilia on top, thin glossy mucus layer, pink connective tissue fibers below, a horizontal capillary filled with many red blood cells, dark background, educational illustration, sharp, high detail",
+  0.7
+ ]
+}

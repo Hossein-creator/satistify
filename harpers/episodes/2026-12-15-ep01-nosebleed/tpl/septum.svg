@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs><radialGradient id="bg" cx="50%" cy="50%" r="70%"><stop offset="0" stop-color="#2a1830"/><stop offset="1" stop-color="#0a0610"/></radialGradient></defs>
+<rect width="1080" height="1920" fill="url(#bg)"/>
+<!-- Gesichtsprofil (nach rechts) -->
+<path d="M0 520 L520 520 Q600 560 680 700 Q760 860 900 1050 Q940 1110 880 1140 L820 1150 Q800 1200 760 1210 L760 1300 Q800 1320 790 1380 L0 1380Z" fill="#e9b496"/>
+<!-- Nasenscheidewand (Septum) -->
+<path d="M220 600 Q480 600 600 720 Q700 860 820 1040 Q830 1100 780 1120 L260 1120 Q200 900 220 600Z" fill="#e48a8e"/>
+<!-- Knochen/Knorpel-Grenze -->
+<path d="M560 680 Q520 860 600 1110" stroke="#f3d6c6" stroke-width="10" fill="none" stroke-dasharray="20 12"/>
+<!-- Nasenloch -->
+<ellipse cx="800" cy="1135" rx="60" ry="26" fill="#3a1418"/>
+<!-- Gefaesse: viele laufen nach vorne-unten zusammen (Kiesselbach-Bereich) -->
+<g stroke="#b3001b" fill="none" stroke-linecap="round">
+ <path d="M240 650 Q500 800 720 1040" stroke-width="14"/><path d="M240 820 Q480 900 715 1050" stroke-width="12"/>
+ <path d="M260 1100 Q500 1080 720 1060" stroke-width="12"/><path d="M420 620 Q560 820 725 1035" stroke-width="10"/>
+ <path d="M300 980 Q520 1000 718 1055" stroke-width="10"/>
+</g>
+<circle cx="720" cy="1050" r="70" fill="#d0102a" opacity=".55"/>
+<!-- Oberlippe -->
+<path d="M760 1300 Q820 1320 800 1370" stroke="#b0525a" stroke-width="18" fill="none"/>
+</svg>

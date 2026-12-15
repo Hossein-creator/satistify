@@ -1,0 +1,122 @@
+# Format „The Harpers“: Serie in der Nische „Inside Your Body“
+
+Stand: 15.12.2026. Neues Format des Nutzers, getrennt von „Body From the Inside“ (Einzelvideo mit `koerper.py`).
+Es wird auf denselben Konten gepostet (`bodyfromtheinside_yt/_ig/_tt`).
+Täglich laufen **2 Harpers-Folgen und 1 Body-From-the-Inside-Video**, siehe `DAILY-KOERPER.md`.
+
+Alles zur Serie liegt im Ordner `harpers/`:
+- `harpers/SERIENBIBEL.md` beschreibt Figuren, Schauplatz und den Ablauf einer Folge.
+- `harpers/lib/` enthält den gemeinsamen Code: Figuren (`chars.js`), Küche (`set.js`), Helfer (`head_part.js`), Untertitel (`tail_part.js`), Schriften, GSAP und `timing.py`.
+- `harpers/tools/` enthält die Werkzeuge:
+  - `ki_bilder.py` macht die KI-Bilder.
+  - `shots.js` macht Standbilder.
+  - `sheet.py` legt Standbilder als Übersicht nebeneinander.
+  - `tpl_render.js` wandelt SVG-Vorlagen in PNG um.
+- `harpers/episodes/JJJJ-MM-TT-epNN-thema/` ist eine Folge. Darin liegen `index.html`, `body_part.js` (die Folien), `script.json`, `script.txt`, `ki_jobs.json`, `tpl/`, `assets/` und `output/`.
+- `harpers/build.sh <folge> [render|final]` baut die Folge.
+- **Vorlage für neue Folgen:** `episodes/2026-12-15-ep01-nosebleed` (Folge 1, vom Nutzer abgenommen am 15.12.2026).
+
+## Wünsche des Nutzers (15.12.2026, gelten immer)
+1. **Feste Figuren wie in einer Serie.** Hauptfigur ist Dr. Liam (Arzt, Erzähler, Stimme ElevenLabs Liam).
+   Dazu kommt Familie Harper: Zoe (8), Max (13), Dad (Mike) und Mom (Anna). Die Figuren haben immer **den ganzen Körper** und sehen immer gleich aus (`lib/chars.js`).
+2. **Fester Hintergrund passend zum Thema:** zu Hause, also Küche, Wohnzimmer, Bad oder Garten.
+   Keine wechselnden Farbflächen. Erlaubt sind nur Filter auf dem Hintergrund, also rot bei Gefahr, grau bei einem Fehler und unscharf bei einer Erklärung.
+   Neue Räume kommen als neue Funktion in `lib/set.js` (wie `kitchenSVG()`).
+3. **Gefühle und Gedanken der Figuren zeigen:**
+   - Gedankenblase
+   - Angst- oder Panik-Anzeige
+   - Herzklopfen und Schweißtropfen
+   - Erinnerung („Mom always said …“)
+   - Liam erklärt kurz, warum jemand so handelt („Dad panics and does what his own mom always did.“)
+4. **Zoom nur, wenn der Inhalt es braucht:** Es gibt keine Kamerafahrten und keine Dreh- oder Punch-Übergänge.
+   Den Zoom in den Körper gibt es nur einmal pro Folge („Let's zoom in“, X1 → X100 → X500).
+5. **Innenansichten realistisch und detailliert** (KOERPER-PLAYBOOK Regel 9). Der Hintergrund ist ein KI-Bild.
+   Darüber liegen per Code Zellen, Blutkörperchen, Pfeile, Beschriftungen mit Linien und die Zoom-Stufe. „Nicht nur paar rote Adern.“
+6. **KI-Bilder für jede Erklär-Szene im Körper und für jeden Handgriff**, klar und eindeutig, so wie in Folge 1:
+   - Querschnitt des Kopfes
+   - Speiseröhre und Magen
+   - Gefäßnetz
+   - Nase von der Seite
+   - Gewebeschnitt
+
+   Alle Texte, Pfeile und Bewegungen bleiben Code.
+7. **Jede Folie hat einen großen Titel** (kleine gelbe Zeile und große farbige Zeile). Etwa jede Sekunde passiert etwas.
+   Für jedes Ereignis gibt es einen Soundeffekt. Es gibt **keine Musik**.
+8. **Englisch, sehr einfach.** Es gibt Karaoke-Untertitel in der Farbe des Sprechers, sodass man die Folge auch ohne Ton versteht.
+
+## Ablauf einer Folge (Formel aus Folge 1)
+1. **Hook** in der 2. Person mit dem angekündigten Fehler, zum Beispiel: „Your little sister's nose won't stop bleeding. And Dad does the one thing that makes it worse.“
+2. **Alltag:** zuerst die Szene, dann der Unfall, dann der Ausruf der Figur.
+3. **Gefühle:** die Angst des Kindes und die Panik oder Erinnerung der Eltern.
+4. **Fehler 1:** grau, rotes X und „WRONG!“. Danach zeigt ein KI-Querschnitt, *warum* es falsch ist (Folge 1: Blut läuft den Hals hinunter in den Magen).
+5. **„Let's zoom in“:** Liam schrumpft. Es folgen die Innenansicht X100 und eine Zahl mit Quelle (Folge 1: 9 von 10 Nasenbluten kommen von der Nasenspitze).
+6. **Ursache** im Alltag (Heizung, trockene Luft), dazu ein Gewebeschnitt X500.
+7. **Schritte 1–3** mit Profilkarten, KI-Bild mit Finger und Timer.
+8. **Gefühle 2:** Warum der zweite Fehler passiert (Ungeduld). Dann kommt Fehler 2 („This is where most people get it wrong“) mit dem Pfropf im Gewebe.
+9. **„Save this“** mit Lesezeichen, dann Schritt 4: wann zum Arzt.
+10. **Erleichterung:** Die Anzeigen fallen auf 0, Konfetti. Am Ende steht die Frage für die nächste Folge (A/B in die Kommentare).
+
+Die Länge ist **höchstens 85 s inklusive Cover**, denn das Tool erlaubt nur 3–90 s. Das Ziel sind 60–80 s. Der Sprechertext hat ungefähr 1000–1100 Zeichen.
+
+## Arbeitsschritte pro Folge
+1. **Thema** aus dem Vorrat unten wählen. Gewinnt die A/B-Frage der letzten Folge, kommt dieses Thema zuerst.
+   Neuen Ordner anlegen: `episodes/JJJJ-MM-TT-epNN-thema`. Darin `index.html` aus der Vorlage kopieren und `THE HARPERS · EP N` anpassen.
+2. **Fakten** aus NHS, Mayo Clinic oder ähnlichen Quellen holen. Jede Zahl braucht eine Quelle (in `upload.md` notieren). Keine Heilversprechen.
+3. **`script.json`** anlegen: `[id, sprecher, text]`, Sprecher ist `liam`, `zoe`, `max`, `dad` oder `mom`.
+   Den Text mit `/ig-human:ig-human` prüfen (`video-studio/tools/human_check.py`, PASS mit Zahlen).
+4. **KI-Bilder:** In `ki_jobs.json` stehen Name, Vorlage, Prompt und Stärke.
+   - Die Vorlage wird per Code gezeichnet (SVG in `tpl/`) und grob in den richtigen Formen und Farben angelegt.
+   - Aufruf: `python3 harpers/tools/ki_bilder.py harpers/episodes/<folge>`. Pro Bild und Seed dauert das etwa 70–90 s.
+   - Beim ersten Mal lädt das Modell DreamShaper XL Lightning (7 GB, ohne Schlüssel).
+   - Fehlen Pakete: `pip install torch diffusers transformers accelerate safetensors`.
+   - Stärke 0,68–0,86: Ein niedrigerer Wert hält die Form, ein höherer bringt mehr Detail. Seeds 3 und 8 vergleichen.
+   - Das bessere Bild als `assets/ki_<name>.jpg` speichern.
+   - **Prüfen:** Ist es eindeutig? Ist es anatomisch richtig? Ist nichts Anzügliches, nichts Gruseliges und keine kaputte Hand zu sehen? Sonst das Bild per Code ersetzen.
+     In Folge 1 fehlten beim „Pinch“-Bild die Finger. Deshalb gibt es dort das KI-Seitenbild der Nase mit einem Finger aus Code.
+5. **Folien** in `body_part.js`. Ein neues Thema bekommt neue Bewegungen, die Bausteine aus `lib/head_part.js` können weiter benutzt werden.
+   - Die Zeiten hängen an Wörtern: `at('a4','into')`.
+   - Beschriftungs-IDs dürfen keine CSS-Klassen ergeben. Zum Beispiel wurde aus `'lb'` die Klasse `lbl`, und das Bild war schwarz.
+6. **Bauen und prüfen:**
+   - `bash harpers/build.sh harpers/episodes/<folge>`
+   - `node harpers/tools/shots.js $PWD/harpers/episodes/<folge> 1,5,10,... <ordner>` und danach `sheet.py` (`NODE_PATH=/opt/node22/lib/node_modules`). Die Standbilder ansehen.
+7. **Stimmen (ElevenLabs, noch zu bauen bei der ersten Folge mit Ton):**
+   - Pro Zeile `text-to-speech/<voice>/with-timestamps` (eleven_multilingual_v2) aufrufen und `K.clean_voice`-Regeln beachten.
+   - `timing.py --align` liest die echten Wortzeiten.
+   - Erst das Video ohne Ton rendern (`build.sh … final`), dann mit ffmpeg Stimmen und Soundeffekte darunterlegen.
+   - Cover 0,2 s am Anfang und 1 s am Ende (KOERPER-PLAYBOOK Regel 8). Die Lautstärke liegt bei etwa -14 LUFS.
+   - Wenn dieser Schritt das erste Mal klappt, das Skript als `harpers/tools/ton.py` speichern und hier eintragen.
+8. **Cover** `output/cover_9x16.jpg`: Standbild vom Hook mit großem Titel, dazu `thumbnail_16x9.jpg`. Dann `caption.txt` (caption_check READY, human_check PASS) und `upload.md`.
+9. **Einplanen** wie in `DAILY-KOERPER.md` Schritt 8–9b. Die id ist `JJJJ-MM-TT-harpers-epNN-thema`.
+
+## Stimmen
+- **Dr. Liam:** ElevenLabs Liam (TX3LPaxmHKxFdv7VOQHJ). Diese Stimme ist fest.
+- **Familie:** Bisher gibt es nur einen Vorschlag (Zoe = Jessica, Max = Will, Dad = Chris, Mom = Sarah).
+  **Erst einsetzen, wenn der Nutzer zugestimmt hat** (steht dann in `memory/nutzer.md`). Stimmen nie ohne Rückfrage wechseln.
+- Verbrauch: Eine Folge braucht etwa 1100 Zeichen. Pro Tag sind das 2 Folgen plus 1 Body-Video, also etwa 2750 Zeichen. Im Monat ergibt das etwa 85.000 Zeichen.
+
+## Themen-Vorrat (abhaken)
+- ~~Nosebleed (Ep 1)~~
+- Bee sting (A aus Ep 1)
+- Burned hand (B aus Ep 1)
+- Splinter
+- Scraped knee
+- Bitten tongue
+- Brain freeze
+- Hiccups
+- Paper cut
+- Sunburn
+- Wasp sting
+- Tick bite
+- Stinging nettle
+- Stubbed toe
+- Bump on the head
+- Choking on water (nur harmlos, kein Erste-Hilfe-Ersatz)
+- Food too spicy
+- Fever
+- Muscle cramp
+- Pins and needles
+- Allergic sneeze
+- Blister from new shoes
+- Cat scratch
+- Dog bite
+- Jellyfish

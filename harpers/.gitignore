@@ -1,0 +1,14 @@
+lib/node_modules/
+episodes/*/node_modules
+episodes/*/chars.js
+episodes/*/set.js
+episodes/*/gsap.min.js
+episodes/*/anton.ttf
+episodes/*/mont.ttf
+episodes/*/timing.py
+episodes/*/package.json
+episodes/*/package-lock.json
+episodes/*/slides.js
+episodes/*/.hyperframes/
+episodes/*/output/preview.mp4
+episodes/*/assets/ki_*_s[0-9]*.jpg

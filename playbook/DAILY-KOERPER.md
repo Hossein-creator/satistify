@@ -1,6 +1,18 @@
 # Tägliche Aufgabe „Body From the Inside“: 3 Videos pro Tag
 
-Stand: 11.12.2026 (abends: Posting über eigenes Tool statt Metricool). Nutzer-Wunsch ab heute. Ersetzt die alte History-Aufgabe (`DAILY.md`, nur noch Archiv).
+Stand: 15.12.2026 (NEU: 2 Harpers-Folgen + 1 Body-Video pro Tag). Seit 11.12.2026 abends Posting über eigenes Tool statt Metricool. Nutzer-Wunsch ab heute. Ersetzt die alte History-Aufgabe (`DAILY.md`, nur noch Archiv).
+
+## NEU seit 15.12.2026 (Nutzer): Mischung pro Tag
+- **Jeden Tag 3 Videos, gleicher Plan und gleiche Uhrzeiten:**
+  - **2 Folgen „The Harpers“** (Serie, `playbook/HARPERS-PLAYBOOK.md`, Ordner `harpers/`)
+  - **1 Video „Body From the Inside“** (Einzelvideo wie bisher, `KOERPER-PLAYBOOK.md`, `koerper.py`)
+- Slots: Mo–Fr 10:00 Harpers, 16:00 Body, 18:00 Harpers. Sa/So 10:00 Harpers, 12:00 Body, 18:00 Harpers.
+- Die „Themen-Mischung pro Tag“ unten (Stich, Verletzung, Reaktion) gilt jetzt für alle 3 zusammen.
+  Kein Thema doppelt über beide Formate (`videos/*-en/` und `harpers/episodes/` prüfen).
+- ElevenLabs: Eine Harpers-Folge braucht ca. 1100 Zeichen. Pro Tag sind das ca. 2750 Zeichen, im Monat ca. 85.000 Zeichen.
+  Reicht das Guthaben nicht für alles, gilt diese Reihenfolge: 1 Harpers, dann das Body-Video, dann die 2. Harpers-Folge. Den Rest melden.
+- Familienstimmen erst nach Zustimmung des Nutzers (siehe HARPERS-PLAYBOOK „Stimmen“). Bis dahin keine Harpers-Folge mit Familienstimme posten.
+  Stattdessen 3 Body-Videos machen und das im Bericht sagen.
 
 ## Entscheidungen des Nutzers (11.12.2026)
 - **Jeden Tag 3 verschiedene Videos** in der Nische „Body From the Inside“ (englisch, Liam, keine Musik).
@@ -31,10 +43,11 @@ Stand: 11.12.2026 (abends: Posting über eigenes Tool statt Metricool). Nutzer-W
    - `schedule.yml` im Tool: welche Slots für morgen (Mo–Fr 10/16/18, Sa/So 10/12/18) sind schon belegt? Nur freie Slots füllen.
 3. **Ideen mit `/ig-viral:ig-viral`** in der Nische (body, medical animation, what happens inside your body, stings & bites).
    Was gut läuft, in unseren Stil umwandeln. Funde in `notizen/ig-viral-funde.md` speichern. Kann der Skill nichts holen: WebSearch nutzen und das im Bericht sagen.
-4. **3 Themen wählen** (Mischung oben), kein Thema doppelt (`videos/*-en/` prüfen). Ideen-Vorrat unten.
+4. **3 Themen wählen** (2 Harpers + 1 Body, Mischung oben), kein Thema doppelt (`videos/*-en/`, `harpers/episodes/` prüfen).
+   Ideen-Vorrat unten und im HARPERS-PLAYBOOK. Harpers-Folgen nach `playbook/HARPERS-PLAYBOOK.md` bauen (Schritte 1–9), Länge max. 85 s.
 5. **Stil wählen:** `notizen/stil-log.md` lesen, für JEDES Video 2–3 sichtbar neue Dinge (Szene, Perspektive, Farben, Effekte, Übergänge).
    Die 3 Videos eines Tages sehen auch untereinander verschieden aus.
-6. Pro Video nach `KOERPER-PLAYBOOK.md`: 3 Titel + Cover zuerst, Fakten aus medizinischen Quellen prüfen, neue Datei
+6. Body-Video nach `KOERPER-PLAYBOOK.md` (Harpers: HARPERS-PLAYBOOK): 3 Titel + Cover zuerst, Fakten aus medizinischen Quellen prüfen, neue Datei
    `video-studio/koerper_<thema>.py` (Vorlage `koerper_skorpionstich.py`, Look wie Skorpion v3, Motive zum Thema), `--preview` ansehen,
    ALLE Bilder per KI (SDXL-Turbo img2img auf Code-Vorlage, KOERPER-PLAYBOOK Regel 6), Animation und Texte per Code.
    Vorher prüfen, ob die KI-Werkzeuge da sind (neuer Container = alles weg):

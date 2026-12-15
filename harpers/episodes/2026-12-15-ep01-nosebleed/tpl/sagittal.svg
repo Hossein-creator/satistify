@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs><radialGradient id="bg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#1d2d5a"/><stop offset="1" stop-color="#060b1c"/></radialGradient></defs>
+<rect width="1080" height="1920" fill="url(#bg)"/>
+<g transform="rotate(-22 520 1060)">
+ <!-- Kopf + Hals + Oberkoerper (Profil nach rechts) -->
+ <path d="M330 640 Q340 470 520 450 Q700 450 730 600 Q740 650 770 700 L800 760 Q815 790 785 800 L780 830 Q800 850 775 870 Q780 905 750 915 Q745 960 700 975 Q640 990 610 1000 L610 1120 Q760 1150 820 1260 L860 1500 L300 1500 L320 1250 Q360 1150 420 1120 L420 1010 Q340 950 330 820 Z" fill="#e9b496"/>
+ <!-- Gehirn/Schaedel -->
+ <path d="M360 650 Q370 500 520 485 Q680 490 700 610 Q640 640 560 650 Q470 670 360 650Z" fill="#d9a3a8"/>
+ <!-- Nasenhoehle -->
+ <path d="M760 790 Q700 760 620 740 Q560 735 520 760 Q505 790 520 820 Q600 820 700 815 Z" fill="#c4505c"/>
+ <!-- Mundhoehle + Zunge -->
+ <path d="M740 880 Q650 870 560 880 Q530 900 545 930 Q640 950 735 925Z" fill="#7a2a32"/>
+ <path d="M720 905 Q640 880 560 895 Q540 920 560 935 Q650 945 715 925Z" fill="#e07a86"/>
+ <!-- Rachen -> Speiseroehre -->
+ <path d="M520 790 Q495 860 505 960 L505 1300" stroke="#b8474f" stroke-width="44" fill="none"/>
+ <!-- Luftroehre (vorne) -->
+ <path d="M575 975 L575 1290" stroke="#b9c7d6" stroke-width="40" fill="none" stroke-dasharray="14 8"/>
+ <!-- Magen -->
+ <path d="M505 1290 Q470 1330 520 1380 Q620 1440 700 1380 Q730 1330 680 1300 Q600 1310 505 1290Z" fill="#e68a8a" stroke="#b8474f" stroke-width="10"/>
+ <!-- Blut: Nase -> Rachen -> Magen -->
+ <path d="M740 795 Q640 770 545 785 Q505 830 508 960 L508 1300 Q540 1350 620 1360" stroke="#e0001f" stroke-width="20" fill="none" stroke-linecap="round"/>
+ <!-- Auge -->
+ <ellipse cx="690" cy="690" rx="16" ry="10" fill="#2a1a14"/>
+</g></svg>
