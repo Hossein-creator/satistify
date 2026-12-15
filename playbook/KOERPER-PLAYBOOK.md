@@ -67,6 +67,15 @@ Körper in neuer Farbe ohne KI-Lauf: `video-studio/tools/body_farbe.py ziel.png 
    - `K.remux_audio` rechnet den Vorlauf mit ein; nur für alte Videos ohne Cover vorne `head_sec=0` (Papercut).
    - Beim Posten: TikTok `videoCoverMilliseconds = 100` (erstes Bild = Cover).
 
+9. **Innenansicht bei Verletzungen REALISTISCH und DETAILLIERT** (Nutzer-Wunsch 15.12.2026, gilt für ALLE Formate und Themen, auch Serie „The Harpers“ und „Food Inside You“):
+   „nicht nur paar rote Adern, das wars“. Jede Innen-/Zoom-Ansicht braucht:
+   - einen echten Gewebe-Untergrund: KI-Bild (SDXL-Turbo img2img nach Regel 6) mit Schichten, Struktur, Licht und Tiefe, kein flaches Rosa;
+   - echte Bausteine, im Code animiert: Zellschicht mit Zellkernen, Gefäßwand mit Lumen, rote Blutkörperchen (Scheiben mit Delle), Blutplättchen, weiße Blutkörperchen, Fibrinfäden/Netz, Schleim, Flimmerhärchen usw., je nach Thema;
+   - Tiefe: Vordergrund-Partikel unscharf, Mitte scharf, Hintergrund dunkler (Parallaxe);
+   - kurze Fachbeschriftungen mit Linien (z. B. „MUCOSA“, „CAPILLARY“, „PLATELETS“, „FIBRIN“), dazu der Zoom-Maßstab;
+   - die Verletzung selbst sichtbar: Riss, austretende Blutzellen, Pfropf, der sich Schicht für Schicht bildet.
+   Vorher prüfen: Würde ein Biologie-Lehrbuch das ungefähr so zeigen? Wenn nein, mehr Details.
+
 ## Reihenfolge pro Video (Verpackung zuerst)
 1. Thema wählen: eine Alltagsverletzung oder Körperreaktion (bei Ideen-Runden zuerst `/ig-viral:ig-viral` in der Nische, siehe Feste Regeln).
 1b. Stil festlegen: `notizen/stil-log.md` lesen und neue Grafik- und Effektideen wählen.
