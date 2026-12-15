@@ -99,8 +99,8 @@ Die Länge ist **höchstens 85 s inklusive Cover**, denn das Tool erlaubt nur 3�
 
 ## Stimmen
 - **Dr. Liam:** ElevenLabs Liam (TX3LPaxmHKxFdv7VOQHJ). Diese Stimme ist fest.
-- **Familie:** Bisher gibt es nur einen Vorschlag (Zoe = Jessica, Max = Will, Dad = Chris, Mom = Sarah).
-  **Erst einsetzen, wenn der Nutzer zugestimmt hat** (steht dann in `memory/nutzer.md`). Stimmen nie ohne Rückfrage wechseln.
+- **Familie (vom Nutzer bestätigt am 15.12.2026):** Zoe = Jessica, Max = Will, Dad = Chris, Mom = Sarah (IDs in `harpers/lib/stimmen.json`).
+  Stimmen nie ohne Rückfrage wechseln.
 - Verbrauch: Eine Folge braucht etwa 1100 Zeichen. Pro Tag sind das 2 Folgen plus 1 Body-Video, also etwa 2750 Zeichen. Im Monat ergibt das etwa 85.000 Zeichen.
 
 ## Themen-Vorrat (abhaken)

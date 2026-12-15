@@ -5,7 +5,7 @@ Jede Folge ist ein Notfall-Moment der Familie Harper zu Hause. Dr. Liam erzählt
 Englisch, etwa 60–80 s (max. 85 s mit Cover), Format 9:16, gebaut mit HyperFrames (HTML + GSAP).
 
 ## Figuren (fest, immer gleich)
-| Figur | Rolle | Aussehen | Stimme (Familie: Vorschlag, wartet auf Zustimmung) |
+| Figur | Rolle | Aussehen | Stimme (Familie bestätigt 15.12.2026) |
 |---|---|---|---|
 | Dr. Liam | Hauptfigur, Sprecher, Arzt | türkiser Kittel, weißer Mantel, Brille | ElevenLabs Liam (fest) |
 | Zoe (8) | kleine Schwester, meist die Verletzte | orange Locken, gelber Hoodie, Sommersprossen | Jessica (jung, hell) |

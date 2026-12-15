@@ -11,8 +11,7 @@ Stand: 15.12.2026 (NEU: 2 Harpers-Folgen + 1 Body-Video pro Tag). Seit 11.12.202
   Kein Thema doppelt über beide Formate (`videos/*-en/` und `harpers/episodes/` prüfen).
 - ElevenLabs: Eine Harpers-Folge braucht ca. 1100 Zeichen. Pro Tag sind das ca. 2750 Zeichen, im Monat ca. 85.000 Zeichen.
   Reicht das Guthaben nicht für alles, gilt diese Reihenfolge: 1 Harpers, dann das Body-Video, dann die 2. Harpers-Folge. Den Rest melden.
-- Familienstimmen erst nach Zustimmung des Nutzers (siehe HARPERS-PLAYBOOK „Stimmen“). Bis dahin keine Harpers-Folge mit Familienstimme posten.
-  Stattdessen 3 Body-Videos machen und das im Bericht sagen.
+- Familienstimmen sind seit 15.12.2026 vom Nutzer bestätigt (Zoe = Jessica, Max = Will, Dad = Chris, Mom = Sarah, `harpers/lib/stimmen.json`).
 
 ## Entscheidungen des Nutzers (11.12.2026)
 - **Jeden Tag 3 verschiedene Videos** in der Nische „Body From the Inside“ (englisch, Liam, keine Musik).
