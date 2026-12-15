@@ -72,12 +72,12 @@ SUBS = {
 }
 HP = [("fangs", 82), ("dry", 82), ("melt", 64), ("clot", 50), ("lymph", 40), ("heil", 100)]
 LABELS = [
-    ("fangs", 0.1, None, (CX + 250, 500), "HOLLOW FANG", "LIKE A NEEDLE"),
+    ("fangs", 0.1, None, (CX + 260, 760), "HOLLOW FANG", "LIKE A NEEDLE"),
     ("fangs", 0.5, None, (CX - 330, 1250), "VENOM", "ENZYMES"),
     ("melt", 0.15, None, (CX + 250, 1180), "VESSEL WALL", "EATEN AWAY"),
     ("melt", 0.55, None, (CX - 330, 560), "SWELLING", "FLUID LEAKS"),
-    ("clot", 0.15, None, (CX + 260, 1500), "FIBRIN NET", "TORN APART"),
-    ("clot", 0.55, None, (CX - 330, 1500), "BRUISE", "BLOOD LEAKS"),
+    ("clot", 0.15, None, (CX + 260, 1640), "FIBRIN NET", "TORN APART"),
+    ("clot", 0.55, None, (CX - 330, 1640), "BRUISE", "BLOOD LEAKS"),
 ]
 ORDER = ["hook", "zoom", "fangs", "dry", "melt", "clot", "lymph", "heil", "tip", "ask", "loop"]
 META = {
@@ -228,7 +228,7 @@ def draw_fang(d, x, top, tip, side, a=255):
         f = i / n
         y = lerp(top, tip, f)
         cx = x + side * 60 * (f ** 2)
-        w = lerp(34, 2, f)
+        w = lerp(62, 4, f)
         left.append((cx - w, y))
         right.append((cx + w, y))
         mid.append((cx, y))
@@ -281,7 +281,7 @@ def frame_world(t):
             ang = k * 0.7
             x = CX + math.cos(ang) * 220 * bq
             y = 1400 + math.sin(ang) * 120 * bq
-            d.ellipse([x - 150 * bq, y - 90 * bq, x + 150 * bq, y + 90 * bq], fill=C_BRUISE + (int(70 * bq),))
+            d.ellipse([x - 150 * bq, y - 90 * bq, x + 150 * bq, y + 90 * bq], fill=C_BRUISE + (int(130 * bq),))
     img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(6)))
     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(lay)
@@ -326,8 +326,8 @@ def frame_world(t):
     if dep > 1:
         for side in (-1, 1):
             x = CX + side * 110
-            draw_fang(d, x - side * 60, s0 - 500 + dep * 0.1, s0 - 60 + dep, side)
-        jaw_y = s0 - 520 + dep * 0.1
+            draw_fang(d, x - side * 60, s0 - 330 + dep * 0.1, s0 - 60 + dep, side)
+        jaw_y = s0 - 350 + dep * 0.1
         K.aa_poly(lay, oval(CX, jaw_y - 60, 340, 120, 0), (120, 92, 52, 255))     # Oberkiefer
         for k in range(-5, 6):
             d.polygon([(CX + k * 56 - 24, jaw_y + 20), (CX + k * 56, jaw_y - 18), (CX + k * 56 + 24, jaw_y + 20)],
@@ -402,10 +402,10 @@ def overlay_cut(d, t):
     q = Q("lymph", t)
     path = G["path"]
     x, y = B.path_point(path, 0.35)
-    K.draw_label(d, x, y, x + 200, y + 120, "LYMPH VESSEL", "SLOW ROAD", clamp((q - 0.2) / 0.2))
+    K.draw_label(d, x, y, x + 220, y - 160, "LYMPH VESSEL", "SLOW ROAD", clamp((q - 0.2) / 0.2))
     lx, ly = B.path_point(path, 0.8)
     if q > 0.62:
-        K.draw_label(d, lx, ly, 140, ly - 200, CUT_TEXT[0], CUT_TEXT[1], clamp((q - 0.62) / 0.2))
+        K.draw_label(d, lx, ly, 330, ly - 220, CUT_TEXT[0], CUT_TEXT[1], clamp((q - 0.62) / 0.2))
         s = ease_out(clamp((q - 0.7) / 0.12))
         if s > 0:
             K.text_stroke(d, (lx + 210, ly - 90), "STAY STILL!", font(ANTON, int(60 + 30 * s)), C_VEN + (255,), 8, "mm",
