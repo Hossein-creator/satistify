@@ -43,6 +43,17 @@ Alles zur Serie liegt im Ordner `harpers/`:
 7. **Jede Folie hat einen großen Titel** (kleine gelbe Zeile und große farbige Zeile). Etwa jede Sekunde passiert etwas.
    Für jedes Ereignis gibt es einen Soundeffekt. Es gibt **keine Musik**.
 8. **Englisch, sehr einfach.** Es gibt Karaoke-Untertitel in der Farbe des Sprechers, sodass man die Folge auch ohne Ton versteht.
+9. **Tempo und Pausen (FEST, Nutzer sagte am 15.12.2026 „Speichern“, Referenz: Folge 1, 69,3 s):**
+   - **Sprechertext IMMER mit `/ig-human:ig-human` prüfen** (`video-studio/tools/human_check.py`, PASS mit Zahlen), bevor ElevenLabs bezahlt wird.
+   - **ElevenLabs `speed` 0.9** für alle Stimmen (`lib/stimmen.json`), etwas ruhiger als normal.
+   - **Kaum Pausen.** Zwischen Sätzen 0,15 s, bei Wechsel der Figur 0,25 s, bei Abschnittswechsel (h → a → b …) zusätzlich 0,3 s
+     (`lib/timing.py`: GAP 0.15, GAP_WHO 0.25, ABSATZ 0.30). Atempausen im Satz höchstens 0,22 s (`tools/ton.py` SATZ_PAUSE).
+   - **KEINE Extra-Pausen**, um kurze Szenen zu strecken (der Nutzer will das nicht). `--szenen-pausen` nicht benutzen.
+   - **Szenen nicht zu schnell weg:** Folienwechsel (`at(zeile, 'Wort')`) nur am Satzanfang. Steht eine Szene mit Text oder Sprechblase
+     kürzer als etwa 2,5 s, kein neues Bild machen: die Figuren bleiben, und es wechselt nur der Titel im selben Bild
+     (Beispiel Folge 1: Dad „Let's check!“ und „Most people get this wrong“ in einer Folie, 3,1 s).
+   - Szenenlängen nach `build.sh` prüfen: `node harpers/tools/ton_helfer.js szenen $PWD/<folge>`.
+   - Ziel 60–80 s. Pausen über 0,3 s messen (`ffmpeg ... silencedetect=n=-38dB:d=0.3` auf `ton/mix.wav`): nur an Abschnittswechseln erlaubt.
 
 ## Ablauf einer Folge (Formel aus Folge 1)
 1. **Hook** in der 2. Person mit dem angekündigten Fehler, zum Beispiel: „Your little sister's nose won't stop bleeding. And Dad does the one thing that makes it worse.“
@@ -84,7 +95,7 @@ Die Länge ist **höchstens 85 s inklusive Cover**, denn das Tool erlaubt nur 3�
      Nur Stimmen mit `"bestaetigt": true`. Sonst bricht das Skript ab, dann ein Body-Video statt der Folge machen.
    - Prüft vorher das Guthaben. Reicht es nicht, bricht es ab: melden, nie eine andere Stimme.
    - Schon bezahlte Zeilen liegen in `<folge>/ton/voice_<id>.mp3` und werden nicht neu bezahlt. Darum `ton/` mit committen.
-   - `K.clean_voice` entfernt Klicks und kürzt lange Pausen. Die echten Wortzeiten gehen nach `ton/align.json`, und `build.sh` nimmt sie automatisch (`timing.py --align`).
+   - `K.clean_voice` entfernt Klicks und kürzt Pausen im Satz auf höchstens 0,22 s (Regel 9). Die echten Wortzeiten gehen nach `ton/align.json`, und `build.sh` nimmt sie automatisch (`timing.py --align`).
    - **Soundeffekte automatisch:** Jede Bewegung aus `lib/head_part.js` trägt ihren Effekt in `window.SFX` ein.
      Folienwechsel/Blitz = whoosh, pop = pop, Wackeln = hit, Figur kommt = step, Tropfen/Schweiß = drip, Herz = heartbeat, Anzeige steigt = rise, Linie = stretch, Blutstrom = bubble.
      Eigene Effekte in `body_part.js` mit `sfx(t, 'art', lautstärke)`. Arten stehen in `video-studio/koerper.py` (`extra_sfx`) und `render.py` (`sfx`).
