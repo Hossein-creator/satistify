@@ -355,22 +355,27 @@ slide(at('c5', 'Two'), 'set blur', `${title('2 MINUTES FEEL', 'LIKE FOREVER', '#
 
 // 23 Dad will nach 2 Minuten nachsehen
 const PEEK = `${ch('dad', { mood: 'happy', R: [470, 470], L: [60, 700] }, 360, F, .9, 'd1')}${ch('zoe', { mood: 'worried', R: [208, 255] }, 800, F, .8, 'z1')}`;
-slide(at('d1'), 'set', `${title('2 MINUTES LATER', 'DAD PEEKS', '#ff8a00')}${PEEK}
+slide(at('d1'), 'set', `<div class="abs redov" style="left:0;top:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 50%,#ff2a3d33,#a3101acc 85%);opacity:0;z-index:1"></div>
+  ${title('2 MINUTES LATER', 'DAD PEEKS', '#ff8a00')}${PEEK}
+  <div class="w2">${title('THIS IS WHERE MOST', 'GET IT WRONG', '#111')}</div>
   <div class="bubble b1" style="left:50px;top:600px;--tx:200px">LET'S CHECK!</div>
-  <div class="abs clk" style="left:790px;top:600px;width:200px;height:200px;border-radius:50%;background:#fff;border:10px solid #111;color:#111;display:flex;align-items:center;justify-content:center;font-size:84px;z-index:6">2:00</div>`,
-  (el, t, d) => { enter(el.querySelector('.d1'), t, -300, 0); pop(el.querySelector('.b1'), t + .2); pop(el.querySelector('.clk'), t + .3, { rotation: 180 }); pop(el.querySelector('.title'), t, { y: -200 });
-    armTo(el, 'd1', 'R', [380, 560], [470, 470], t + .4, .6); },
-  'slideL', false);
-
-// 24 Die meisten machen es falsch
-slide(at('d2'), 'set red', `${title('THIS IS WHERE MOST', 'GET IT WRONG', '#111')}${PEEK}
+  <div class="abs clk" style="left:790px;top:600px;width:200px;height:200px;border-radius:50%;background:#fff;border:10px solid #111;color:#111;display:flex;align-items:center;justify-content:center;font-size:84px;z-index:6">2:00</div>
   <div class="bigx" style="left:120px;top:760px;width:500px;height:500px"><i class="x1" style="transform:rotate(45deg);width:560px;top:210px"></i><i class="x2" style="transform:rotate(-45deg);width:560px;top:210px"></i></div>`,
   (el, t, d) => {
-    pop(el.querySelector('.title'), t, { y: -150 }, .3); flash(t, '#ff1e2d');
-    tl.to(el.querySelector('.d1'), { filter: 'grayscale(1) brightness(.6)', duration: .3 }, t + .3);
-    tl.fromTo(el.querySelector('.x1'), { scaleX: 0 }, { scaleX: 1, duration: .18, immediateRender: false }, t + .5);
-    tl.fromTo(el.querySelector('.x2'), { scaleX: 0 }, { scaleX: 1, duration: .18, immediateRender: false }, t + .65); shake(el.querySelector('.cam'), t + .7, 30);
-  }, 'cut');
+    // Nutzer 15.12.2026: "Let's check" darf nicht sofort weg sein -> EIN Bild fuer d1 + d2, bei "Most" wechselt nur der Titel (ohne Extra-Pause)
+    const t1 = el.querySelector(':scope > .title'), w2 = el.querySelector('.w2 .title');
+    tl.set([el.querySelector('.x1'), el.querySelector('.x2')], { scaleX: 0 }, t); tl.set(w2, { opacity: 0 }, t);
+    enter(el.querySelector('.d1'), t, -300, 0); pop(el.querySelector('.b1'), t + .2); pop(el.querySelector('.clk'), t + .3, { rotation: 180 }); pop(t1, t, { y: -200 });
+    armTo(el, 'd1', 'R', [380, 560], [470, 470], t + .4, .6);
+    const m = wordT('d2', 'Most');
+    tl.to(t1, { opacity: 0, duration: .15 }, m); tl.to(el.querySelector('.redov'), { opacity: 1, duration: .3 }, m);
+    tl.to([el.querySelector('.b1'), el.querySelector('.clk')], { opacity: 0, duration: .2 }, m);
+    tl.set(w2, { opacity: 1 }, m); pop(w2, m, { y: -150 }, .3); flash(m, '#ff1e2d');
+    tl.to(el.querySelector('.d1'), { filter: 'grayscale(1) brightness(.6)', duration: .3 }, m + .3);
+    tl.fromTo(el.querySelector('.x1'), { scaleX: 0 }, { scaleX: 1, duration: .18, immediateRender: false }, m + .5);
+    tl.fromTo(el.querySelector('.x2'), { scaleX: 0 }, { scaleX: 1, duration: .18, immediateRender: false }, m + .65); shake(el.querySelector('.cam'), m + .7, 30);
+  },
+  'slideL', false);
 
 // 25 Innen: frischer Pfropf (Plaettchen + Fibrin) reisst wieder auf
 slide(at('d2', 'Every'), 'inside', `${inside(IMG.cut, CUT_FX)}
