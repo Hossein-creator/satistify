@@ -20,6 +20,7 @@ vom Proxy (Netzwerk-Secret), nie ins Repo. Ist das Kontingent zu klein: abbreche
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -33,6 +34,9 @@ import render as R  # noqa: E402
 
 SR = R.SR
 MAX_LEN = 85.0
+MIN_SZENE = 2.4   # Nutzer 15.12.2026: Szenen nicht zu schnell wechseln
+PAUSE_MAX_WORT = 0.9    # Pause mitten in einer Zeile (an Satzgrenze) hoechstens so lang
+PAUSE_MAX_ZEILE = 1.2   # zusaetzliche Pause vor einer Zeile hoechstens so lang
 TESTVOICES = os.path.join(HARP, "tools", ".testvoices")
 
 
@@ -53,7 +57,7 @@ def test_voice(txt, v, wav):
     model = os.path.join(TESTVOICES, v["test"] + ".onnx")
     if not os.path.exists(model):
         sys.exit(f"Testsprecher fehlt: {model} (siehe harpers/README.md, Abschnitt Ton)")
-    sh([sys.executable, "-m", "piper", "-m", model, "-f", wav, "--length-scale", str(v.get("test_tempo", 1.0))],
+    sh([sys.executable, "-m", "piper", "-m", model, "-f", wav, "--length-scale", str(round(v.get("test_tempo", 1.0) * 1.1, 3))],
        input=txt.encode(), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
@@ -79,7 +83,7 @@ def make_voices(ep, script, voices, test):
     need = []
     for lid, who, txt in script:
         base = os.path.join(ep, "ton", f"voice_{lid}")
-        sig = f"{voices[who]['voice_id']}|{txt}"
+        sig = f"{voices[who]['voice_id']}|{voices[who].get('settings', {}).get('speed', 1.0)}|{txt}"
         if not test and not (os.path.exists(base + ".mp3") and os.path.exists(base + ".txt")
                              and open(base + ".txt").read() == sig):
             need.append((lid, who, txt))
@@ -106,7 +110,7 @@ def make_voices(ep, script, voices, test):
                 nxt = script[i + 1][2] if i + 1 < len(script) and script[i + 1][1] == who else ""
                 R.tts_eleven(txt, v["voice_id"], base + ".mp3", prev_text=prev, next_text=nxt,
                              settings=v.get("settings"))
-                open(base + ".txt", "w").write(f"{v['voice_id']}|{txt}")
+                open(base + ".txt", "w").write(f"{v['voice_id']}|{v.get('settings', {}).get('speed', 1.0)}|{txt}")
             y, tmap = K.clean_voice(R.ffmpeg_to_mono(base + ".mp3"))
             wt = R.eleven_word_timings(txt, json.load(open(base + ".mp3.json")), 0.0)
             words = ([[w, round(tmap(s), 3), round(max(tmap(e), tmap(s) + 0.05), 3)] for w, s, e in wt]
@@ -139,8 +143,50 @@ def main():
     print("1) Stimmen" + (" (TEST-Platzhalter)" if a.test else " (ElevenLabs)"))
     make_voices(ep, script, voices, a.test)
 
-    print("2) Folie + Zeiten bauen")
-    sh(["bash", os.path.join(HARP, "build.sh"), ep])
+    print("2) Folie + Zeiten bauen, jede Szene mindestens %.1f s (Pausen an Satzgrenzen)" % MIN_SZENE)
+    env = dict(os.environ, NODE_PATH="/opt/node22/lib/node_modules")
+    helper = os.path.join(HARP, "tools", "ton_helfer.js")
+    pz = os.path.join(ep, "ton", "pausen.json")
+    if os.path.exists(pz):
+        os.remove(pz)
+    pausen = {"vor_zeile": {}, "vor_wort": {}}
+    words_of = {lid: txt.split() for lid, _, txt in script}
+    for runde in range(4):
+        sh(["bash", os.path.join(HARP, "build.sh"), ep], stdout=subprocess.DEVNULL)
+        sz = json.loads(subprocess.run(["node", helper, "szenen", ep], check=True, capture_output=True, text=True,
+                                       env=env).stdout)
+        sc, neu, kurz = sz["scenes"], 0, []
+        for i, (t0, _) in enumerate(sc):
+            t1, anc = (sc[i + 1] if i + 1 < len(sc) else (sz["end"], None))
+            need = MIN_SZENE - (t1 - t0)
+            if need <= 0.02:
+                continue
+            if not anc:
+                kurz.append((i, round(t1 - t0, 2)))
+                continue
+            lid, word = anc
+            k = 0
+            if word:
+                k = next((j for j, w in enumerate(words_of[lid])
+                          if re.sub(r"[^\w']", "", w).lower().startswith(word.lower())), 0)
+            if k == 0:
+                pausen["vor_zeile"][lid] = round(min(PAUSE_MAX_ZEILE, pausen["vor_zeile"].get(lid, 0) + need), 3)
+            elif words_of[lid][k - 1][-1] in ".,!?:;":
+                d = pausen["vor_wort"].setdefault(lid, {})
+                d[str(k)] = round(min(PAUSE_MAX_WORT, d.get(str(k), 0) + need), 3)
+            else:   # mitten im Satz keine Pause (klingt unnatuerlich), Szene ist gewollt kurz
+                kurz.append((i, round(t1 - t0, 2)))
+                continue
+            neu += 1
+        old = json.load(open(pz)) if os.path.exists(pz) else None
+        if old == pausen:   # Obergrenze erreicht, nichts mehr zu tun
+            neu = 0
+        if not neu:
+            break
+        json.dump(pausen, open(pz, "w"), indent=1)
+        print(f"   Runde {runde + 1}: {neu} Szenen verlaengert")
+    if kurz:
+        print("   Bewusst kurz (Wechsel mitten im Satz): " + ", ".join(f"Szene {i + 1} {d}s" for i, d in kurz))
     timing = open(os.path.join(ep, "timing.js")).read()
     lines = json.loads(timing.split("window.LINES=", 1)[1].split(";\n", 1)[0])
     total = float(timing.split("window.TOTAL=", 1)[1].split(";", 1)[0])
@@ -150,8 +196,6 @@ def main():
         sys.exit(f"STOPP: Folge zu lang ({full:.1f}s > {MAX_LEN}s). Text kuerzen (Playbook: 60-80 s).")
 
     print("3) Soundeffekte aus der Animation")
-    env = dict(os.environ, NODE_PATH="/opt/node22/lib/node_modules")
-    helper = os.path.join(HARP, "tools", "ton_helfer.js")
     ev = json.loads(subprocess.run(["node", helper, "sfx", ep], check=True, capture_output=True, text=True,
                                    env=env).stdout)
     ev.sort()
@@ -167,7 +211,14 @@ def main():
     print(f"   {len(events)} Effekte: " + ", ".join(f"{k} {n}" for k, n in sorted(kinds.items())))
 
     print("4) Mischen (Stimme + Effekte, keine Musik)")
-    vo = [(l["s"], K_cache[l["id"]]) for l in lines]
+    vo = []
+    for l in lines:   # Zeile an den Pausen-Stellen teilen (cut = [Stelle im Clip, Pause])
+        y, pos, extra = K_cache[l["id"]], 0, 0.0
+        for c_at, c_p in l.get("cut", []):
+            i = int(c_at * SR)
+            vo.append((l["s"] + pos / SR + extra, y[pos:i]))
+            pos, extra = i, extra + c_p
+        vo.append((l["s"] + pos / SR + extra, y[pos:]))
     wav = os.path.join(ep, "ton", "mix.wav")
     K.build_audio(total, vo, events, wav)
 

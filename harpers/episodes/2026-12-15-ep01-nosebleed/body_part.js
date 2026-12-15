@@ -72,7 +72,7 @@ slide(at('a2b'), 'set', `${title('ZOE FEELS', 'SCARED', '#7a3cff')}
 
 // 6 Dad panisch + Erinnerung an seine Mutter
 { const cx = 760, s = .9, [hx, hy] = P('dad', cx, F, s, 40, 200);
-slide(at('a2b', 'Dad'), 'set', `${title('DAD', 'PANICS', '#ff8a00')}
+slide(at('a2b', 'And'), 'set', `${title('DAD', 'PANICS', '#ff8a00')}
   ${ch('dad', { mood: 'worried', L: [70, 170], R: [330, 170] }, cx, F, s, 'd1')}
   ${thought('MOM ALWAYS SAID:<br>"HEAD BACK!"', 30, 640, 470, 'MEMORY', 340, 'th mem')}
   ${meter('PANIC', 60, 1180, 'mp')}<div class="heart hd2" style="left:150px;top:960px">&#10084;</div><div class="fx"></div>
@@ -110,7 +110,7 @@ slide(at('a4'), 'set grey', `${HB}
   }, 'cut');
 
 // 9 Blut laeuft in den Magen (KI-Querschnitt, Kopf nach hinten)
-slide(at('a4', 'blood'), 'inside', `${inside(IMG.sag, `<path class="pulse0" d="M640 740 Q560 760 500 820 Q470 900 490 1000 Q510 1150 560 1330 Q585 1420 600 1500" stroke="#ff0022" stroke-width="22" fill="none" stroke-linecap="round" opacity=".85"/>
+slide(at('a4', 'Now'), 'inside', `${inside(IMG.sag, `<path class="pulse0" d="M640 740 Q560 760 500 820 Q470 900 490 1000 Q510 1150 560 1330 Q585 1420 600 1500" stroke="#ff0022" stroke-width="22" fill="none" stroke-linecap="round" opacity=".85"/>
   <path class="pulse" d="M640 740 Q560 760 500 820 Q470 900 490 1000 Q510 1150 560 1330 Q585 1420 600 1500" stroke="#ffd0d6" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="30 90"/>
   <path class="ar" d="M600 1480 L560 1430 M600 1480 L640 1430" stroke="#ff0022" stroke-width="16" stroke-linecap="round"/>`)}
   ${title('BLOOD RUNS', 'DOWN THE THROAT', '#ff2a3d')}
@@ -126,7 +126,7 @@ slide(at('a4', 'blood'), 'inside', `${inside(IMG.sag, `<path class="pulse0" d="M
 
 // 9b KI: Speiseroehre + Magen, Blut laeuft hinunter und sammelt sich im Magen (kurz)
 const STOM = 'M440 1000 Q400 1080 430 1180 Q480 1360 650 1380 Q800 1390 840 1280 Q870 1180 800 1120 Q760 1090 720 1120 Q680 1160 620 1120 Q560 1060 540 1000 Z';
-slide(at('a4', 'into'), 'inside', `${inside(IMG.sto, `<defs><clipPath id="stc"><path d="${STOM}"/></clipPath></defs>
+slide(at('a4', 'It'), 'inside', `${inside(IMG.sto, `<defs><clipPath id="stc"><path d="${STOM}"/></clipPath></defs>
   <g clip-path="url(#stc)"><rect class="pool" x="380" y="1400" width="520" height="420" fill="#c4001c" opacity=".8"/></g>
   <path class="trk" d="M470 540 Q480 800 470 1020 Q470 1100 520 1200" stroke="#e0001f" stroke-width="18" fill="none" stroke-linecap="round" opacity=".9"/><g class="bl"></g>`)}
   ${title('AND STRAIGHT', 'INTO THE STOMACH', '#ff2a3d')}
@@ -145,7 +145,7 @@ slide(at('a4', 'into'), 'inside', `${inside(IMG.sto, `<defs><clipPath id="stc"><
   }, 'cut', false);
 
 // 10 Uebelkeit
-slide(at('a4', 'make'), 'set green', `${title('THAT CAN MAKE HER', 'THROW UP', '#7a3cff')}
+slide(at('a4', 'And'), 'set green', `${title('THAT CAN MAKE HER', 'THROW UP', '#7a3cff')}
   ${ch('zoe', { mood: 'pain', L: [150, 560], R: [250, 580] }, 540, F, 1.0, 'z1')}<div class="swirl abs" style="left:440px;top:640px;width:200px;height:200px;border-radius:50%;border:14px dashed #1f7a3a;z-index:9"></div>`,
   (el, t, d) => {
     pop(el.querySelector('.title'), t, { x: 300 });

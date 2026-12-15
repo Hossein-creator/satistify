@@ -28,5 +28,6 @@ for (let t = 1.3; t < END; t += 2.7 + rnd() * 1.4) {
   tl.to(eyes, { scaleY: 1, duration: .07 }, t + .09);
 }
 tl.to({}, { duration: .01 }, END - .01);
+window.SCENES = (typeof SL !== 'undefined' ? SL : []).map(s => [Math.round(s.t * 1000) / 1000, ATK[s.t.toFixed(3)] || null]); window.SCENE_END = END;
 window.__timelines = window.__timelines || {}; window.__timelines['root'] = tl;
 })();

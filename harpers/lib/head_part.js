@@ -21,10 +21,11 @@ function title(t1, t2, col = '#2ee66b', fg = '#fff') {
   const fs = t2.length <= 11 ? 132 : t2.length <= 15 ? 108 : 88;
   return `<div class="title"><span class="t1">${t1}</span><span class="t2" style="background:${col};color:${fg};font-size:${fs}px;${fg === '#111' ? '-webkit-text-stroke:0;text-shadow:none;box-shadow:9px 9px 0 #111' : ''}">${t2}</span></div>`;
 }
+const ATK = {}; // Zeit -> [Zeile, Wort]: damit tools/ton.py zu kurze Szenen findet und dort eine Pause einbaut
 function at(id, word) {
-  const l = L[id]; if (!word) return l.s;
+  const l = L[id]; if (!word) { ATK[l.s.toFixed(3)] = [id, null]; return l.s; }
   const w = l.w.find(x => x[0].replace(/[^\w']/g, '').toLowerCase().startsWith(word.toLowerCase()));
-  return w ? w[1] - 0.06 : l.s;
+  const r = w ? w[1] - 0.06 : l.s; ATK[r.toFixed(3)] = [id, w ? word : null]; return r;
 }
 const wordT = at;
 // ---- Soundeffekte: jedes Ereignis traegt sich hier ein, tools/ton.py mischt sie (Nutzer-Wunsch: jedes Ereignis ein Effekt) ----

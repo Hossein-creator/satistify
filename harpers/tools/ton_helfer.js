@@ -1,4 +1,5 @@
 // Hilfe fuer tools/ton.py (Playwright, wie shots.js):
+//   node ton_helfer.js szenen <folge>               -> Szenen-Anfaenge mit Anker [Zeile, Wort] (fuer Mindestlaenge)
 //   node ton_helfer.js sfx   <folge>                -> JSON-Liste der Soundeffekte (window.SFX) auf stdout
 //   node ton_helfer.js cover <folge> <t> <out.png>  -> Standbild bei Sekunde t ohne Untertitel/Badge (Cover)
 const { chromium } = require('playwright');
@@ -9,7 +10,9 @@ const sl = ms => new Promise(r => setTimeout(r, ms));
   const errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.goto('file://' + dir + '/index.html', { waitUntil: 'load' }); await sl(800);
   if (errs.length) { console.error('Seitenfehler: ' + errs.join(' | ')); process.exit(1); }
-  if (mode === 'sfx') {
+  if (mode === 'szenen') {
+    console.log(JSON.stringify(await p.evaluate(() => ({ scenes: window.SCENES || [], end: window.SCENE_END }))));
+  } else if (mode === 'sfx') {
     console.log(JSON.stringify(await p.evaluate(() => window.SFX || [])));
   } else if (mode === 'cover') {
     await p.evaluate(t => { window.__timelines.root.seek(t, false);
