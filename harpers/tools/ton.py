@@ -34,7 +34,9 @@ import render as R  # noqa: E402
 
 SR = R.SR
 MAX_LEN = 85.0
-MIN_SZENE = 2.4   # Nutzer 15.12.2026: Szenen nicht zu schnell wechseln
+MIN_SZENE = 2.4   # nur mit --szenen-pausen
+# Nutzer 15.12.2026 (echte Stimmen): KEINE Extra-Pausen einbauen, um kurze Szenen zu strecken.
+# Es bleiben nur die normalen Abstaende aus timing.py (GAP/GAP_WHO/ABSATZ). Alte Logik nur noch per --szenen-pausen.
 PAUSE_MAX_WORT = 0.9    # Pause mitten in einer Zeile (an Satzgrenze) hoechstens so lang
 PAUSE_MAX_ZEILE = 1.2   # zusaetzliche Pause vor einer Zeile hoechstens so lang
 TESTVOICES = os.path.join(HARP, "tools", ".testvoices")
@@ -130,6 +132,7 @@ def main():
     ap.add_argument("folge")
     ap.add_argument("--test", action="store_true", help="lokale Platzhalter-Stimme, Ergebnis NIE posten")
     ap.add_argument("--entwurf", action="store_true", help="schneller Render (draft) zum Ansehen")
+    ap.add_argument("--szenen-pausen", action="store_true", help="kurze Szenen mit Extra-Pausen strecken (Nutzer will das NICHT, 15.12.2026)")
     ap.add_argument("--nur-ton", action="store_true", help="Bild nicht neu rendern (output/video_stumm.mp4 nutzen)")
     a = ap.parse_args()
     ep = os.path.abspath(a.folge)
@@ -143,7 +146,8 @@ def main():
     print("1) Stimmen" + (" (TEST-Platzhalter)" if a.test else " (ElevenLabs)"))
     make_voices(ep, script, voices, a.test)
 
-    print("2) Folie + Zeiten bauen, jede Szene mindestens %.1f s (Pausen an Satzgrenzen)" % MIN_SZENE)
+    print("2) Folie + Zeiten bauen" + (", jede Szene mindestens %.1f s (Pausen an Satzgrenzen)" % MIN_SZENE
+                                       if a.szenen_pausen else ", ohne Extra-Pausen"))
     env = dict(os.environ, NODE_PATH="/opt/node22/lib/node_modules")
     helper = os.path.join(HARP, "tools", "ton_helfer.js")
     pz = os.path.join(ep, "ton", "pausen.json")
@@ -151,11 +155,13 @@ def main():
         os.remove(pz)
     pausen = {"vor_zeile": {}, "vor_wort": {}}
     words_of = {lid: txt.split() for lid, _, txt in script}
-    for runde in range(4):
+    for runde in range(4 if a.szenen_pausen else 1):
         sh(["bash", os.path.join(HARP, "build.sh"), ep], stdout=subprocess.DEVNULL)
         sz = json.loads(subprocess.run(["node", helper, "szenen", ep], check=True, capture_output=True, text=True,
                                        env=env).stdout)
         sc, neu, kurz = sz["scenes"], 0, []
+        if not a.szenen_pausen:
+            break
         for i, (t0, _) in enumerate(sc):
             t1, anc = (sc[i + 1] if i + 1 < len(sc) else (sz["end"], None))
             need = MIN_SZENE - (t1 - t0)
