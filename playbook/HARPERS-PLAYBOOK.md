@@ -79,13 +79,22 @@ Die Länge ist **höchstens 85 s inklusive Cover**, denn das Tool erlaubt nur 3�
 6. **Bauen und prüfen:**
    - `bash harpers/build.sh harpers/episodes/<folge>`
    - `node harpers/tools/shots.js $PWD/harpers/episodes/<folge> 1,5,10,... <ordner>` und danach `sheet.py` (`NODE_PATH=/opt/node22/lib/node_modules`). Die Standbilder ansehen.
-7. **Stimmen (ElevenLabs, noch zu bauen bei der ersten Folge mit Ton):**
-   - Pro Zeile `text-to-speech/<voice>/with-timestamps` (eleven_multilingual_v2) aufrufen und `K.clean_voice`-Regeln beachten.
-   - `timing.py --align` liest die echten Wortzeiten.
-   - Erst das Video ohne Ton rendern (`build.sh … final`), dann mit ffmpeg Stimmen und Soundeffekte darunterlegen.
-   - Cover 0,2 s am Anfang und 1 s am Ende (KOERPER-PLAYBOOK Regel 8). Die Lautstärke liegt bei etwa -14 LUFS.
-   - Wenn dieser Schritt das erste Mal klappt, das Skript als `harpers/tools/ton.py` speichern und hier eintragen.
-8. **Cover** `output/cover_9x16.jpg`: Standbild vom Hook mit großem Titel, dazu `thumbnail_16x9.jpg`. Dann `caption.txt` (caption_check READY, human_check PASS) und `upload.md`.
+7. **Ton und fertiges Video (seit 15.12.2026): `python3 harpers/tools/ton.py harpers/episodes/<folge>`**
+   - Stimmen pro Zeile über ElevenLabs `with-timestamps` (eleven_multilingual_v2), Stimmen aus `harpers/lib/stimmen.json`.
+     Nur Stimmen mit `"bestaetigt": true`. Sonst bricht das Skript ab, dann ein Body-Video statt der Folge machen.
+   - Prüft vorher das Guthaben. Reicht es nicht, bricht es ab: melden, nie eine andere Stimme.
+   - Schon bezahlte Zeilen liegen in `<folge>/ton/voice_<id>.mp3` und werden nicht neu bezahlt. Darum `ton/` mit committen.
+   - `K.clean_voice` entfernt Klicks und kürzt lange Pausen. Die echten Wortzeiten gehen nach `ton/align.json`, und `build.sh` nimmt sie automatisch (`timing.py --align`).
+   - **Soundeffekte automatisch:** Jede Bewegung aus `lib/head_part.js` trägt ihren Effekt in `window.SFX` ein.
+     Folienwechsel/Blitz = whoosh, pop = pop, Wackeln = hit, Figur kommt = step, Tropfen/Schweiß = drip, Herz = heartbeat, Anzeige steigt = rise, Linie = stretch, Blutstrom = bubble.
+     Eigene Effekte in `body_part.js` mit `sfx(t, 'art', lautstärke)`. Arten stehen in `video-studio/koerper.py` (`extra_sfx`) und `render.py` (`sfx`).
+   - Mischung wie Body From the Inside (`K.build_audio`): keine Musik, etwa -15 LUFS.
+   - Das Bild wird ohne Ton gerendert (`output/video_stumm.mp4`, Qualität looks). Danach wird das Cover angesetzt: 0,2 s am Anfang und 1 s am Ende.
+   - Das Cover ist das Standbild bei `cover_t` aus `<folge>/folge.json` (Standard 0,8 s, der Hook-Titel), ohne Untertitel und ohne Badge.
+   - Ergebnis: `output/video.mp4` und `output/cover_9x16.jpg`. Das Skript bricht ab, wenn die Folge länger als 85 s ist.
+   - Schalter: `--entwurf` rendert schnell (draft), `--nur-ton` rendert das Bild nicht neu. `--test` nimmt eine lokale Platzhalter-Stimme (piper, Modelle in `harpers/tools/.testvoices/`, nicht im Repo).
+     **Ein `--test`-Video wird NIE hochgeladen.** Es heißt `TEST_platzhalterstimme_NICHT_POSTEN.mp4`.
+8. **Cover** `output/cover_9x16.jpg` macht `ton.py`. Dann `caption.txt` (caption_check READY, human_check PASS) und `upload.md`.
 9. **Einplanen** wie in `DAILY-KOERPER.md` Schritt 8–9b. Die id ist `JJJJ-MM-TT-harpers-epNN-thema`.
 
 ## Stimmen

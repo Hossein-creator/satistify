@@ -12,3 +12,9 @@ episodes/*/slides.js
 episodes/*/.hyperframes/
 episodes/*/output/preview.mp4
 episodes/*/assets/ki_*_s[0-9]*.jpg
+tools/.testvoices/
+episodes/*/ton/test_*.wav
+episodes/*/ton/mix.wav
+episodes/*/ton/cover.png
+episodes/*/output/video_stumm.mp4
+episodes/*/output/TEST_*.mp4

@@ -27,21 +27,29 @@ function at(id, word) {
   return w ? w[1] - 0.06 : l.s;
 }
 const wordT = at;
+// ---- Soundeffekte: jedes Ereignis traegt sich hier ein, tools/ton.py mischt sie (Nutzer-Wunsch: jedes Ereignis ein Effekt) ----
+window.SFX = [];
+function sfx(t, kind, g = 1) { if (isFinite(t) && t >= 0) SFX.push([Math.round(t * 1000) / 1000, kind, g]); }
 function shake(el, t, amt = 26, n = 8) {
+  sfx(t, 'hit', .9);
   for (let i = 0; i < n; i++) tl.to(el, { x: (i % 2 ? -1 : 1) * amt * (1 - i / n), y: (rnd() - .5) * amt, duration: .04 }, t + i * .04);
   tl.to(el, { x: 0, y: 0, duration: .05 }, t + n * .04);
 }
 function flash(t, col = '#fff', o = .8) {
+  sfx(t, 'whoosh', .8);
   tl.set('#flash', { background: col }, t);
   tl.fromTo('#flash', { opacity: o }, { opacity: 0, duration: .25, immediateRender: false }, t);
 }
 function pop(sel, t, from = {}, dur = .45) {
+  sfx(t, 'pop', .7);
   tl.fromTo(sel, Object.assign({ scale: 0, opacity: 0 }, from), { scale: 1, opacity: 1, x: 0, y: 0, rotation: 0, duration: dur, ease: 'back.out(2.2)', immediateRender: false }, t);
 }
 function enter(sel, t, dx = 0, dy = 0) { // Figur laeuft/rutscht ins Bild (kein Zoom)
+  sfx(t, 'step', .6);
   tl.fromTo(sel, { x: dx, y: dy, opacity: 0 }, { x: 0, y: 0, opacity: 1, duration: .4, ease: 'power3.out', immediateRender: false }, t);
 }
 function draw(path, t, dur) {
+  sfx(t, 'stretch', .35);
   const len = path.getTotalLength(); gsap.set(path, { strokeDasharray: len, strokeDashoffset: len });
   tl.to(path, { strokeDashoffset: 0, duration: dur, ease: 'power1.inOut' }, t);
 }
@@ -68,19 +76,20 @@ function meter(label, x, y, cls, pct = 10, col = '') {
     <div class="bar"><div class="fill" style="width:${pct}%;${col ? 'background:' + col : ''}"></div></div></div>`;
 }
 function meterTo(m, t, from, to, dur = 1) {
+  sfx(t, 'rise', .5);
   tl.fromTo(m.querySelector('.fill'), { width: from + '%' }, { width: to + '%', duration: dur, ease: 'power2.out', immediateRender: false }, t);
   counter(m.querySelector('.pc'), t, from, to, dur, v => Math.round(v) + '%');
 }
 function sweat(box, t, x, y, n = 3, gap = .7) {
   for (let i = 0; i < n; i++) { const d = document.createElement('div'); d.className = 'sweat'; box.appendChild(d);
     tl.fromTo(d, { left: x + (i % 2) * 30, top: y, opacity: 0, scale: .4 }, { top: y + 140, opacity: 1, scale: 1, duration: .8, ease: 'power1.in', immediateRender: false }, t + i * gap);
-    tl.set(d, { opacity: 0 }, t + i * gap + .8); }
+    tl.set(d, { opacity: 0 }, t + i * gap + .8); sfx(t + i * gap + .7, 'drip', .4); }
 }
-function heartbeat(h, t, d, fast = .32) { tl.to(h, { scale: 1.3, duration: fast / 2, yoyo: true, repeat: Math.max(1, Math.floor(d / fast) * 2 - 1), ease: 'power1.inOut' }, t); }
+function heartbeat(h, t, d, fast = .32) { for (let k = 0; k < Math.max(1, Math.floor(d / (fast * 2.5))); k++) sfx(t + k * fast * 2.5, 'heartbeat', .6); tl.to(h, { scale: 1.3, duration: fast / 2, yoyo: true, repeat: Math.max(1, Math.floor(d / fast) * 2 - 1), ease: 'power1.inOut' }, t); }
 function dropFall(box, t, x, y, y2, n = 1, gap = .5) {
   for (let i = 0; i < n; i++) { const dr = document.createElement('div'); dr.className = 'drop'; box.appendChild(dr);
     tl.fromTo(dr, { left: x + (i % 3 - 1) * 10, top: y, scale: .4, opacity: 1 }, { top: y2, scale: 1, duration: .6, ease: 'power2.in', immediateRender: false }, t + i * gap);
-    tl.set(dr, { opacity: 0 }, t + i * gap + .6); }
+    tl.set(dr, { opacity: 0 }, t + i * gap + .6); sfx(t + i * gap + .55, 'drip', .5); }
 }
 // ---- Realistische Innenansicht: Bausteine ----
 const NS = 'http://www.w3.org/2000/svg';
@@ -103,6 +112,7 @@ function label(txt, x, y, lx, ly, cls = 'lb') { // Fachbeschriftung mit Linie zu
 function popLabel(el, cls, t) { pop(el.querySelector('.' + cls), t, { x: -60 }); tl.fromTo(el.querySelector('.' + cls + 'l'), { opacity: 0 }, { opacity: 1, duration: .3, immediateRender: false }, t); }
 // Blutstrom: Koerperchen laufen in einem Band von links nach rechts (seek-sicher)
 function bloodFlow(el, t, d, y0, y1, n = 22, speed = 260, cls = 'flow') {
+  sfx(t, 'bubble', .35);
   const g = el.querySelector('.' + cls); const items = [];
   for (let i = 0; i < n; i++) {
     const isP = i % 6 === 5; const x0 = rnd() * 1200, y = y0 + rnd() * (y1 - y0), r = 20 + rnd() * 10;

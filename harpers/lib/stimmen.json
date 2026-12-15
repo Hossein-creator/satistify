@@ -1,0 +1,13 @@
+{
+  "_info": "Stimmen der Harpers. Nur Stimmen mit \"bestaetigt\": true duerfen fuer echte Videos benutzt werden (Nutzer-Regel: nie Stimme wechseln ohne Rueckfrage). \"test\" = lokale Platzhalter-Stimme (piper), NUR fuer Testvideos, nie posten.",
+  "liam": {"name": "Liam", "voice_id": "TX3LPaxmHKxFdv7VOQHJ", "bestaetigt": true, "seit": "10.12.2026",
+           "settings": {"stability": 0.5, "similarity_boost": 0.75, "style": 0.25}, "test": "en_US-ryan-medium", "test_tempo": 0.95},
+  "zoe":  {"name": "Jessica", "voice_id": "cgSgspJ2msm6clMCkdW9", "bestaetigt": false, "seit": "Vorschlag 15.12.2026",
+           "settings": {"stability": 0.4, "similarity_boost": 0.75, "style": 0.45}, "test": "en_US-amy-medium", "test_tempo": 0.9},
+  "max":  {"name": "Will", "voice_id": "bIHbv24MWmeRgasZH58o", "bestaetigt": false, "seit": "Vorschlag 15.12.2026",
+           "settings": {"stability": 0.45, "similarity_boost": 0.75, "style": 0.35}, "test": "en_US-ryan-medium", "test_tempo": 0.85},
+  "dad":  {"name": "Chris", "voice_id": "iP95p4xoKVk53GoZ742B", "bestaetigt": false, "seit": "Vorschlag 15.12.2026",
+           "settings": {"stability": 0.4, "similarity_boost": 0.75, "style": 0.45}, "test": "en_US-ryan-medium", "test_tempo": 1.0},
+  "mom":  {"name": "Sarah", "voice_id": "EXAVITQu4vr4xnSDxMaL", "bestaetigt": false, "seit": "Vorschlag 15.12.2026",
+           "settings": {"stability": 0.45, "similarity_boost": 0.75, "style": 0.35}, "test": "en_US-amy-medium", "test_tempo": 1.0}
+}
