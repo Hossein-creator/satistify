@@ -380,6 +380,22 @@ def overlay_zoom(d, t, z):
         d.line([(sx - 70, sy - 150), (sx + 70, sy - 150)], fill=col + (int(a * 0.7),), width=4)
         K.text_stroke(d, (sx, sy - 185), "2 FANGS", font(MONO, 40), col + (a,), 4, "mm")
         tx, ty = min(sx + 200, K.SAFE_RIGHT - 160), sy + 150
+    elif style == "ring":                     # Ring aus Stichpunkten + kreisender Pfeil (Feuerameise, 17.12.2026)
+        g = ease_out(clamp(tz / 0.4))
+        R = 130
+        for k in range(8):
+            if k / 8 > g:
+                break
+            ang = k * math.pi / 4 - math.pi / 2
+            px, py = sx + R * math.cos(ang), sy + R * math.sin(ang)
+            d.ellipse([px - 14, py - 14, px + 14, py + 14], fill=(200, 20, 30, a))
+            d.ellipse([px - 26, py - 26, px + 26, py + 26], outline=col + (int(a * 0.6),), width=4)
+        ang = t * 4.0
+        d.arc([sx - R - 40, sy - R - 40, sx + R + 40, sy + R + 40], math.degrees(ang), math.degrees(ang) + 70, fill=col + (a,), width=9)
+        hx, hy = sx + (R + 40) * math.cos(ang + 1.22), sy + (R + 40) * math.sin(ang + 1.22)
+        d.ellipse([hx - 14, hy - 14, hx + 14, hy + 14], fill=col + (a,))
+        K.text_stroke(d, (sx, sy - R - 90), "RING OF STINGS", font(MONO, 40), col + (a,), 4, "mm")
+        tx, ty = min(sx + 200, K.SAFE_RIGHT - 160), sy + 150
     else:                                   # thermal / brackets: Sucher-Ecken + Kreis
         K.draw_brackets(d, sx, sy, 300, 190, col + (int(a * (0.75 + 0.25 * math.sin(t * 22))),), L=40, wd=7)
         if style == "thermal":

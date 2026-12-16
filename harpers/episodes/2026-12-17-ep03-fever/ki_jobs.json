@@ -1,0 +1,6 @@
+{
+ "brain": ["tpl/brain.png", "professional medical illustration, sagittal cross section of a child's head, side view, pink brain with folds, the small hypothalamus deep at the base of the brain glowing bright orange like a thermostat, brain stem, realistic 3d medical render, anatomy textbook style, dark navy background, sharp, high detail", 0.74],
+ "immune": ["tpl/immune.png", "medical 3d render, inside a blood vessel, many red blood cells, large white immune cells attacking green spiky virus particles, glossy wet tissue, vessel walls, educational anatomy illustration, cinematic lighting, dark background, sharp, high detail", 0.72],
+ "thermal": ["tpl/thermal.png", "thermal camera image, infrared heat map of a child's bed with a big pile of thick blankets, the area under the blankets glowing white yellow and red hot, the cool room in dark blue and purple, flir thermal imaging style, sharp, high detail", 0.7],
+ "muscle": ["tpl/muscle.png", "medical 3d render, close up of skeletal muscle fibers, red striated muscle bundles, glowing orange warm heat between the fibers, educational anatomy illustration, dark background, sharp, high detail", 0.72]
+}

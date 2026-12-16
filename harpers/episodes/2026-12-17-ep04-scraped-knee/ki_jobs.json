@@ -1,0 +1,6 @@
+{
+ "graze": ["tpl/graze.png", "professional medical illustration, cross section of a scraped knee graze, the thin top epidermis layer scraped away in the middle, raw red bleeding dermis exposed, small grey gravel and dirt particles stuck in the wound, pink dermis with collagen fibers, red artery and blue vein, yellow fat lobules at the bottom, realistic 3d medical render, anatomy textbook style, dark background, sharp, high detail", 0.72],
+ "peroxide": ["tpl/peroxide.png", "medical 3d render, cross section of a skin graze covered in white foaming bubbles of hydrogen peroxide, fizzing foam on top of raw red tissue, damaged pale cells at the wound surface, pink dermis, yellow fat at the bottom, dark background, educational anatomy illustration, sharp, high detail", 0.7],
+ "heal": ["tpl/heal.png", "medical 3d render, cross section of a healing skin graze under a clear moist bandage film, new pink skin cells creeping in from both edges across the wound, moist shiny surface, pink dermis, yellow fat at the bottom, dark background, educational anatomy illustration, sharp, high detail", 0.7],
+ "rinse": ["tpl/rinse.png", "photo of a teenage boy's knee with dark brown skin and a small red graze, gently rinsed by a stream of cool clear tap water from a chrome faucet, water droplets, bright bathroom light, realistic photography, sharp, high detail", 0.72]
+}
