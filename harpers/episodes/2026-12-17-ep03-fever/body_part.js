@@ -161,7 +161,7 @@ slide(at('b1'), 'set', `<div class="rings"></div>${title('DR. LIAM:', "LET'S ZOO
 // 12 KI Blutgefaess: Keime drin, Immunzellen schlagen Alarm (Titelwechsel bei "Her")
 slide(at('b2'), 'inside', `${inside(IMG.imm, `<g class="alarm"></g>`)}
   ${title('GERMS GOT IN', 'IMMUNE ALARM!', '#ff2a3d')}
-  ${label('GERMS', 640, 520, 800, 760, 'lv')}${label('IMMUNE CELL', 40, 1380, 300, 1120, 'li')}
+  ${label('GERMS', 640, 520, 800, 760, 'lv')}${label('IMMUNE CELL', 40, 1180, 280, 880, 'li')}
   ${ch('liam', { mood: 'worried', R: [380, 200] }, 950, 1300, .24, 'ml')}<div class="zoomtag">X500</div>`,
   (el, t, d) => {
     pop(el.querySelector('.title'), t, { y: -200 });
@@ -169,8 +169,8 @@ slide(at('b2'), 'inside', `${inside(IMG.imm, `<g class="alarm"></g>`)}
     popLabel(el, 'lv', t + .5); pop(el.querySelector('.ml'), t + .3, { y: 100 });
     const h = wordT('b2', 'Her'); popLabel(el, 'li', h);
     const g = el.querySelector('.alarm');
-    for (let i = 0; i < 4; i++) { g.insertAdjacentHTML('beforeend', `<circle cx="300" cy="1120" r="60" fill="none" stroke="#ff2a3d" stroke-width="10"/>`);
-      tl.fromTo(g.lastElementChild, { scale: 1, opacity: 1, svgOrigin: '300 1120' }, { scale: 6, opacity: 0, duration: .8, immediateRender: false }, h + .1 + i * .3); }
+    for (let i = 0; i < 4; i++) { g.insertAdjacentHTML('beforeend', `<circle cx="280" cy="860" r="60" fill="none" stroke="#ff2a3d" stroke-width="10"/>`);
+      tl.fromTo(g.lastElementChild, { scale: 1, opacity: 1, svgOrigin: '280 860' }, { scale: 6, opacity: 0, duration: .8, immediateRender: false }, h + .1 + i * .3); }
     flash(h, '#ff2a3d', .5); sfx(h + .1, 'zap', .6); depth(el, t, d);
   }, 'wipe', false);
 
