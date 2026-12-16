@@ -87,6 +87,7 @@ Die Länge ist **höchstens 85 s inklusive Cover**, denn das Tool erlaubt nur 3�
 5. **Folien** in `body_part.js`. Ein neues Thema bekommt neue Bewegungen, die Bausteine aus `lib/head_part.js` können weiter benutzt werden.
    - Die Zeiten hängen an Wörtern: `at('a4','into')`.
    - Beschriftungs-IDs dürfen keine CSS-Klassen ergeben. Zum Beispiel wurde aus `'lb'` die Klasse `lbl`, und das Bild war schwarz.
+   - **Filter immer mit `tl.fromTo`** und Startwert (z. B. `{ filter: 'brightness(1) saturate(1)' }`, `immediateRender: false`). Ein `tl.to(..., { filter: ... })` ohne Startwert beginnt bei `brightness(0)`: das KI-Bild bleibt fast schwarz (Ep 3 und Ep 4, 16.12.2026).
 6. **Bauen und prüfen:**
    - `bash harpers/build.sh harpers/episodes/<folge>`
    - `node harpers/tools/shots.js $PWD/harpers/episodes/<folge> 1,5,10,... <ordner>` und danach `sheet.py` (`NODE_PATH=/opt/node22/lib/node_modules`). Die Standbilder ansehen.
@@ -119,7 +120,7 @@ Die Länge ist **höchstens 85 s inklusive Cover**, denn das Tool erlaubt nur 3�
 - Bee sting (A aus Ep 1)
 - ~~Burned hand (Ep 2)~~
 - Splinter
-- Scraped knee
+- ~~Scraped knee (Ep 4)~~
 - Bitten tongue
 - Brain freeze
 - Hiccups
@@ -132,7 +133,7 @@ Die Länge ist **höchstens 85 s inklusive Cover**, denn das Tool erlaubt nur 3�
 - Bump on the head
 - Choking on water (nur harmlos, kein Erste-Hilfe-Ersatz)
 - Food too spicy
-- Fever
+- ~~Fever (Ep 3)~~
 - Muscle cramp
 - Pins and needles
 - Allergic sneeze

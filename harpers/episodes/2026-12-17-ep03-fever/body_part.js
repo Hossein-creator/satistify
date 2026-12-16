@@ -138,7 +138,7 @@ slide(at('a4', 'So'), 'inside', `${inside(IMG.th)}
   ${title('HER TEMPERATURE', 'CLIMBS HIGHER', '#ff2a3d')}${THERMO(390, 1000, 'thm', '39.4')}`,
   (el, t, d) => {
     pop(el.querySelector('.title'), t, { x: 300 });
-    tl.to(el.querySelector('.kibg'), { filter: 'brightness(1.35) saturate(1.4)', duration: d, ease: 'none' }, t);
+    tl.fromTo(el.querySelector('.kibg'), { filter: 'brightness(1) saturate(1)' }, { filter: 'brightness(1.35) saturate(1.4)', duration: d, ease: 'none', immediateRender: false }, t);
     pop(el.querySelector('.thm'), t + .2, { y: 300 }); thermoTo(el, 'thm', t + .3, 39.4, 40.1, d - .5);
     tl.to(el.querySelector('.thm'), { scale: 1.08, duration: .25, yoyo: true, repeat: Math.floor(d / .25) }, t + .3);
   }, 'cut', false);
@@ -204,7 +204,7 @@ slide(at('b3', 'It'), 'inside', `${inside(IMG.imm)}<div class="abs heatov" style
     tl.to(el.querySelector('.heatov'), { opacity: 1, duration: 1.2 }, t + .4);
     const b = wordT('b3', 'because');
     tl.to(t1, { opacity: 0, duration: .15 }, b); tl.set(w2, { opacity: 1 }, b); pop(w2, b, { y: -150 }, .3);
-    tl.to(el.querySelector('.kibg'), { filter: 'saturate(.5) brightness(.8)', duration: .6 }, b);
+    tl.fromTo(el.querySelector('.kibg'), { filter: 'saturate(1) brightness(1)' }, { filter: 'saturate(.5) brightness(.8)', duration: .6, immediateRender: false }, b);
     tl.set(el.querySelector('.gx'), { opacity: 1 }, b + .3); pop(el.querySelector('.gx'), b + .3, { scale: 3 }); depth(el, t, d);
   }, 'cut', false);
 

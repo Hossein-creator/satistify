@@ -129,7 +129,7 @@ slide(at('a4', 'Those'), 'inside', `${inside(IMG.per, `<g class="bub"></g>`)}
       g.insertAdjacentHTML('beforeend', `<circle cx="${x}" cy="${y}" r="${10 + rnd() * 16}" fill="#ffffffcc" stroke="#cfe0e8" stroke-width="3"/>`);
       tl.fromTo(g.lastElementChild, { y: 0, opacity: 1 }, { y: -160, opacity: 0, duration: .9, repeat: Math.floor(d / .9), ease: 'power1.out', immediateRender: false }, t + .2 + i * .06); }
     popLabel(el, 'l1', t + .2); popLabel(el, 'l2', t + .6);
-    tl.to(el.querySelector('.kibg'), { filter: 'saturate(.6) brightness(.85)', duration: d, ease: 'none' }, t + .5);
+    tl.fromTo(el.querySelector('.kibg'), { filter: 'saturate(1) brightness(1)' }, { filter: 'saturate(.6) brightness(.85)', duration: d, ease: 'none', immediateRender: false }, t + .5);
   }, 'wipe');
 
 // 10 Heilt langsamer
