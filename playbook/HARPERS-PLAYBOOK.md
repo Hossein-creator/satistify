@@ -117,7 +117,7 @@ Die Länge ist **höchstens 85 s inklusive Cover**, denn das Tool erlaubt nur 3�
 ## Themen-Vorrat (abhaken)
 - ~~Nosebleed (Ep 1)~~
 - Bee sting (A aus Ep 1)
-- Burned hand (B aus Ep 1)
+- ~~Burned hand (Ep 2)~~
 - Splinter
 - Scraped knee
 - Bitten tongue
