@@ -68,12 +68,12 @@ SUBS = {
 }
 HP = [("grab", 84), ("circle", 70), ("burn", 52), ("pustule", 48), ("heil", 100)]
 LABELS = [
-    ("grab", 0.1, None, (CX - 330, 560), "JAWS", "GRIP THE SKIN"),
-    ("grab", 0.55, None, (CX + 250, 1250), "STINGER", "VENOM IN"),
+    ("grab", 0.1, None, (CX - 330, 650), "JAWS", "GRIP THE SKIN"),
+    ("grab", 0.55, None, (CX + 250, 1180), "STINGER", "VENOM IN"),
     ("burn", 0.15, None, (CX + 250, 1200), "DEAD CELLS", "TURN GREY"),
-    ("burn", 0.55, None, (CX - 330, 1500), "PAIN NERVE", "BURNING!"),
-    ("pustule", 0.2, None, (CX + 260, 560), "PUSTULE", "WHITE BUMP"),
-    ("pustule", 0.6, None, (CX - 330, 1250), "NO GERMS", "JUST DEAD CELLS"),
+    ("burn", 0.55, None, (CX - 330, 1560), "PAIN NERVE", "BURNING!"),
+    ("pustule", 0.2, None, (CX + 260, 720), "PUSTULE", "WHITE BUMP"),
+    ("pustule", 0.6, None, (CX - 330, 1180), "NO GERMS", "JUST DEAD CELLS"),
 ]
 ORDER = ["hook", "zoom", "grab", "circle", "burn", "pustule", "heil", "tip", "ask", "loop"]
 META = {
@@ -383,11 +383,11 @@ def overlay_cut(d, t):
     ang = ring_angle(q)
     if q > 0.3:
         a0 = -math.pi / 2 + math.pi
-        K.draw_label(d, 540 + 230 * math.cos(a0), 1020 + 230 * math.sin(a0), 760, 1420, "NEW STING", "EVERY STOP",
+        K.draw_label(d, 540 + 230 * math.cos(a0), 1020 + 230 * math.sin(a0), 850, 1225, "NEW STING", "EVERY STOP",
                      clamp((q - 0.3) / 0.2))
     s = ease_out(clamp((q - 0.55) / 0.12))
     if s > 0:
-        K.text_stroke(d, (540, 1560), "AGAIN AND AGAIN!", font(ANTON, int(60 + 26 * s)), C_YEL + (255,), 8, "mm",
+        K.text_stroke(d, (540, 1650), "AGAIN AND AGAIN!", font(ANTON, int(60 + 26 * s)), C_YEL + (255,), 8, "mm",
                       sc=(40, 20, 10))
 
 
