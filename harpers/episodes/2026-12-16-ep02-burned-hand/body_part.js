@@ -163,7 +163,7 @@ slide(at('b2'), 'inside', `${inside(IMG.skin, `<g class="lay"><rect class="r1" x
 // 13 KI: Verbrennung bis Schicht 2 -> Blase
 slide(at('b2', 'This'), 'inside', `${inside(IMG.bli)}
   ${title('BURN IN LAYER 2', 'A BLISTER FORMS', '#ff2a3d')}
-  ${label('BLISTER FLUID', 640, 300, 560, 450, 'lf')}${label('RED, SORE DERMIS', 40, 1050, 400, 900, 'ld')}<div class="zoomtag">X100</div>`,
+  ${label('BLISTER FLUID', 700, 640, 600, 540, 'lf')}${label('RED, SORE DERMIS', 40, 1050, 400, 900, 'ld')}<div class="zoomtag">X100</div>`,
   (el, t, d) => {
     pop(el.querySelector('.title'), t, { x: -300 });
     tl.fromTo(el.querySelector('.kibg'), { scaleY: .9, transformOrigin: '50% 60%' }, { scaleY: 1, duration: 1, ease: 'back.out(1.6)', immediateRender: false }, t);
