@@ -113,6 +113,8 @@ Die Länge ist **höchstens 85 s inklusive Cover**, denn das Tool erlaubt nur 3�
 - **Dr. Liam:** ElevenLabs Liam (TX3LPaxmHKxFdv7VOQHJ). Diese Stimme ist fest.
 - **Familie (vom Nutzer bestätigt am 15.12.2026):** Zoe = Jessica, Max = Will, Dad = Chris, Mom = Sarah (IDs in `harpers/lib/stimmen.json`).
   Stimmen nie ohne Rückfrage wechseln.
+- KI-Bilder: Prompt im Stil „medical 3d render … dark background“ (Ep6) wirkt deutlich realistischer als „professional medical illustration“ (Ep4/Ep5, eher flach). Bevorzugen.
+- `pop()` blendet ein Element erst bei seiner Zeit ein, vorher ist es schon sichtbar. Elemente, die später in einer Folie erscheinen, am Folienstart mit `tl.set(el, {opacity: 0}, t)` verstecken.
 - Verbrauch: Eine Folge braucht etwa 1100 Zeichen. Pro Tag sind das 2 Folgen plus 1 Body-Video, also etwa 2750 Zeichen. Im Monat ergibt das etwa 85.000 Zeichen.
 
 ## Themen-Vorrat (abhaken)
@@ -129,12 +131,12 @@ Die Länge ist **höchstens 85 s inklusive Cover**, denn das Tool erlaubt nur 3�
 - Wasp sting
 - Tick bite
 - Stinging nettle
-- Stubbed toe
+- ~~Stubbed toe (Ep 5)~~
 - Bump on the head
 - Choking on water (nur harmlos, kein Erste-Hilfe-Ersatz)
 - Food too spicy
 - ~~Fever (Ep 3)~~
-- Muscle cramp
+- ~~Muscle cramp (Ep 6)~~
 - Pins and needles
 - Allergic sneeze
 - Blister from new shoes
