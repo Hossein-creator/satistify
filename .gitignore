@@ -9,3 +9,4 @@ videos/*/output/video_phonk.mp4
 # Fertige Videos liegen im Repo waswirklich-videos (nicht hier, Repo bleibt klein)
 videos/*/output/*.mp4
 harpers/episodes/*/output/work-*/
+harpers/episodes/*/output/.*hf-transaction*/
