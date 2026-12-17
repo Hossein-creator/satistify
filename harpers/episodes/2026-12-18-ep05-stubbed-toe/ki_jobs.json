@@ -1,0 +1,6 @@
+{
+ "nerves": ["tpl/nerves.png", "professional medical illustration, longitudinal cross section of a human toe, white toe bone in the middle, one thick nerve fiber glowing bright yellow and one thin nerve fiber glowing red running along the toe, pink soft tissue and skin, electric nerve signals, realistic 3d medical render, anatomy textbook style, dark background, sharp, high detail", 0.7],
+ "xray": ["tpl/xray.png", "medical x-ray radiograph of a human foot seen from above, white toe bones, small thin hairline fracture crack in the little toe bone, dark blue black background, realistic radiology image, sharp, high detail", 0.66],
+ "ice": ["tpl/ice.png", "photo of a man's bare foot with light skin resting raised on a blue cushion on a sofa, a blue ice pack wrapped in a white towel on the toes, cozy living room, warm light, realistic photography, sharp, high detail", 0.72],
+ "swell": ["tpl/swell.png", "medical 3d render, cross section of bruised swollen skin under a red hot water bottle, heat glow on top, dilated blood vessels leaking dark red blood and fluid into the pink tissue, swelling, yellow fat at the bottom, dark background, educational anatomy illustration, sharp, high detail", 0.72]
+}

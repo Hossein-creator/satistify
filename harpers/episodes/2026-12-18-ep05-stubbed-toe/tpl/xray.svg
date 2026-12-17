@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"><rect width="1080" height="1920" fill="#05080c"/>
+<path d="M220 1900 Q200 1300 300 1000 Q420 700 560 520 Q700 700 820 1000 Q900 1300 880 1900Z" fill="#2a3640"/>
+<g fill="#dfe8ee">
+<rect x="330" y="1100" width="70" height="700" rx="30"/><rect x="430" y="1080" width="70" height="720" rx="30"/><rect x="530" y="1080" width="70" height="720" rx="30"/><rect x="630" y="1100" width="70" height="700" rx="30"/><rect x="720" y="1150" width="70" height="650" rx="30"/>
+<rect x="330" y="780" width="70" height="290" rx="30"/><rect x="430" y="720" width="70" height="330" rx="30"/><rect x="530" y="700" width="70" height="350" rx="30"/><rect x="630" y="740" width="70" height="330" rx="30"/><rect x="720" y="820" width="70" height="300" rx="30"/>
+<rect x="335" y="620" width="60" height="140" rx="26"/><rect x="435" y="560" width="60" height="140" rx="26"/><rect x="535" y="540" width="60" height="140" rx="26"/><rect x="635" y="580" width="60" height="140" rx="26"/><rect x="725" y="680" width="60" height="120" rx="26"/></g>
+<path d="M722 900 L760 930 L740 960 L790 990" stroke="#05080c" stroke-width="9" fill="none"/></svg>

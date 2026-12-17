@@ -1,0 +1,5 @@
+{
+ "cramp": ["tpl/cramp.png", "professional medical illustration, close up of human calf muscle fibers tightly contracted and bunched together in a cramp, red striated muscle fiber bundles, a yellow motor nerve branching into the muscle with bright glowing electric signals, realistic 3d medical render, anatomy textbook style, dark background, sharp, high detail", 0.7],
+ "tendon": ["tpl/tendon.png", "medical 3d render of a human calf muscle joining the white achilles tendon, a small glowing blue sensor at the muscle tendon junction, a yellow nerve fiber, red striated muscle, educational anatomy illustration, dark background, sharp, high detail", 0.7],
+ "banana": ["tpl/banana.png", "medical 3d render cross section of a human stomach with chewed banana pieces inside, pink stomach wall with folds, small intestine leaving at the bottom, educational anatomy illustration, dark background, sharp, high detail", 0.7]
+}

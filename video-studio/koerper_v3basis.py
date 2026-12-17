@@ -396,6 +396,19 @@ def overlay_zoom(d, t, z):
         d.ellipse([hx - 14, hy - 14, hx + 14, hy + 14], fill=col + (a,))
         K.text_stroke(d, (sx, sy - R - 90), "RING OF STINGS", font(MONO, 40), col + (a,), 4, "mm")
         tx, ty = min(sx + 200, K.SAFE_RIGHT - 160), sy + 150
+    elif style == "jaws3":                    # 3 Kiefer im Y + Zahnreihen (Blutegel, 18.12.2026)
+        g = ease_out(clamp(tz / 0.4))
+        R = 120
+        d.ellipse([sx - R - 20, sy - R - 20, sx + R + 20, sy + R + 20], outline=col + (int(a * 0.8),), width=8)
+        for k in range(3):
+            ang = -math.pi / 2 + k * 2 * math.pi / 3 + 0.15 * math.sin(t * 18 + k)
+            L = R * g
+            d.line([(sx, sy), (sx + L * math.cos(ang), sy + L * math.sin(ang))], fill=(200, 20, 30, a), width=12)
+            for z in range(5):
+                zx, zy = sx + (20 + z * 20) * g * math.cos(ang), sy + (20 + z * 20) * g * math.sin(ang)
+                d.ellipse([zx - 6, zy - 6, zx + 6, zy + 6], fill=(255, 255, 255, a))
+        K.text_stroke(d, (sx, sy - R - 80), "3 JAWS", font(MONO, 40), col + (a,), 4, "mm")
+        tx, ty = min(sx + 200, K.SAFE_RIGHT - 160), sy + 150
     else:                                   # thermal / brackets: Sucher-Ecken + Kreis
         K.draw_brackets(d, sx, sy, 300, 190, col + (int(a * (0.75 + 0.25 * math.sin(t * 22))),), L=40, wd=7)
         if style == "thermal":
