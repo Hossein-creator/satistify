@@ -72,7 +72,7 @@ slide(at('a2'), 'set red', `${title('OW!', "IT'S STUCK!", '#ff2a3d')}
 slide(at('a2b'), 'set', `${title('HER CALF IS', 'ROCK HARD', '#ff2a3d')}<div class="w2">${title('ZOE: SCARED', 'DAD: PANICS', '#ff5a4a')}</div>
   ${ch('zoe', { mood: 'pain', L: [40, 700], R: [360, 700] }, cz, F, S, 'z1')}${CALF('zoe', cz, S)}
   ${ch('dad', { mood: 'shock', L: [20, 60], R: [380, 60] }, cd, F, S, 'd1')}
-  <div class="abs rk" style="left:${P('zoe', cz, F, S, 241, 770)[0] + 50}px;top:${P('zoe', cz, F, S, 241, 770)[1] - 60}px;padding:8px 20px;border-radius:16px;background:#666;color:#fff;font-size:44px;border:5px solid #222;z-index:12">ROCK!</div>
+  <div class="abs rk" style="left:${P('zoe', cz, F, S, 241, 770)[0] + 50}px;top:${P('zoe', cz, F, S, 241, 770)[1] - 230}px;padding:8px 20px;border-radius:16px;background:#666;color:#fff;font-size:44px;border:5px solid #222;z-index:12">ROCK!</div>
   ${meter('PANIC', 600, 1180, 'mp')}<div class="fx"></div>`,
   (el, t, d) => {
     const t1 = el.querySelector(':scope > .title'), w2 = el.querySelector('.w2 .title'); tl.set(w2, { opacity: 0 }, t);
@@ -129,7 +129,7 @@ slide(at('a4', 'Most'), 'set blur', `${title('MOST CRAMPS:', 'SECONDS TO 10 MIN'
   <div class="abs r2" style="left:100px;top:1080px;width:20px;height:70px;border-radius:35px;background:#ffd23a;z-index:12"></div>
   <div class="abs dn" style="left:640px;top:870px;font-size:64px;color:#2ee66b;-webkit-text-stroke:4px #111;z-index:13">OVER!</div>`,
   (el, t, d) => {
-    pop(el.querySelector('.title'), t, { x: 300 });
+    pop(el.querySelector('.title'), t, { x: 300 }); tl.set(el.querySelector('.dn'), { opacity: 0 }, t);
     tl.to(el.querySelector('.r1'), { width: 520, duration: Math.min(1.4, d * .5), ease: 'power1.out' }, t + .3); sfx(t + .3, 'rise', .5);
     pop(el.querySelector('.dn'), t + .3 + Math.min(1.4, d * .5), { scale: 0 }); sfx(t + .3 + Math.min(1.4, d * .5), 'ding', .6);
     tl.to(el.querySelector('.r2'), { width: 360, duration: Math.max(1, d - .4), ease: 'none' }, t + .3);
@@ -273,6 +273,7 @@ slide(at('d2', 'But'), 'set blur', `${title('THE CRAMP IS OVER', 'BEFORE THE PIL
   <div class="abs ok" style="left:190px;top:960px;font-size:110px;color:#2ee66b;-webkit-text-stroke:6px #111;z-index:13">DONE</div>
   <div class="abs wt" style="left:640px;top:980px;font-size:76px;color:#fff;-webkit-text-stroke:5px #111;z-index:13">WAIT...</div>`,
   (el, t, d) => {
+    tl.set([el.querySelector('.ok'), el.querySelector('.wt')], { opacity: 0 }, t);
     pop(el.querySelector('.title'), t, { y: -200 }); pop(el.querySelector('.ck0'), t + .1, { scale: 0 }); pop(el.querySelector('.ck1'), t + .25, { scale: 0 });
     tl.fromTo(el.querySelector('.hn0'), { rotation: 0 }, { rotation: 360, duration: .9, ease: 'power1.inOut', immediateRender: false }, t + .3);
     pop(el.querySelector('.ok'), t + 1.2, { scale: 0 }); sfx(t + 1.2, 'ding', .6);
