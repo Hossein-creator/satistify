@@ -47,13 +47,13 @@ SPEED = {"hook": 1.1}
 VOICE = [
     ("hook", "A leech, about 5 centimeters long, grabs your leg. Bite! Why won't it stop bleeding?", 0.1),
     ("zoom", "Let's zoom in.", 0.1),
-    ("s1", "Its sucker grabs your skin. Then 3 tiny jaws saw through it, with about 100 teeth each.", 0.3),
-    ("s2", "From above, the cut looks like the letter Y. And its spit numbs the spot. You often don't feel a thing.", 0.3),
-    ("s3", "Then it drinks up to 10 times its own weight in blood, in about 30 minutes.", 0.3),
-    ("s4", "Its spit also has hirudin, which stops clotting. So the bite can bleed for up to 10 hours.", 0.4),
-    ("e1", "Then a clot finally forms, and the little Y heals.", 0.5),
+    ("s1", "Its sucker grabs your skin. Then 3 tiny jaws saw through it, with about 100 teeth each.", 0.2),
+    ("s2", "From above, the cut looks like the letter Y. And its spit numbs the spot. You often don't feel a thing.", 0.2),
+    ("s3", "Then it drinks up to 10 times its own weight in blood, in about 30 minutes.", 0.2),
+    ("s4", "Its spit also has hirudin, which stops clotting. So the bite can bleed for up to 10 hours.", 0.2),
+    ("e1", "Then a clot finally forms, and the little Y heals.", 0.25),
     ("e2", "Tip: slide a fingernail under the sucker to pop it off. Never pull it, burn it or salt it.", 0.3),
-    ("e3", "Which bite should we zoom into next?", 0.7),
+    ("e3", "Which bite should we zoom into next?", 0.45),
 ]
 STAGES = [
     (1, "JAWS SAW IN", "SECONDS", C_RED, ["latch"]),
