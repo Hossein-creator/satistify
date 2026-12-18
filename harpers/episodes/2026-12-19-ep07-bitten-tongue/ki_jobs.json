@@ -1,0 +1,27 @@
+{
+ "tongue": [
+  "tpl/tongue.png",
+  "medical 3d render, realistic cross section of a human tongue muscle, interwoven red striated muscle fiber bundles, dense network of bright red arteries and dark blue veins branching through the muscle, glistening pink surface with papillae, a small bleeding cut at the top, anatomy textbook render, dark background, sharp, high detail",
+  0.85
+ ],
+ "heal": [
+  "tpl/heal.png",
+  "medical 3d render of the moist pink lining inside the mouth closing a small wound, new epithelial cells crawling across the gap, glossy saliva layer on top with tiny bubbles, realistic microscopic anatomy, dark background, sharp, high detail",
+  0.76
+ ],
+ "drops": [
+  "tpl/drops.png",
+  "photo of a clear drinking glass of water on a wooden kitchen counter, a few drops of red liquid spreading and swirling in the water, pink cloud, bright kitchen, realistic, sharp",
+  0.72
+ ],
+ "ice": [
+  "tpl/ice.png",
+  "realistic photo, a white ceramic bowl full of clear ice cubes and a folded clean white cotton cloth on a wooden kitchen counter, soft daylight from a window, shallow depth of field, sharp",
+  0.82
+ ],
+ "salt": [
+  "tpl/salt.png",
+  "macro photo style medical 3d render, white salt crystals and a golden potato chip falling onto a small red cut in glistening pink mouth lining, irritated swollen red edges, realistic tissue texture, dark background, sharp, high detail",
+  0.85
+ ]
+}
