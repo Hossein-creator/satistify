@@ -188,31 +188,32 @@ slide(at('c2'), 'set', `${title('STEP 1', 'LEAN FORWARD + SPIT', '#2ee66b')}
     drips(el, el.querySelector('.dr'), t + 1.1, mx + 170, my + 60, 3, .35);
   }, 'slideU', false); }
 
-// 14 Schritt 2: sauberes Tuch 10 Minuten draufdruecken (KI-Foto)
-slide(at('c3'), 'inside', `${inside(IMG.ice, '')}
-  ${title('STEP 2', 'PRESS A CLEAN CLOTH', '#2ee66b')}
-  <div class="abs tmr" style="left:320px;top:1080px;padding:10px 40px;border-radius:30px;background:#08102acc;border:6px solid #2ee66b;font-size:110px;color:#fff;z-index:12">0 MIN</div>
-  <svg class="abs prs" style="left:720px;top:820px;z-index:12" width="200" height="220" viewBox="0 0 200 220"><path d="M100 10 L100 150" stroke="#2ee66b" stroke-width="26" stroke-linecap="round"/><path d="M40 120 L100 210 L160 120Z" fill="#2ee66b"/></svg>`,
-  (el, t, d) => {
-    pop(el.querySelector('.title'), t, { y: -200 }); tl.set(el.querySelector('.tmr'), { opacity: 0 }, t); pop(el.querySelector('.tmr'), t + .3, { scale: 0 });
-    counter(el.querySelector('.tmr'), t + .4, 0, 10, Math.max(1, d - .6), v => Math.round(v) + ' MIN'); sfx(t + .4, 'tick', .4); sfx(t + 1.2, 'tick', .4); sfx(t + 2, 'tick', .4);
-    tl.fromTo(el.querySelector('.prs'), { y: -60 }, { y: 20, duration: .4, yoyo: true, repeat: Math.floor(d / .4), ease: 'power1.inOut', immediateRender: false }, t + .3); sfx(t + .5, 'squish', .4);
-  }, 'slideU', false);
-
-// 15 Schritt 3: Eiswuerfel lutschen, Schwellung sinkt
+// 14 Schritt 2: sauberes Tuch 10 Minuten draufdruecken
 { const cx = 560, [mx, my] = MOUTH('max', cx, S);
-slide(at('c4'), 'set', `${title('STEP 3', 'SUCK AN ICE CUBE', '#5ee0ff', '#111')}
-  ${ch('max', { mood: 'happy', L: [175, 300], R: [360, 700] }, cx, F, S, 'm1')}
-  <div class="abs cube" style="left:${mx - 30}px;top:${my - 10}px;width:60px;height:56px;border-radius:12px;background:linear-gradient(135deg,#ffffff,#a8e4ff);border:5px solid #4aa8d0;z-index:12"></div>
-  ${meter('SWELLING', 60, 1180, 'mp', 70)}<g></g><div class="snow"></div>`,
+slide(at('c3'), 'set', `${title('STEP 2', 'PRESS A CLEAN CLOTH', '#2ee66b')}
+  ${ch('max', { mood: 'worried', L: [175, 300], R: [360, 700] }, cx, F, S, 'm1')}
+  <div class="abs cl" style="left:${mx - 70}px;top:${my - 40}px;width:140px;height:110px;border-radius:14px;background:#ffffff;border:6px solid #b8c4cc;z-index:12;box-shadow:inset 0 -14px 0 #e4eaee"></div>
+  <div class="abs tmr" style="left:40px;top:1060px;padding:10px 40px;border-radius:30px;background:#08102acc;border:6px solid #2ee66b;font-size:110px;color:#fff;z-index:12">0 MIN</div>`,
   (el, t, d) => {
-    pop(el.querySelector('.title'), t, { y: -200 }); tl.set(el.querySelector('.cube'), { opacity: 0 }, t); pop(el.querySelector('.cube'), t + .3, { scale: 0 });
+    pop(el.querySelector('.title'), t, { y: -200 }); tl.set(el.querySelector('.cl'), { opacity: 0 }, t); pop(el.querySelector('.cl'), t + .3, { y: 200 }); sfx(t + .4, 'squish', .5);
+    tl.to(el.querySelector('.cl'), { scale: .92, duration: .35, yoyo: true, repeat: Math.floor(d / .35) }, t + .8);
+    tl.set(el.querySelector('.tmr'), { opacity: 0 }, t); pop(el.querySelector('.tmr'), t + .4, { scale: 0 });
+    counter(el.querySelector('.tmr'), t + .5, 0, 10, Math.max(1, d - .7), v => Math.round(v) + ' MIN'); sfx(t + .6, 'tick', .4); sfx(t + 1.4, 'tick', .4); sfx(t + 2.2, 'tick', .4);
+  }, 'slideU', false); }
+
+// 15 Schritt 3: Eiswuerfel lutschen (KI-Foto), Schwellung sinkt
+slide(at('c4'), 'inside', `${inside(IMG.ice, '')}
+  ${title('STEP 3', 'SUCK AN ICE CUBE', '#5ee0ff', '#111')}
+  ${meter('SWELLING', 60, 1180, 'mp', 70)}<div class="snow"></div>`,
+  (el, t, d) => {
+    pop(el.querySelector('.title'), t, { y: -200 });
+    tl.fromTo(el.querySelector('.kibg'), { scale: 1.12 }, { scale: 1.02, duration: d, ease: 'none', immediateRender: false }, t);
     pop(el.querySelector('.mp'), t + .2); meterTo(el.querySelector('.mp'), t + .5, 70, 25, Math.max(1, d - .8)); sfx(t + .4, 'wind', .4);
     const sn = el.querySelector('.snow');
-    for (let i = 0; i < 8; i++) { const q = document.createElement('div'); q.className = 'abs'; q.innerHTML = '&#10052;';
-      Object.assign(q.style, { left: mx - 60 + i * 18 + 'px', top: my - 40 + 'px', fontSize: '46px', color: '#bff0ff', zIndex: 13 }); sn.appendChild(q);
-      tl.fromTo(q, { x: 0, y: 0, opacity: 0 }, { x: (i - 4) * 30, y: -120 - (i % 3) * 40, opacity: 1, rotation: 180, duration: 1.2, repeat: 1, immediateRender: false }, t + .5 + i * .08); }
-  }, 'cut', false); }
+    for (let i = 0; i < 12; i++) { const q = document.createElement('div'); q.className = 'abs'; q.innerHTML = '&#10052;';
+      Object.assign(q.style, { left: 120 + i * 75 + 'px', top: '560px', fontSize: '56px', color: '#e8f8ff', zIndex: 13 }); sn.appendChild(q);
+      tl.fromTo(q, { y: 0, opacity: 0 }, { y: 500 + (i % 3) * 80, opacity: 1, rotation: 180, duration: 1.8, repeat: 1, ease: 'none', immediateRender: false }, t + i * .1); }
+  }, 'slideU', false);
 
 // 16 Blutung stoppt -> Titelwechsel bei "And": Mom will aufmuntern
 { const cm = 330;
@@ -253,15 +254,15 @@ slide(at('d1'), 'set', `<div class="abs redov" style="left:0;top:0;width:1080px;
 // 18 KI: Salz brennt in der Wunde und reibt sie auf
 slide(at('d2', 'But'), 'inside', `${inside(IMG.st, `<g class="sa"></g>`)}
   ${title('SALTY, SPICY, CRUNCHY:', 'STINGS THE CUT', '#ff2a3d')}
-  ${label('CUT', 40, 1260, 520, 990, 'lct')}${label('SALT', 700, 560, 560, 780, 'lsa')}<div class="zoomtag">X100</div>`,
+  ${label('CUT', 40, 1260, 480, 930, 'lct')}${label('SALT', 700, 560, 560, 780, 'lsa')}<div class="zoomtag">X100</div>`,
   (el, t, d) => {
     pop(el.querySelector('.title'), t, { y: -200 }); flash(t, '#ff2a3d', .4);
     tl.fromTo(el.querySelector('.kibg'), { scale: 1 }, { scale: 1.08, duration: d, ease: 'none', immediateRender: false }, t);
     const g = el.querySelector('.sa');
-    for (let i = 0; i < 8; i++) { const x = 440 + (i % 4) * 60; g.insertAdjacentHTML('beforeend', `<rect x="${x}" y="560" width="22" height="22" fill="#fff" stroke="#9aa" stroke-width="3"/>`);
+    for (let i = 0; i < 8; i++) { const x = 400 + (i % 4) * 50; g.insertAdjacentHTML('beforeend', `<rect x="${x}" y="560" width="22" height="22" fill="#fff" stroke="#9aa" stroke-width="3"/>`);
       tl.fromTo(g.lastElementChild, { y: -200, opacity: 0 }, { y: 300 + (i % 3) * 30, opacity: 1, duration: .7, ease: 'power2.in', immediateRender: false }, t + .3 + i * .12); }
-    g.insertAdjacentHTML('beforeend', `<circle cx="540" cy="990" r="80" fill="none" stroke="#ff2a3d" stroke-width="12"/>`);
-    tl.fromTo(g.lastElementChild, { scale: .5, opacity: 1, svgOrigin: '540 990' }, { scale: 2, opacity: 0, duration: .5, repeat: Math.floor(d / .5), immediateRender: false }, t + 1.2);
+    g.insertAdjacentHTML('beforeend', `<circle cx="480" cy="935" r="80" fill="none" stroke="#ff2a3d" stroke-width="12"/>`);
+    tl.fromTo(g.lastElementChild, { scale: .5, opacity: 1, svgOrigin: '480 935' }, { scale: 2, opacity: 0, duration: .5, repeat: Math.floor(d / .5), immediateRender: false }, t + 1.2);
     popLabel(el, 'lct', t + .5); popLabel(el, 'lsa', t + .8); sfx(t + .4, 'crackle', .5); sfx(t + 1.2, 'zap', .6); shake(el.querySelector('.kibg'), t + 1.2, 8); depth(el, t, d);
   }, 'wipe', false);
 
