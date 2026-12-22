@@ -170,3 +170,4 @@
 - 19.12.2026 abends (Tages-Auftrag für So 20.12.): ElevenLabs Konto 2 nur 250 Zeichen frei (9750/10000, Reset 31.12.). KEINE Videos gemacht, nichts eingeplant. Meldung an Nutzer: ElevenLabs leer, bitte Plan kaufen. Ep7 (19.12. 10:00) auf YT+IG gepostet, TikToks 16.–19.12. weiter offen (LOKAL).
 - 20.12.2026 abends (Tages-Auftrag für Mo 21.12.): ElevenLabs Konto 2 weiter nur 250 Zeichen frei (9750/10000, Reset 31.12.). KEINE Videos, nichts eingeplant. Am 20.12. war nichts geplant, also nichts gepostet.
 - 21.12.2026 abends (Tages-Auftrag für Di 22.12.): ElevenLabs Konto 2 weiter nur 250 Zeichen frei (9750/10000, Reset 31.12.). KEINE Videos, nichts eingeplant.
+- 22.12.2026 abends (Tages-Auftrag für Mi 23.12.): ElevenLabs Konto 2 weiter nur 250 Zeichen frei (9750/10000, Reset 31.12.). KEINE Videos, nichts eingeplant.
