@@ -177,3 +177,4 @@
 - 26.12.2026 abends (Tages-Auftrag für So 27.12.): ElevenLabs Konto 2 weiter nur 250 Zeichen frei (9750/10000, Reset 31.12.). KEINE Videos, nichts eingeplant.
 - 27.12.2026 abends (Tages-Auftrag für Mo 28.12.): ElevenLabs Konto 2 weiter nur 250 Zeichen frei (9750/10000, Reset 31.12.). KEINE Videos, nichts eingeplant.
 - 28.12.2026 abends (Tages-Auftrag für Di 29.12.): ElevenLabs Konto 2 weiter nur 250 Zeichen frei (9750/10000, Reset 31.12.). KEINE Videos, nichts eingeplant.
+- 29.12.2026 abends (Tages-Auftrag für Mi 30.12.): ElevenLabs Konto 2 weiter nur 250 Zeichen frei (9750/10000, Reset 31.12.). KEINE Videos, nichts eingeplant.
