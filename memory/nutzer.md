@@ -178,3 +178,4 @@
 - 27.12.2026 abends (Tages-Auftrag für Mo 28.12.): ElevenLabs Konto 2 weiter nur 250 Zeichen frei (9750/10000, Reset 31.12.). KEINE Videos, nichts eingeplant.
 - 28.12.2026 abends (Tages-Auftrag für Di 29.12.): ElevenLabs Konto 2 weiter nur 250 Zeichen frei (9750/10000, Reset 31.12.). KEINE Videos, nichts eingeplant.
 - 29.12.2026 abends (Tages-Auftrag für Mi 30.12.): ElevenLabs Konto 2 weiter nur 250 Zeichen frei (9750/10000, Reset 31.12.). KEINE Videos, nichts eingeplant.
+- 30.12.2026 abends (Tages-Auftrag für Do 31.12.): ElevenLabs weiter 250 Zeichen frei, Reset laut API 31.12. 09:20 UTC. Nichts eingeplant. Selbst-Erinnerung für 31.12. 09:35 UTC gesetzt: nach Reset 16:00 Body + 18:00 Harpers für 31.12. nachbauen.
