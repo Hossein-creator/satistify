@@ -179,3 +179,4 @@
 - 28.12.2026 abends (Tages-Auftrag für Di 29.12.): ElevenLabs Konto 2 weiter nur 250 Zeichen frei (9750/10000, Reset 31.12.). KEINE Videos, nichts eingeplant.
 - 29.12.2026 abends (Tages-Auftrag für Mi 30.12.): ElevenLabs Konto 2 weiter nur 250 Zeichen frei (9750/10000, Reset 31.12.). KEINE Videos, nichts eingeplant.
 - 30.12.2026 abends (Tages-Auftrag für Do 31.12.): ElevenLabs weiter 250 Zeichen frei, Reset laut API 31.12. 09:20 UTC. Nichts eingeplant. Selbst-Erinnerung für 31.12. 09:35 UTC gesetzt: nach Reset 16:00 Body + 18:00 Harpers für 31.12. nachbauen.
+- 31.12.2026 vormittags (nach ElevenLabs-Reset, 10000 frei): für Do 31.12. nachgebaut und eingeplant: 16:00 Body Wasp sting (36,6 s, neuer Zoom hazard), 18:00 Harpers Ep8 Pins and needles (81,3 s). 10:00 blieb leer. Verbrauch ca. 1750 Zeichen. A/B-Frage Ep8: A Brain freeze, B Hiccups.

@@ -40,7 +40,7 @@ slide(0, 'set red', `<div class="rays"></div>${title("ZOE'S FOOT", 'FELL ASLEEP!
 { const cx = 540;
 slide(at('h1', 'Then'), 'set dark', `${title('DAD YELLS', 'STOMP ON IT!', '#ff5a4a')}
   ${ch('dad', { mood: 'shock', L: [20, 60], R: [380, 60] }, cx, F, S, 'd1')}
-  <div class="stamp st" style="top:1300px;left:120px;font-size:150px">STOMP!</div>`,
+  <div class="stamp st" style="top:1020px;left:140px;font-size:150px">STOMP!</div>`,
   (el, t, d) => {
     const dd = el.querySelector('.d1'); gsap.set(dd, { filter: 'brightness(0) drop-shadow(0 0 30px #ff5a4a)' });
     enter(dd, t, 0, 80); tl.to(dd, { filter: 'brightness(1) drop-shadow(0 0 0px #ff5a4a)', duration: .6 }, t + d - .7);
@@ -79,7 +79,8 @@ slide(at('a2b'), 'set', `${title('IT BUZZES LIKE', 'TV STATIC', '#3d7bff')}<div 
   <div class="abs tv" style="left:${fx - 20}px;top:${fy - 330}px;width:300px;height:220px;border-radius:24px;border:10px solid #111;z-index:12;overflow:hidden;background:repeating-linear-gradient(0deg,#ddd 0 6px,#555 6px 9px,#fff 9px 13px,#222 13px 16px)"></div>
   ${ch('dad', { mood: 'worried', L: [20, 400], R: [380, 400] }, cd, F, S, 'd1')}
   ${thought('STOMP IT OFF,<br>KID!', 560, 640, 440, 'COACH, 1995', 120, 'th')}
-  ${meter('SCARED', 40, 1180, 'mp')}<div class="fz"></div>`,
+  ${meter('SCARED', 40, 1180, 'mp')}<div class="fz"></div><div class="w3">${title("DAD'S FIX:", 'STOMP IT AWAKE!', '#ff5a4a')}</div>
+  <div class="bubble b3" style="left:420px;top:600px;font-size:56px;--tx:380px">JUMP ON IT!</div>`,
   (el, t, d) => {
     const t1 = el.querySelector(':scope > .title'), w2 = el.querySelector('.w2 .title'); tl.set(w2, { opacity: 0 }, t);
     pop(t1, t, { y: -200 }); fizz(el, el.querySelector('.fz'), t, d, fx, fy, 20);
@@ -92,20 +93,16 @@ slide(at('a2b'), 'set', `${title('IT BUZZES LIKE', 'TV STATIC', '#3d7bff')}<div 
     tl.set(el.querySelector('.d1'), { opacity: 1 }, b); enter(el.querySelector('.d1'), b, 400, 0);
     tl.set(el.querySelector('.th'), { opacity: 1 }, b + .4); pop(el.querySelector('.th'), b + .4, { scale: 0 });
     tl.fromTo(el.querySelector('.th'), { filter: 'sepia(0)' }, { filter: 'sepia(.8)', duration: .4, immediateRender: false }, b + .8);
+    const w3 = el.querySelector('.w3 .title'); tl.set([w3, el.querySelector('.b3')], { opacity: 0 }, t);
+    const c = at('a3'); tl.to([w2, el.querySelector('.th'), el.querySelector('.mp')], { opacity: 0, duration: .15 }, c);
+    tl.set(w3, { opacity: 1 }, c); pop(w3, c, { x: -300 }, .3); pop(el.querySelector('.b3'), c + .15);
+    tl.to(el.querySelector('.d1'), { y: -60, duration: .18, yoyo: true, repeat: Math.max(1, Math.floor((d - (c - t)) / .18)), ease: 'power1.out' }, c + .2);
+    for (let k = 0; k < Math.floor((d - (c - t)) / .36); k++) sfx(c + .38 + k * .36, 'step', .6);
   }, 'slideL'); }
 
-// 6 Dad: Stampf ihn wach!
-{ const cx = 720, [fx, fy] = FOOT('zoe', 250, .9);
+// 6 Dad (gleiches Bild wie Folie 5, nur Titel + Sprechblase, Regel 9) -> Folie 7 nutzt DAD6
+{ const cx = 720;
 const DAD6 = `${ch('dad', { mood: 'proud', L: [20, 60], R: [380, 60] }, cx, F, S, 'd1')}${ch('zoe', { mood: 'worried' }, 250, F, .9, 'z1')}`;
-slide(at('a3'), 'set', `${title("DAD'S FIX:", 'STOMP IT AWAKE!', '#ff5a4a')}${DAD6}
-  <div class="bubble b1" style="left:330px;top:560px;font-size:56px;--tx:380px">JUMP ON IT!</div><div class="fz"></div>`,
-  (el, t, d) => {
-    pop(el.querySelector('.title'), t, { x: -300 }); pop(el.querySelector('.b1'), t + .15);
-    tl.to(el.querySelector('.d1'), { y: -60, duration: .18, yoyo: true, repeat: Math.floor(d / .18), ease: 'power1.out' }, t + .3);
-    for (let k = 0; k < Math.floor(d / .36); k++) sfx(t + .48 + k * .36, 'step', .6);
-    fizz(el, el.querySelector('.fz'), t, d, fx, fy, 14);
-  }, 'slideU');
-
 // 7 WAIT! -> Titelwechsel bei "A": taubes Bein spürt den Boden nicht
 slide(at('a4'), 'set grey', `${DAD6}
   <div class="bigx"><i class="x1" style="transform:rotate(45deg)"></i><i class="x2" style="transform:rotate(-45deg)"></i></div>
@@ -122,7 +119,7 @@ slide(at('a4'), 'set grey', `${DAD6}
 // 8 KI: Knöchel knickt um
 slide(at('a4', 'If'), 'inside', `${inside(IMG.an, `<g class="rg"></g>`)}
   ${title('IF SHE STOMPS:', 'TWISTED ANKLE', '#ff2a3d')}
-  ${label('ANKLE', 60, 1250, 420, 1080, 'la')}${label('LIGAMENT', 640, 1300, 700, 1160, 'lg2')}`,
+  ${label('ANKLE', 60, 1300, 540, 1090, 'la')}${label('LIGAMENT', 640, 1400, 680, 1170, 'lg2')}`,
   (el, t, d) => {
     pop(el.querySelector('.title'), t, { y: -200 }); flash(t, '#ff2a3d', .5);
     tl.fromTo(el.querySelector('.kibg'), { scale: 1.2, rotation: -4, filter: 'blur(8px)' }, { scale: 1.04, rotation: 3, filter: 'blur(0px)', duration: 1, ease: 'power2.out', immediateRender: false }, t);
@@ -148,7 +145,7 @@ slide(at('b1'), 'set', `<div class="rings"></div>${title('DR. LIAM:', "LET'S ZOO
 // 10 KI: Nerv + Gefäss werden gequetscht (Titelwechsel bei "Sitting")
 slide(at('b2'), 'inside', `${inside(IMG.nv, `<g class="sg"></g>`)}
   ${title('NERVE SIGNALS:', '120 M PER SECOND', '#ffd23a', '#111')}<div class="w2">${title('SITTING ON IT', 'SQUEEZES IT', '#ff2a3d')}</div>
-  ${label('NERVE', 40, 860, 300, 1020, 'ln')}${label('BLOOD VESSEL', 520, 1300, 760, 1140, 'lv')}
+  ${label('NERVE', 40, 860, 300, 1020, 'ln')}${label('BLOOD VESSEL', 520, 1420, 760, 1275, 'lv')}
   <div class="abs prs" style="left:330px;top:300px;width:420px;height:300px;z-index:9;background:linear-gradient(#000c,#0006);border-radius:0 0 200px 200px"></div>
   <div class="abs nb" style="left:380px;top:1330px;padding:10px 34px;border-radius:26px;background:#3d7bff;color:#fff;font-size:62px;z-index:12">FOOT GOES NUMB</div>
   ${ch('liam', { mood: 'proud', R: [380, 200] }, 950, 1560, .22, 'ml')}<div class="zoomtag">X100</div>`,
@@ -175,7 +172,7 @@ slide(at('b2'), 'inside', `${inside(IMG.nv, `<g class="sg"></g>`)}
 // 11 KI: Druck weg, Nerv feuert wild (Titelwechsel bei "That's")
 slide(at('b3'), 'inside', `${inside(IMG.fi, `<g class="sp"></g>`)}
   ${title('PRESSURE OFF:', 'NERVE WAKES UP', '#5ee0ff', '#111')}<div class="w2">${title('RANDOM SIGNALS', '= THE TINGLE', '#ffd23a', '#111')}</div>
-  ${label('NERVE FIBERS', 40, 1320, 400, 1120, 'lf')}<div class="zoomtag">X500</div>`,
+  ${label('NERVE FIBERS', 40, 1400, 400, 1100, 'lf')}<div class="zoomtag">X500</div>`,
   (el, t, d) => {
     const t1 = el.querySelector(':scope > .title'), w2 = el.querySelector('.w2 .title'); tl.set(w2, { opacity: 0 }, t);
     pop(t1, t, { x: 300 }); popLabel(el, 'lf', t + .5);

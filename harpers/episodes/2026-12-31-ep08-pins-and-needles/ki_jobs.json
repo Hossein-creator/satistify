@@ -1,5 +1,17 @@
 {
- "nerve": ["tpl/nerve.png", "medical 3d render, realistic cross section of a human lower leg under pressure, pale skin layer on top, red muscle tissue, a thick glowing yellow nerve and a red blood vessel running side by side through the muscle, both visibly squeezed flat in the middle by a dark pressing shadow from above, white bone at the bottom, anatomy textbook render, dark background, sharp, high detail", 0.85],
- "fire": ["tpl/fire.png", "medical 3d render of bundled yellow nerve fibers glowing in the dark, many bright white and blue electric sparks and signals firing randomly along the fibers, realistic myelin sheath texture, microscopic anatomy, dark background, sharp, high detail", 0.82],
- "ankle": ["tpl/ankle.png", "medical 3d render of a human lower leg and foot from the side twisting sideways at the ankle, semi transparent skin showing white bones of the ankle joint, a stretched red glowing ligament on the outer ankle, anatomy textbook render, dark background, sharp, high detail", 0.82]
+ "nerve": [
+  "tpl/nerve.png",
+  "medical 3d render, realistic close up cross section of human tissue under the skin, pale skin layers on top, thick red striated muscle, a thick glowing yellow nerve with visible fiber bundles and a red artery full of red blood cells running side by side horizontally through the muscle, white bone at the bottom, anatomy textbook render, dark background, sharp, high detail",
+  0.82
+ ],
+ "fire": [
+  "tpl/fire.png",
+  "medical 3d render of a bundle of many fine yellow nerve fibers wrapped in glossy myelin sheaths with nodes, bright white and electric blue sparks and glowing signal flashes firing randomly along the fibers, realistic microscopic texture, dark background, sharp, high detail",
+  0.88
+ ],
+ "ankle": [
+  "tpl/ankle.png",
+  "medical 3d render of a human lower leg and foot from the side twisting sideways at the ankle, semi transparent skin showing white bones of the ankle joint, a stretched red glowing ligament on the outer ankle, anatomy textbook render, dark background, sharp, high detail",
+  0.82
+ ]
 }

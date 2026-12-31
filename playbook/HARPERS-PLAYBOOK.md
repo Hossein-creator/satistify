@@ -128,7 +128,7 @@ Die Länge ist **höchstens 85 s inklusive Cover**, denn das Tool erlaubt nur 3�
 - Hiccups
 - Paper cut
 - Sunburn
-- Wasp sting
+- ~~Wasp sting~~ (als Body-Video 31.12.)
 - Tick bite
 - Stinging nettle
 - ~~Stubbed toe (Ep 5)~~
@@ -137,7 +137,7 @@ Die Länge ist **höchstens 85 s inklusive Cover**, denn das Tool erlaubt nur 3�
 - Food too spicy
 - ~~Fever (Ep 3)~~
 - ~~Muscle cramp (Ep 6)~~
-- Pins and needles
+- ~~Pins and needles (Ep 8)~~
 - Allergic sneeze
 - Blister from new shoes
 - Cat scratch
