@@ -14,16 +14,24 @@ const SHOE = (x, y, cls = 'shoe', s = 1) => `<svg class="abs ${cls}" style="left
 const NEEDLE = (x, y, cls = 'nd', r = -30) => `<svg class="abs ${cls}" style="left:${x}px;top:${y}px;z-index:12;transform:rotate(${r}deg)" width="40" height="300" viewBox="0 0 40 300"><path d="M14 10 Q20 0 26 10 L22 300 L18 300Z" fill="#dfe6ee" stroke="#556" stroke-width="4"/><ellipse cx="20" cy="30" rx="5" ry="12" fill="none" stroke="#556" stroke-width="4"/></svg>`;
 const BANDAGE = (x, y, cls = 'bd', r = 0) => `<svg class="abs ${cls}" style="left:${x}px;top:${y}px;z-index:12;transform:rotate(${r}deg)" width="300" height="120" viewBox="0 0 300 120"><rect x="5" y="10" width="290" height="100" rx="50" fill="#e8b48a" stroke="#111" stroke-width="7"/><rect x="100" y="22" width="100" height="76" rx="14" fill="#fff4e8"/>${[...Array(8)].map((_, i) => `<circle cx="${30 + (i % 4) * 18 + (i > 3 ? 190 : 0)}" cy="${45 + (i % 2) * 28}" r="4" fill="#b07b55"/>`).join('')}</svg>`;
 
+// Lupe: Ferse ganz nah mit grosser Blase (damit man sie trotz Untertitel sieht)
+const LUPE = (x, y, cls = 'lupe') => `<svg class="abs ${cls}" style="left:${x}px;top:${y}px;z-index:14" width="380" height="380" viewBox="0 0 380 380"><defs><clipPath id="lc${cls}"><circle cx="190" cy="190" r="176"/></clipPath></defs>
+  <g clip-path="url(#lc${cls})"><rect width="380" height="380" fill="#ffe9d6"/><path d="M-20 120 Q120 90 220 160 Q300 220 400 230 V400 H-20Z" fill="#f3c9a8" stroke="#c89470" stroke-width="8"/>
+  <path d="M60 300 Q200 330 400 300 V400 H60Z" fill="#ff4fa0" stroke="#111" stroke-width="7"/>
+  <g class="bb"><path d="M110 250 Q120 140 200 140 Q280 140 290 250 Z" fill="#fff6f0" stroke="#e07a7a" stroke-width="9"/><ellipse cx="170" cy="185" rx="26" ry="16" fill="#fff"/><path d="M110 250 Q200 270 290 250" stroke="#ff8a8a" stroke-width="10" fill="none"/></g></g>
+  <circle cx="190" cy="190" r="176" fill="none" stroke="#fff" stroke-width="14"/><circle cx="190" cy="190" r="184" fill="none" stroke="#111" stroke-width="5"/></svg>`;
+
 // 1 Hook: Moms neue Schuhe -> riesige Blase
 { const cx = 560, [hx, hy] = HEEL('mom', cx);
 slide(0, 'set red', `<div class="rays"></div>${title("MOM'S NEW SHOES:", 'HUGE BLISTER!', '#b07bff')}
   ${ch('mom', { mood: 'pain', L: [40, 380], R: [360, 380] }, cx, F, S, 'mo')}${SHOE(hx - 150, hy - 130, 'shoe', .9)}
-  <div class="abs bub" style="left:${hx - 70}px;top:${hy - 190}px;width:110px;height:90px;border-radius:50% 50% 40% 40%;background:#fff6f0;border:7px solid #e07a7a;z-index:13"></div>`,
+  ${LUPE(690, 760, 'lupe')}<svg class="abs ln1" style="left:0;top:0;z-index:13" width="1080" height="1920"><line x1="${hx - 20}" y1="${hy - 60}" x2="800" y2="1100" stroke="#fff" stroke-width="8" stroke-dasharray="18 12"/></svg>`,
   (el, t, d) => {
     tl.to(el.querySelector('.rays'), { rotation: 40, duration: d, ease: 'none' }, t);
     pop(el.querySelector('.title'), t + .1, { x: -300 }); shake(el.querySelector('.mo'), t + .3, 16);
-    tl.fromTo(el.querySelector('.bub'), { scale: 0 }, { scale: 1.6, duration: .8, ease: 'back.out(2)', immediateRender: false }, t + .5); sfx(t + .6, 'stretch', .6); sfx(t + 1.1, 'bubble', .5);
-    tl.to(el.querySelector('.bub'), { scale: 1.4, duration: .3, yoyo: true, repeat: Math.floor((d - 1.3) / .3) }, t + 1.3);
+    tl.set([el.querySelector('.lupe'), el.querySelector('.ln1')], { opacity: 0 }, t); tl.set(el.querySelector('.ln1'), { opacity: 1 }, t + .4); pop(el.querySelector('.lupe'), t + .4, { scale: 0 });
+    tl.fromTo(el.querySelector('.lupe .bb'), { scale: .2, svgOrigin: '200 250' }, { scale: 1.15, duration: .8, ease: 'back.out(2)', immediateRender: false }, t + .7); sfx(t + .8, 'stretch', .6); sfx(t + 1.3, 'bubble', .5);
+    tl.to(el.querySelector('.lupe .bb'), { scale: 1, svgOrigin: '200 250', duration: .3, yoyo: true, repeat: Math.floor((d - 1.5) / .3) }, t + 1.5);
   }, 'cut', false); }
 
 // 2 Hook: Max holt eine Nadel
@@ -60,10 +68,11 @@ slide(at('a1'), 'set', `${title('FRIDAY', '5:00 PM', '#b07bff')}
 slide(at('a2'), 'set red', `${title('OUCH!', 'MY HEEL!', '#b07bff')}
   ${ch('mom', { mood: 'shock', L: [30, 120], R: [370, 120] }, cx, F, S, 'mo')}
   <div class="bubble b1" style="left:40px;top:560px;font-size:56px">A GIANT BUBBLE!</div>
-  <div class="abs bub" style="left:${hx - 70}px;top:${hy - 110}px;width:120px;height:100px;border-radius:50% 50% 40% 40%;background:#fff6f0;border:7px solid #e07a7a;z-index:13"></div>`,
+  ${LUPE(40, 1000, 'lupe2')}<svg class="abs ln2" style="left:0;top:0;z-index:13" width="1080" height="1920"><line x1="${hx - 20}" y1="${hy - 60}" x2="330" y2="1300" stroke="#fff" stroke-width="8" stroke-dasharray="18 12"/></svg>`,
   (el, t, d) => {
     pop(el.querySelector('.b1'), t + .05, { rotation: -10 }); shake(el.querySelector('.mo'), t + .05, 24); flash(t, '#ff2a3d');
-    tl.fromTo(el.querySelector('.bub'), { scale: .3 }, { scale: 1.5, duration: .5, ease: 'back.out(2)', immediateRender: false }, wordT('a2', 'giant')); sfx(wordT('a2', 'giant'), 'stretch', .6);
+    const g = wordT('a2', 'giant'); pop(el.querySelector('.lupe2'), t + .2, { scale: 0 });
+    tl.fromTo(el.querySelector('.lupe2 .bb'), { scale: .4, svgOrigin: '200 250' }, { scale: 1.2, duration: .5, ease: 'back.out(2)', immediateRender: false }, g); sfx(g, 'stretch', .6);
     pop(el.querySelector('.title'), t + .2, { y: 200 });
   }, 'cut'); }
 
@@ -108,7 +117,7 @@ slide(at('a4'), 'set grey', `${ch('max', { mood: 'proud', L: [20, 400], R: [330,
 // 7 KI: aufgestochen -> Keime in die rohe Haut
 slide(at('a4', 'Pop'), 'inside', `${inside(IMG.ge, '')}
   ${title('POP IT:', 'GERMS GET IN', '#ff2a3d')}
-  ${label('RAW SKIN', 60, 1300, 520, 940, 'lr')}${label('GERMS', 640, 1440, 600, 760, 'lg2')}`,
+  ${label('RAW SKIN', 60, 1300, 470, 1000, 'lr')}${label('GERMS', 600, 600, 390, 790, 'lg2')}`,
   (el, t, d) => {
     pop(el.querySelector('.title'), t, { y: -200 }); flash(t, '#ff2a3d', .5);
     tl.fromTo(el.querySelector('.kibg'), { scale: 1.2, rotation: -4, filter: 'blur(8px)' }, { scale: 1.04, rotation: 2, filter: 'blur(0px)', duration: 1, ease: 'power2.out', immediateRender: false }, t);
@@ -132,7 +141,7 @@ slide(at('b1'), 'set', `<div class="rings"></div>${title('DR. LIAM:', "LET'S ZOO
 // 9 KI: Schuh reibt, obere Schicht reißt -> "Clear": Serum = Kissen
 slide(at('b2'), 'inside', `${inside(IMG.la, `<g class="rb"></g>`)}
   ${title('SHOE RUBS:', 'TOP LAYER TEARS', '#ff8a1a')}<div class="w2">${title('SERUM', '= A CUSHION', '#5ee0ff', '#111')}</div>
-  ${label('TOP LAYER', 40, 560, 300, 720, 'lt')}${label('SERUM', 640, 1260, 560, 900, 'ls')}
+  ${label('TOP LAYER', 40, 560, 330, 790, 'lt')}${label('SERUM', 640, 1260, 540, 840, 'ls')}
   <div class="abs rub" style="left:-420px;top:520px;width:420px;height:120px;border-radius:60px;background:#ff4fa0;border:8px solid #111;z-index:9"></div>
   ${ch('liam', { mood: 'proud', R: [380, 200] }, 950, 1560, .22, 'ml')}<div class="zoomtag">X100</div>`,
   (el, t, d) => {
@@ -152,7 +161,7 @@ slide(at('b2'), 'inside', `${inside(IMG.la, `<g class="rb"></g>`)}
 // 10 KI: neue Haut wächst, 7 Tage
 slide(at('b3'), 'inside', `${inside(IMG.ns, '')}
   ${title('UNDER THE CUSHION:', 'NEW SKIN GROWS', '#2ee66b', '#111')}
-  ${label('NEW SKIN CELLS', 40, 1280, 340, 1000, 'lc')}
+  ${label('NEW SKIN CELLS', 40, 1280, 351, 917, 'lc')}
   <div class="abs dy" style="left:740px;top:600px;padding:10px 30px;border-radius:26px;background:#111c;border:6px solid #2ee66b;font-size:80px;color:#fff;z-index:12">DAY 0</div><div class="zoomtag">X500</div>`,
   (el, t, d) => {
     pop(el.querySelector('.title'), t, { x: 300 }); popLabel(el, 'lc', t + .5);
@@ -205,7 +214,7 @@ slide(at('c4'), 'set blur', `${title('STEP 3', 'POPPED? WASH + COVER', '#2ee66b'
     tl.set([el.querySelector('.k0'), el.querySelector('.k1')], { opacity: 0 }, t); pop(el.querySelector('.k0'), w, { x: 300 }); pop(el.querySelector('.k1'), c, { x: 300 }); sfx(c + .1, 'ding', .4);
     const sp = el.querySelector('.sp');
     for (let i = 0; i < 12; i++) { const q = document.createElement('div'); q.className = 'abs'; const sz = 30 + rnd() * 40;
-      Object.assign(q.style, { left: 100 + rnd() * 300 + 'px', top: 1000 + rnd() * 200 + 'px', width: sz + 'px', height: sz + 'px', borderRadius: '50%', border: '5px solid #fff', background: '#bfe6ff88', zIndex: 13 }); sp.appendChild(q);
+      Object.assign(q.style, { left: 100 + rnd() * 300 + 'px', top: 1000 + rnd() * 200 + 'px', width: sz + 'px', height: sz + 'px', borderRadius: '50%', border: '5px solid #fff', background: '#bfe6ff88', zIndex: 13, opacity: 0 }); sp.appendChild(q);
       tl.fromTo(q, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, y: -60 - rnd() * 80, duration: .6, ease: 'back.out(2)', immediateRender: false }, w + .1 + rnd() * .5); }
     sfx(w + .2, 'bubble', .6);
   }, 'cut', false);
