@@ -1,0 +1,5 @@
+{
+ "oil": ["tpl/oil.png", "realistic photo of a clear drinking glass of water on a wooden kitchen counter, bright orange chili oil droplets floating on top and not mixing with the water, red chili flakes, soft daylight, sharp", 0.72],
+ "sensor": ["tpl/sensor.png", "medical 3d render, realistic cross section of the human tongue surface, pink papillae on top, thin glowing yellow nerve fibers rising from below, each ending in a bright red glowing heat sensor under the surface, microscopic anatomy, dark background, sharp, high detail", 0.84],
+ "milk": ["tpl/milk.png", "medical 3d render, microscopic view of white milk with round white casein protein clusters wrapping around orange oil droplets, floating particles, glossy, dark background, sharp, high detail", 0.82]
+}

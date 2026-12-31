@@ -1,0 +1,5 @@
+{
+ "layers": ["tpl/layers.png", "medical 3d render, realistic cross section of human skin with a friction blister, the top layer of skin lifted up like a dome, the gap filled with clear glossy fluid, red dermis with blood vessels below, yellow fat at the bottom, anatomy textbook render, dark background, sharp, high detail", 0.82],
+ "newskin": ["tpl/newskin.png", "medical 3d render, microscopic view of new pink skin cells growing and dividing in a row under a layer of clear glossy fluid, red tissue below, realistic cell texture, dark background, sharp, high detail", 0.8],
+ "germs": ["tpl/germs.png", "medical 3d render, microscopic view of a popped skin blister with torn skin flap and raw red wound, many green rod shaped bacteria landing on the raw wound, realistic texture, dark background, sharp, high detail", 0.82]
+}

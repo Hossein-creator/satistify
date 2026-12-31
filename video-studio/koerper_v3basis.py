@@ -425,6 +425,20 @@ def overlay_zoom(d, t, z):
                       fill=(200, 20, 30, a))
         K.text_stroke(d, (sx, sy - R - 70), "3 STINGS", font(MONO, 40), col + (a,), 4, "mm")
         tx, ty = min(sx + 200, K.SAFE_RIGHT - 160), sy + 170
+    elif style == "spikes":                   # Kranz aus Glasnadeln zeigt nach innen (Brennnessel, 01.01.2027)
+        g = ease_out(clamp(tz / 0.35))
+        R0 = 230 - 70 * g
+        for k in range(18):
+            ang = k / 18 * 2 * math.pi + t * 0.8
+            r1, r2 = R0 + 70, R0
+            p1 = (sx + math.cos(ang) * r1, sy + math.sin(ang) * r1)
+            p2 = (sx + math.cos(ang) * r2, sy + math.sin(ang) * r2)
+            d.line([p1, p2], fill=(225, 245, 255, a), width=7)
+            d.ellipse([p1[0] - 9, p1[1] - 9, p1[0] + 9, p1[1] + 9], fill=col + (a,))
+            d.ellipse([p2[0] - 4, p2[1] - 4, p2[0] + 4, p2[1] + 4], fill=(255, 255, 255, a))
+        d.ellipse([sx - 12, sy - 12, sx + 12, sy + 12], outline=(255, 255, 255, a), width=4)
+        K.text_stroke(d, (sx, sy - R0 - 110), "GLASS NEEDLES", font(MONO, 40), col + (a,), 4, "mm")
+        tx, ty = min(sx + 230, K.SAFE_RIGHT - 160), sy + 200
     else:                                   # thermal / brackets: Sucher-Ecken + Kreis
         K.draw_brackets(d, sx, sy, 300, 190, col + (int(a * (0.75 + 0.25 * math.sin(t * 22))),), L=40, wd=7)
         if style == "thermal":
