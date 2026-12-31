@@ -134,12 +134,12 @@ Die Länge ist **höchstens 85 s inklusive Cover**, denn das Tool erlaubt nur 3�
 - ~~Stubbed toe (Ep 5)~~
 - Bump on the head
 - Choking on water (nur harmlos, kein Erste-Hilfe-Ersatz)
-- Food too spicy
+- ~~Food too spicy~~ (Ep 9)
 - ~~Fever (Ep 3)~~
 - ~~Muscle cramp (Ep 6)~~
 - ~~Pins and needles (Ep 8)~~
 - Allergic sneeze
-- Blister from new shoes
+- ~~Blister from new shoes~~ (Ep 10)
 - Cat scratch
 - Dog bite
 - Jellyfish

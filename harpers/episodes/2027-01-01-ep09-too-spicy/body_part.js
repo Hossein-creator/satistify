@@ -10,7 +10,7 @@ const TACO = (x, y, cls = 'taco') => `<svg class="abs ${cls}" style="left:${x}px
 function flames(box, t, d, x, y, n = 7, cls = 'fl') {
   for (let i = 0; i < n; i++) { const f = document.createElement('div'); f.className = 'abs';
     const w = 40 + rnd() * 40;
-    Object.assign(f.style, { left: x + (i - n / 2) * 26 + 'px', top: y + 'px', width: w + 'px', height: w * 1.6 + 'px', borderRadius: '50% 50% 50% 50% / 70% 70% 30% 30%', background: i % 2 ? '#ffd23a' : '#ff5a1a', boxShadow: '0 0 30px #ff5a1a', zIndex: 13 });
+    Object.assign(f.style, { left: x + (i - n / 2) * 26 + 'px', top: y + 'px', width: w + 'px', height: w * 1.6 + 'px', borderRadius: '50% 50% 50% 50% / 70% 70% 30% 30%', background: i % 2 ? '#ffd23a' : '#ff5a1a', boxShadow: '0 0 30px #ff5a1a', zIndex: 13, opacity: 0 });
     box.appendChild(f);
     tl.fromTo(f, { opacity: 0, scaleY: .3, y: 0, transformOrigin: '50% 100%' }, { opacity: 1, scaleY: 1.2, y: -30 - rnd() * 40, duration: .18 + rnd() * .12, yoyo: true, repeat: Math.max(1, Math.floor(d / .25)), ease: 'sine.inOut', immediateRender: false }, t + rnd() * .2); }
   sfx(t, 'crackle', .5);
@@ -30,7 +30,7 @@ slide(0, 'set red', `<div class="rays"></div>${title("MAX'S TACO:", 'DROWNED IN 
     tl.to(el.querySelector('.rays'), { rotation: 40, duration: d, ease: 'none' }, t);
     pop(el.querySelector('.title'), t + .1, { x: -300 }); tl.to(el.querySelector('.sauce'), { rotation: 175, duration: .2, yoyo: true, repeat: 5 }, t + .2);
     dropFall(el.querySelector('.dr'), t + .2, cx - 150, my - 180, my - 30, 5, .2);
-    flames(el, el.querySelector('.fz'), t + 1.2, d - 1.2, mx, my - 60); shake(el.querySelector('.m1'), t + 1.2, 16);
+    flames(el.querySelector('.fz'), t + 1.2, d - 1.2, mx, my); shake(el.querySelector('.m1'), t + 1.2, 16);
   }, 'cut', false); }
 
 // 2 Hook: Dad bringt den schlechtesten Drink
@@ -68,7 +68,7 @@ slide(at('a2'), 'set red', `${title('MY MOUTH', 'IS ON FIRE!', '#3d7bff')}
   <div class="bubble b1" style="left:40px;top:560px;font-size:64px">WATER! WATER!</div><div class="fz"></div>`,
   (el, t, d) => {
     pop(el.querySelector('.b1'), t + .05, { rotation: -10 }); shake(el.querySelector('.m1'), t + .05, 24); flash(t, '#ff5a1a');
-    flames(el, el.querySelector('.fz'), t + .1, d, mx, my - 50, 9); pop(el.querySelector('.title'), t + .2, { y: 200 });
+    flames(el.querySelector('.fz'), t + .1, d, mx, my + 10, 9); pop(el.querySelector('.title'), t + .2, { y: 200 });
   }, 'cut'); }
 
 // 5 Augen tränen, Gesicht rot -> "Max": Panik, Dad holt Eiswasser in 3 s -> a3: Dads Fix (Regel 9, nur Titelwechsel)
@@ -112,7 +112,7 @@ slide(at('a4'), 'set grey', `${ch('dad', { mood: 'proud', L: [20, 60], R: [330, 
 // 7 KI: Öl schwimmt auf Wasser
 slide(at('a4', 'Water'), 'inside', `${inside(IMG.oil, `<g class="og"></g>`)}
   ${title('WATER + OIL', "DON'T MIX", '#ff8a1a')}
-  ${label('CHILI OIL', 60, 1240, 420, 690, 'lo')}${label('WATER', 640, 1420, 600, 1150, 'lw')}`,
+  ${label('CHILI OIL', 60, 1240, 480, 630, 'lo')}${label('WATER', 640, 1420, 600, 1150, 'lw')}`,
   (el, t, d) => {
     pop(el.querySelector('.title'), t, { y: -200 }); flash(t, '#ff8a1a', .4);
     tl.fromTo(el.querySelector('.kibg'), { scale: 1.2, filter: 'blur(8px)' }, { scale: 1.04, filter: 'blur(0px)', duration: 1, ease: 'power2.out', immediateRender: false }, t);
@@ -137,7 +137,7 @@ slide(at('b1'), 'set', `<div class="rings"></div>${title('DR. LIAM:', "LET'S ZOO
 // 9 KI: Capsaicin dockt an TRPV1 (109 °F) -> "So": Gehirn denkt Feuer
 slide(at('b2'), 'inside', `${inside(IMG.se, `<g class="cg"></g>`)}
   ${title('CAPSAICIN', 'LOCKS ONTO TRPV1', '#ff8a1a')}<div class="w2">${title('BRAIN THINKS:', 'FIRE!', '#ff2a3d')}</div>
-  ${label('HEAT SENSOR', 40, 1240, 300, 1010, 'ls')}${label('NERVE', 640, 1420, 700, 1250, 'ln')}
+  ${label('HEAT SENSOR', 40, 760, 306, 600, 'ls')}${label('NERVE', 640, 1420, 698, 1250, 'ln')}
   <div class="abs th1" style="left:800px;top:620px;padding:10px 26px;border-radius:24px;background:#111c;border:6px solid #ff2a3d;font-size:72px;color:#fff;z-index:12">70°F</div>
   ${ch('liam', { mood: 'proud', R: [380, 200] }, 950, 1560, .22, 'ml')}<div class="zoomtag">X100</div>`,
   (el, t, d) => {
@@ -146,7 +146,7 @@ slide(at('b2'), 'inside', `${inside(IMG.se, `<g class="cg"></g>`)}
     tl.fromTo(el.querySelector('.kibg'), { scale: 1.25, filter: 'blur(8px)' }, { scale: 1.05, filter: 'blur(0px)', duration: 1.2, ease: 'power2.out', immediateRender: false }, t);
     popLabel(el, 'ls', t + .5); popLabel(el, 'ln', t + .8); pop(el.querySelector('.ml'), t + .3, { y: 100 });
     const g = el.querySelector('.cg');
-    [[300, 1010], [500, 990], [700, 1000], [900, 1020], [120, 1020]].forEach(([x, y], i) => {
+    [[306, 600], [504, 600], [698, 600], [900, 600], [112, 600]].forEach(([x, y], i) => {
       g.insertAdjacentHTML('beforeend', `<g><circle cx="${x}" cy="${y - 300}" r="22" fill="#ff8a1a" stroke="#fff" stroke-width="6"/><path d="M${x - 14} ${y - 300} h28 M${x} ${y - 314} v28" stroke="#fff" stroke-width="5"/></g>`);
       tl.fromTo(g.lastElementChild, { y: 0, opacity: 0 }, { y: 290, opacity: 1, duration: .5, ease: 'power2.in', immediateRender: false }, t + .5 + i * .2); sfx(t + 1 + i * .2, 'pop', .4); });
     const w = wordT('b2', 'fires'); tl.set(el.querySelector('.th1'), { opacity: 0 }, t); pop(el.querySelector('.th1'), wordT('b2', 'a'), { scale: 0 });
@@ -190,7 +190,7 @@ slide(at('c2'), 'set', `${title('STEP 1', 'A GLASS OF COLD MILK', '#2ee66b')}
 // 13 KI: Casein greift Capsaicin
 slide(at('c2', 'protein'), 'inside', `${inside(IMG.mi, '')}
   ${title('CASEIN', 'GRABS CAPSAICIN', '#fbfaf2', '#111')}
-  ${label('CASEIN', 40, 1250, 300, 1000, 'lc')}${label('CAPSAICIN', 640, 1420, 720, 1130, 'lk')}<div class="zoomtag">X500</div>`,
+  ${label('CASEIN', 40, 1250, 330, 800, 'lc')}${label('CAPSAICIN', 640, 1420, 742, 900, 'lk')}<div class="zoomtag">X500</div>`,
   (el, t, d) => {
     pop(el.querySelector('.title'), t, { y: -200 }); flash(t, '#fff', .4);
     tl.fromTo(el.querySelector('.kibg'), { scale: 1.2, rotation: -3, filter: 'blur(8px)' }, { scale: 1.04, rotation: 2, filter: 'blur(0px)', duration: 1.2, ease: 'power2.out', immediateRender: false }, t);
@@ -263,7 +263,7 @@ slide(at('d1'), 'set', `<div class="abs redov" style="left:0;top:0;width:1080px;
     tl.to(el.querySelector('.m1'), { filter: 'grayscale(0) brightness(1)', duration: .3 }, w);
     const sp = el.querySelector('.sp');
     for (let i = 0; i < 16; i++) { const q = document.createElement('div'); q.className = 'abs'; const sz = 30 + rnd() * 50;
-      Object.assign(q.style, { left: 320 + rnd() * 440 + 'px', top: 1000 + rnd() * 300 + 'px', width: sz + 'px', height: sz + 'px', borderRadius: '50%', border: '5px solid #fff', background: '#bfe6ff88', zIndex: 13 }); sp.appendChild(q);
+      Object.assign(q.style, { left: 320 + rnd() * 440 + 'px', top: 1000 + rnd() * 300 + 'px', width: sz + 'px', height: sz + 'px', borderRadius: '50%', border: '5px solid #fff', background: '#bfe6ff88', zIndex: 13, opacity: 0 }); sp.appendChild(q);
       tl.fromTo(q, { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, y: -80 - rnd() * 120, duration: .6, ease: 'back.out(2)', immediateRender: false }, w + .1 + rnd() * .6); }
     sfx(w + .2, 'bubble', .6); sfx(w + .6, 'bubble', .5);
   }, 'slideL', false); }
