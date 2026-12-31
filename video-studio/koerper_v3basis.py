@@ -409,6 +409,22 @@ def overlay_zoom(d, t, z):
                 d.ellipse([zx - 6, zy - 6, zx + 6, zy + 6], fill=(255, 255, 255, a))
         K.text_stroke(d, (sx, sy - R - 80), "3 JAWS", font(MONO, 40), col + (a,), 4, "mm")
         tx, ty = min(sx + 200, K.SAFE_RIGHT - 160), sy + 150
+    elif style == "hazard":                   # Warnband gelb-schwarz läuft um den Stich + 3 Stichpunkte (Wespe, 31.12.2026)
+        g = ease_out(clamp(tz / 0.4))
+        R = 150 * g + 1
+        n = 24
+        for k in range(n):
+            a0 = (k / n) * 2 * math.pi + t * 1.6
+            a1 = a0 + 2 * math.pi / n
+            c = (250, 206, 30) if k % 2 == 0 else (20, 18, 14)
+            d.arc([sx - R, sy - R, sx + R, sy + R], math.degrees(a0), math.degrees(a1), fill=c + (a,), width=22)
+        for k, (dx, dy) in enumerate(((0, 0), (40, -12), (-34, 10))):
+            pk = ease_out(clamp((tz - 0.15 * k) / 0.2))
+            r = 9 * pk * z / 2.2
+            d.ellipse([sx + dx * z / 3 - r, sy + dy * z / 3 - r, sx + dx * z / 3 + r, sy + dy * z / 3 + r],
+                      fill=(200, 20, 30, a))
+        K.text_stroke(d, (sx, sy - R - 70), "3 STINGS", font(MONO, 40), col + (a,), 4, "mm")
+        tx, ty = min(sx + 200, K.SAFE_RIGHT - 160), sy + 170
     else:                                   # thermal / brackets: Sucher-Ecken + Kreis
         K.draw_brackets(d, sx, sy, 300, 190, col + (int(a * (0.75 + 0.25 * math.sin(t * 22))),), L=40, wd=7)
         if style == "thermal":
