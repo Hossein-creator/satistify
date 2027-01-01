@@ -52,7 +52,7 @@ VOICE = [
     ("s4", "Then the germs reach the nearest lymph node. It swells up to fight them.", 0.15),
     ("e1", "About 12,000 Americans get it each year, and most get better on their own.", 0.15),
     ("e2", "Tip: wash it with soap and water right away, and don't let your cat lick it. Swollen lump or fever? See a doctor.", 0.2),
-    ("e3", "Which animal should we zoom into next?", 0.35),
+    ("e3", "Which animal should we zoom into next?", 0.15),
 ]
 STAGES = [
     (1, "CLAWS CUT IN", "1 SECOND", C_RED, ["tief"]),
@@ -114,7 +114,7 @@ def place(put, at, pl, dur):
     V["lump"] = at("hook", "lump") - 0.05
     V["question"] = at("hook", "Why") - 0.05
     T["zoom"] = pl["hook"] + dur["hook"] + 0.05
-    c = put("zoom", 1.4)
+    c = put("zoom", 1.1)
     T["tief"] = c - 0.05
     c = put("s1", 4.0)
     V["touch"] = at("s1", "They") - 0.05
@@ -139,7 +139,7 @@ def place(put, at, pl, dur):
     T["ask"] = c - 0.1
     c = put("e3", 1.8)
     T["loop"] = c
-    T["end"] = c + 0.6
+    T["end"] = c + 0.3
 
 
 # ================================================================ Vorbereitung
@@ -149,7 +149,7 @@ def prepare():
     G["scene"] = Image.open(os.path.join(A, "scene_ki.png")).convert("RGBA").resize((W, H))
     im = Image.open(os.path.join(A, "paw_ki.png")).convert("RGBA")
     im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 40 else 0).getbbox())
-    s = 560 / max(im.size)
+    s = 450 / max(im.size)
     G["paw"] = im.resize((int(im.size[0] * s), int(im.size[1] * s)), Image.LANCZOS)
     rng = np.random.default_rng(202)
     G["bac"] = [dict(s=int(rng.integers(0, 3)), a=rng.uniform(0, 2 * math.pi), r=abs(rng.normal(0, 1)) * 60 + 12,
@@ -178,7 +178,7 @@ def paw_pos(t):
     """Pfote ratscht von rechts oben nach links unten über den Arm; bei V['slice'] genau über der Stelle."""
     ts = V["slice"]
     x = SP[0] + 30 - (t - ts) * 900
-    y = SP[1] - 120 + (t - ts) * 620
+    y = SP[1] - 60 + (t - ts) * 380
     rot = -28
     al = clamp((x + 300) / 300) * clamp((1500 - x) / 300) * clamp((t - ts + 0.9) / 0.3)
     return x, y, rot, al
@@ -531,13 +531,13 @@ def overlay_cut(d, t):
     sc = node_scale(t)
     K.draw_label(d, NODE[0] - 120 * sc, NODE[1] + 150 * sc, 150, 1560, "LYMPH NODE", "IN YOUR ARMPIT", clamp((q - 0.02) / 0.15))
     if q > 0.15:
-        K.draw_label(d, 150, 735, 120, 560, "BARTONELLA", "GERMS ARRIVE", clamp((q - 0.15) / 0.15))
+        K.draw_label(d, 150, 735, 430, 650, "BARTONELLA", "GERMS ARRIVE", clamp((q - 0.15) / 0.15))
     if q > 0.3:
-        K.draw_label(d, NODE[0] + 150, NODE[1] - 40, min(NODE[0] + 280, K.SAFE_RIGHT - 180), 1380, "WHITE CELLS", "MULTIPLY",
+        K.draw_label(d, NODE[0] + 150, NODE[1] - 40, min(NODE[0] + 280, K.SAFE_RIGHT - 180), 1610, "WHITE CELLS", "MULTIPLY",
                      clamp((q - 0.3) / 0.15))
     if t > V["swell"]:
         s = ease_out(clamp((t - V["swell"]) / 0.12))
-        K.text_stroke(d, (480, 1700), "SWELLS UP!", font(ANTON, int(80 + 30 * s)), C_LYM + (255,), 8, "mm", sc=(20, 10, 30))
+        K.text_stroke(d, (NODE[0], NODE[1]), "SWELLS UP!", font(ANTON, int(80 + 30 * s)), C_LYM + (255,), 8, "mm", sc=(20, 10, 30))
     K.text_stroke(d, (K.SAFE_RIGHT - 120, 560), "X50", font(MONO, 44), C_CAT + (255,), 5, "mm")
 
 

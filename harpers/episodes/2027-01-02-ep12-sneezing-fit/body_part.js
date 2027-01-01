@@ -146,8 +146,8 @@ slide(at('b1'), 'set', `<div class="rings"></div>${title('DR. LIAM:', "LET'S ZOO
 // 7 KI: Staub landet auf Nervenenden -> "They": Alarm ans Nies-Zentrum im Hirnstamm
 slide(at('b2'), 'inside', `${inside(IMG.no, '')}<div class="dd2"></div><div class="sg"></div>
   ${title('DUST LANDS ON', 'NERVE ENDINGS', '#ffd23a', '#111')}<div class="w2">${title('ALARM TO THE', 'SNEEZE CENTER', '#ff2a3d')}</div>
-  ${label('NERVE ENDINGS', 40, 1380, 480, 930, 'ln')}${label('DUST', 700, 600, 600, 560, 'ld')}
-  <div class="card br" style="left:660px;top:1150px;width:380px;height:150px;font-size:46px;display:flex;align-items:center;justify-content:center;text-align:center;z-index:14;background:#ff2a3d;color:#fff">BRAIN STEM:<br>SNEEZE!</div>
+  ${label('NERVE ENDINGS', 40, 700, 495, 960, 'ln')}${label('DUST', 720, 760, 560, 700, 'ld')}
+  <div class="card br" style="left:60px;top:1080px;width:380px;height:150px;font-size:46px;display:flex;align-items:center;justify-content:center;text-align:center;z-index:14;background:#ff2a3d;color:#fff">BRAIN STEM:<br>SNEEZE!</div>
   ${ch('liam', { mood: 'proud', R: [380, 200] }, 950, 1560, .22, 'ml')}<div class="zoomtag">X500</div>`,
   (el, t, d) => {
     const t1 = el.querySelector(':scope > .title'), w2 = el.querySelector('.w2 .title'); tl.set([w2, el.querySelector('.br')], { opacity: 0 }, t);
@@ -207,7 +207,7 @@ slide(at('c1'), 'set', `${title('BIG BROTHER MAX', 'WHAT SHOULD WE DO?', '#3d7bf
 
 // 11 Schritt 1: rauslassen, in Taschentuch oder Ellenbogen
 { const cz = 420, [zx, zy] = MOUTH('zoe', cz);
-slide(at('c2'), 'set', `${title('STEP 1', 'LET IT OUT: TISSUE OR ELBOW', '#2ee66b')}
+slide(at('c2'), 'set', `${title('STEP 1: LET IT OUT', 'TISSUE OR ELBOW', '#2ee66b')}
   ${ch('zoe', { mood: 'pain', L: [230, 300], R: [360, 500] }, cz, F, S, 'zo')}<div class="sp"></div>${TISSUE(700, 1000, 'ts', 1)}
   <div class="abs eb" style="left:60px;top:1240px;padding:8px 28px;border-radius:24px;background:#2ee66b;color:#111;font-size:60px;z-index:14">ELBOW &#10004;</div>`,
   (el, t, d) => {
@@ -267,7 +267,7 @@ slide(at('d1'), 'set', `<div class="abs redov" style="left:0;top:0;width:1080px;
   <div class="w2">${title('LOTS OF PEOPLE', 'THINK THAT', '#111')}</div><div class="w3">${title('NOPE: YOUR HEART', 'KEEPS BEATING', '#2ee66b', '#111')}</div>
   <div class="bubble b1" style="left:60px;top:560px;font-size:56px">WAIT...</div>
   <div class="bigx" style="left:560px;top:600px;width:380px;height:380px"><i class="x1" style="transform:rotate(45deg);width:440px;top:150px;height:60px"></i><i class="x2" style="transform:rotate(-45deg);width:440px;top:150px;height:60px"></i></div>
-  ${ECG(400, 1000, 'ecg')}`,
+  ${ECG(430, 1000, 'ecg')}`,
   (el, t, d) => {
     const t1 = el.querySelector(':scope > .title'), w2 = el.querySelector('.w2 .title'), w3 = el.querySelector('.w3 .title');
     const xs = [el.querySelector('.x1'), el.querySelector('.x2')];

@@ -127,7 +127,7 @@ Die Länge ist **höchstens 85 s inklusive Cover**, denn das Tool erlaubt nur 3�
 - Brain freeze
 - Hiccups
 - Paper cut
-- Sunburn
+- ~~Sunburn~~ (Ep 11, Schnee)
 - ~~Wasp sting~~ (als Body-Video 31.12.)
 - Tick bite
 - Stinging nettle
@@ -138,8 +138,8 @@ Die Länge ist **höchstens 85 s inklusive Cover**, denn das Tool erlaubt nur 3�
 - ~~Fever (Ep 3)~~
 - ~~Muscle cramp (Ep 6)~~
 - ~~Pins and needles (Ep 8)~~
-- Allergic sneeze
+- ~~Allergic sneeze~~ (Ep 12, Staub)
 - ~~Blister from new shoes~~ (Ep 10)
-- Cat scratch
+- ~~Cat scratch~~ (Body-Video 02.01.)
 - Dog bite
 - Jellyfish

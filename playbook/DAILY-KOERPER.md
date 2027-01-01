@@ -94,8 +94,8 @@ Stand: 15.12.2026 (NEU: 2 Harpers-Folgen + 1 Body-Video pro Tag). Seit 11.12.202
     Lieber 2 gute als 3 schlechte Videos, und das dann im Bericht sagen.
 
 ## Ideen-Vorrat (abhaken, was gemacht ist)
-- **Stiche & Bisse:** ~~scorpion~~, ~~bee~~, ~~wasp~~, ~~stinging nettle~~ (Pflanze, 01.01.2027), ~~mosquito~~, ~~tick~~, ~~jellyfish~~, spider, ~~snake~~, ~~fire ant~~, dog bite, cat scratch, ~~leech~~
-- **Alltagsverletzungen:** ~~paper cut~~, ~~burn (hot pan)~~, ~~splinter~~, ~~bruise~~, sunburn, ~~blister~~ (Harpers Ep10), nosebleed, stubbed toe, broken bone,
+- **Stiche & Bisse:** ~~scorpion~~, ~~bee~~, ~~wasp~~, ~~stinging nettle~~ (Pflanze, 01.01.2027), ~~mosquito~~, ~~tick~~, ~~jellyfish~~, spider, ~~snake~~, ~~fire ant~~, dog bite, ~~cat scratch~~ (02.01.2027), ~~leech~~
+- **Alltagsverletzungen:** ~~paper cut~~, ~~burn (hot pan)~~, ~~splinter~~, ~~bruise~~, ~~sunburn~~ (Harpers Ep11), ~~blister~~ (Harpers Ep10), nosebleed, stubbed toe, broken bone,
   bitten tongue, scraped knee, ingrown toenail, frostbite
-- **Körperreaktionen:** sneeze, ~~goosebumps~~, ~~hiccups~~, ~~brain freeze~~, yawn, ~~muscle cramp~~, ~~pins and needles~~, crying (onion),
+- **Körperreaktionen:** ~~sneeze~~ (Harpers Ep12), ~~goosebumps~~, ~~hiccups~~, ~~brain freeze~~, yawn, ~~muscle cramp~~, ~~pins and needles~~, crying (onion),
   fever, stomach growl, sore muscles, hangover, allergy (pollen), food poisoning
