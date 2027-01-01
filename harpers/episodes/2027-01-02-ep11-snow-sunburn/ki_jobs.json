@@ -1,0 +1,5 @@
+{
+ "snow": ["tpl/snow.png", "realistic photo, bright sunny snowy hill, fresh white snow sparkling, deep blue sky, strong sun glare, a red plastic sled lying on the snow, dark green pine trees in the distance, winter day, photorealistic, sharp", 0.78],
+ "dna": ["tpl/dna.png", "medical 3d render, realistic cross section of the top layer of human skin, rows of skin cells with round purple nuclei, glowing violet ultraviolet light beams striking down into the cells, broken glowing DNA double helix strands inside the nuclei, dark background, sharp, high detail", 0.84],
+ "vessels": ["tpl/vessels.png", "medical 3d render, cross section of sunburned human skin, thin pale top layer, swollen widened bright red blood vessels in the inflamed dermis, glowing warm red tissue, white blood cells, yellow fat layer at the bottom, anatomy textbook render, dark background, sharp, high detail", 0.82]
+}

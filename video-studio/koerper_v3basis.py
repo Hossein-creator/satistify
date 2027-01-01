@@ -439,6 +439,22 @@ def overlay_zoom(d, t, z):
         d.ellipse([sx - 12, sy - 12, sx + 12, sy + 12], outline=(255, 255, 255, a), width=4)
         K.text_stroke(d, (sx, sy - R0 - 110), "GLASS NEEDLES", font(MONO, 40), col + (a,), 4, "mm")
         tx, ty = min(sx + 230, K.SAFE_RIGHT - 160), sy + 200
+    elif style == "claws":                    # 3 Krallen-Schnitte ratschen nacheinander durch (Katzenkratzer, 02.01.2027)
+        for k in range(3):
+            g = ease_out(clamp((tz - 0.12 * k) / 0.25))
+            if g <= 0:
+                continue
+            ox = (k - 1) * 95
+            x0, y0 = sx + ox + 150, sy - 210
+            x1, y1 = lerp(x0, sx + ox - 150, g), lerp(y0, sy + 210, g)
+            d.line([(x0, y0), (x1, y1)], fill=col + (int(a * 0.35),), width=34)
+            d.line([(x0, y0), (x1, y1)], fill=(255, 250, 245, a), width=12)
+            d.polygon([(x1 - 14, y1 - 6), (x1 + 10, y1 - 16), (x1 - 4, y1 + 30)], fill=(255, 255, 255, a))
+        r = 250 + 16 * math.sin(t * 7)
+        d.arc([sx - r, sy - r, sx + r, sy + r], 200, 340, fill=col + (a,), width=8)
+        d.arc([sx - r, sy - r, sx + r, sy + r], 20, 160, fill=col + (a,), width=8)
+        K.text_stroke(d, (sx, sy - r - 60), "3 CLAWS", font(MONO, 44), col + (a,), 4, "mm")
+        tx, ty = min(sx + 270, K.SAFE_RIGHT - 160), sy + 210
     else:                                   # thermal / brackets: Sucher-Ecken + Kreis
         K.draw_brackets(d, sx, sy, 300, 190, col + (int(a * (0.75 + 0.25 * math.sin(t * 22))),), L=40, wd=7)
         if style == "thermal":

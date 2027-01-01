@@ -1,0 +1,21 @@
+[
+ ["h1", "liam", "Your sister sneezes 7 times in a row. Then your brother tries to hold one in by pinching his nose shut."],
+ ["a1", "liam", "Saturday, 11 AM. Dad carries 4 dusty Christmas boxes down from the attic."],
+ ["a2", "zoe", "Achoo! Achoo! I can't stop!"],
+ ["a2b", "liam", "The dust cloud hits Zoe's nose first. Then Max, 13, feels a sneeze coming."],
+ ["a3", "max", "I'll hold it in! Watch!"],
+ ["a4", "liam", "Stop! A held-in sneeze slams pressure into your ears and throat. Doctors once saw a man tear his throat that way."],
+ ["b1", "liam", "Let's zoom in."],
+ ["b2", "liam", "Dust lands on tiny nerve endings inside your nose. They send an alarm to the sneeze center in your brain stem."],
+ ["b3", "liam", "Your chest squeezes, your eyes shut, and air blasts out. The spray can fly up to 26 feet."],
+ ["c1", "max", "So what should we do?"],
+ ["c2", "liam", "Step 1: let it out, into a tissue or your elbow."],
+ ["c3", "liam", "Step 2: open a window and wear a mask for dusty boxes."],
+ ["c4", "liam", "Step 3: wash your hands for 20 seconds."],
+ ["c5", "liam", "The sneezing slows down. Then Zoe gets a scary thought."],
+ ["d1", "zoe", "Wait, does my heart stop when I sneeze?"],
+ ["d2", "liam", "Lots of people think that. But your heart keeps beating. Only its rhythm shifts for a second."],
+ ["d4", "liam", "Step 4: sneezing for weeks, itchy eyes, or trouble breathing? See a doctor."],
+ ["e1", "dad", "Okay. Masks on, windows open, and no more holding it in, Max."],
+ ["e2", "liam", "Phew. What should the Harpers face next? Comment A or B."]
+]

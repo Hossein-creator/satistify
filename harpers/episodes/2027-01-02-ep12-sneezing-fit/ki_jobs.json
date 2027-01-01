@@ -1,0 +1,5 @@
+{
+ "dust": ["tpl/dust.png", "realistic photo, dusty attic with old cardboard boxes stacked on a wooden floor, thick dust particles floating in a bright beam of sunlight from a small window, warm golden light, cozy, photorealistic, sharp", 0.78],
+ "nose": ["tpl/nose.png", "medical 3d render, microscopic view of the pink wet lining inside the human nose, glowing yellow nerve endings reaching up to the surface, grey dust particles and tiny dust mites landing on the surface, dark background, sharp, high detail", 0.84],
+ "spray": ["tpl/spray.png", "high speed photography, a cloud of tiny shiny water droplets spraying forward through the air in a dark room, strong backlight, fine mist, frozen motion, dark background, photorealistic, sharp", 0.78]
+}
